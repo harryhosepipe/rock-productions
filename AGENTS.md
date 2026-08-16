@@ -1,3 +1,7 @@
+## Git
+
+Never commit or push changes unless the user explicitly instructs you to do so. After making changes, leave them uncommitted so the user can review the diff.
+
 ## Development
 
 When starting the dev server, use background mode:

@@ -3,31 +3,31 @@ import "../styles/reset.css";
 import "../styles/global.css";
 
 interface Props {
-  title: string;
-  description?: string;
-  lang?: string;
+    title: string;
+    description?: string;
+    lang?: string;
 }
 
 const {
-  title,
-  description = "A website built with Astro.",
-  lang = "en",
+    title,
+    description = "A website built with Astro.",
+    lang = "en",
 } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <title>{title}</title>
-    <slot name="head" />
-  </head>
-  <body>
-    <slot />
-  </body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="description" content={description} />
+        <meta name="generator" content={Astro.generator} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <title>{title}</title>
+        <slot name="head" />
+    </head>
+    <body class="wrapper">
+        <slot />
+    </body>
 </html>

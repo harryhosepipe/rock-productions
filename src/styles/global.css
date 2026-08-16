@@ -1,23 +1,36 @@
 /* Tokens */
 :root {
-  @utopia typeScale({
-    minFontSize: 16,
-    maxFontSize: 18,
-    minTypeScale: 1.2,
-    maxTypeScale: 1.25,
-    positiveSteps: 5,
-    negativeSteps: 1,
-    prefix: "step"
-  });
-  @utopia spaceScale({
-    minSize: 16,
-    maxSize: 18,
-    positiveSteps: [1.5, 2, 3, 4, 6],
-    negativeSteps: [0.75, 0.5, 0.25],
-    customSizes: ["s-l", "s-xl"],
-    prefix: "space"
-  });
+  /* Fluid type */
+  --step--1: utopia.clamp(13.333, 14.4);
+  --step-0: utopia.clamp(16, 18);
+  --step-1: utopia.clamp(19.2, 22.5);
+  --step-2: utopia.clamp(23.04, 28.125);
+  --step-3: utopia.clamp(27.648, 35.156);
+  --step-4: utopia.clamp(33.178, 43.945);
+  --step-5: utopia.clamp(39.813, 54.932);
 
+  /* Fluid space */
+  --space-3xs: utopia.clamp(4, 5);
+  --space-2xs: utopia.clamp(8, 9);
+  --space-xs: utopia.clamp(12, 14);
+  --space-s: utopia.clamp(16, 18);
+  --space-m: utopia.clamp(24, 27);
+  --space-l: utopia.clamp(32, 36);
+  --space-xl: utopia.clamp(48, 54);
+  --space-2xl: utopia.clamp(64, 72);
+  --space-3xl: utopia.clamp(96, 108);
+  --space-3xs-2xs: utopia.clamp(4, 9);
+  --space-2xs-xs: utopia.clamp(8, 14);
+  --space-xs-s: utopia.clamp(12, 18);
+  --space-s-m: utopia.clamp(16, 27);
+  --space-m-l: utopia.clamp(24, 36);
+  --space-l-xl: utopia.clamp(32, 54);
+  --space-xl-2xl: utopia.clamp(48, 72);
+  --space-2xl-3xl: utopia.clamp(64, 108);
+  --space-s-l: utopia.clamp(16, 36);
+  --space-s-xl: utopia.clamp(16, 54);
+
+  /* Semantic colors */
   --color-text: #17212b;
   --color-text-muted: #52606d;
   --color-background: #fff;
@@ -25,10 +38,14 @@
   --color-border: #cbd2d9;
   --color-accent: #2563eb;
   --color-on-accent: #fff;
+
+  /* Typography */
   --font-base: system-ui, sans-serif;
   --font-heading: var(--font-base);
   --leading-base: 1.6;
   --leading-heading: 1.1;
+
+  /* Layout */
   --gutter: var(--space-s-m);
   --wrapper-max-width: 80rem;
   --flow-space: 1em;
