@@ -10,9 +10,13 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "astro": "^7.2.2"
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.2",
+    "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "postcss": "^8.5.26",
+    "postcss-utopia": "^1.1.0",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
