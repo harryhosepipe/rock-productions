@@ -1,6 +1,6 @@
 # Base Astro
 
-A small, reusable starting point for Astro websites. It includes strict TypeScript, Tailwind CSS, fluid sizing with Utopia, and Vite+ for formatting, linting, type checking, and tests.
+A small, reusable starting point for Astro websites. It includes strict TypeScript, a lean CUBE CSS foundation with fluid Utopia scales, and Vite+ for formatting, linting, type checking, and tests.
 
 ## Start a new project
 
@@ -46,7 +46,7 @@ src/components/    Reusable interface pieces
 src/layouts/       Shared page shells
 src/lib/           Shared helpers and application logic
 src/pages/         Website routes
-src/styles/        Global styles and the CSS reset
+src/styles/        Global tokens, styles, and compositions
 ```
 
 ## Further reading

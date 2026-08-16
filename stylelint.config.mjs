@@ -8,24 +8,7 @@ export default {
     },
   ],
   rules: {
-    "at-rule-no-unknown": [
-      true,
-      {
-        ignoreAtRules: [
-          "apply",
-          "config",
-          "custom-variant",
-          "plugin",
-          "reference",
-          "source",
-          "tailwind",
-          "theme",
-          "utility",
-          "variant",
-        ],
-      },
-    ],
-    "function-no-unknown": [true, { ignoreFunctions: ["/^--/"] }],
+    "custom-property-pattern": "^([a-z][a-z0-9]*)(-{1,2}[a-z0-9]+)*$",
     "import-notation": "string",
   },
 };
