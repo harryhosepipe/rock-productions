@@ -1,0 +1,511 @@
+---
+import { utopiaConfig } from "../../postcss.config.mjs";
+---
+
+<section
+    class="utopia-status flow"
+    aria-labelledby="utopia-status-title"
+    data-utopia-status
+    data-min-width={utopiaConfig.minWidth}
+    data-max-width={utopiaConfig.maxWidth}
+>
+    <div class="section-heading flow">
+        <p class="eyebrow">Fluid system</p>
+        <h1 id="utopia-status-title">PostCSS Utopia status</h1>
+        <p class="body-copy">
+            Type and spacing interpolate between the configured mobile and
+            desktop viewport boundaries.
+        </p>
+    </div>
+    <dl class="status-grid">
+        <div class="status-item">
+            <dt>Mobile minimum</dt>
+            <dd>{utopiaConfig.minWidth}px</dd>
+        </div>
+        <div class="status-item">
+            <dt>Desktop maximum</dt>
+            <dd>{utopiaConfig.maxWidth}px</dd>
+        </div>
+        <div class="status-item">
+            <dt>Current viewport</dt>
+            <dd><output data-viewport-width></output></dd>
+        </div>
+        <div class="status-item status-item-live">
+            <dt>Active range</dt>
+            <dd>
+                <span class="status-indicator" aria-hidden="true"></span>
+                <output data-active-range aria-live="polite"></output>
+            </dd>
+        </div>
+    </dl>
+</section>
+
+<section class="typography-showcase flow" aria-labelledby="typography-showcase-title">
+    <p class="eyebrow">Typography</p>
+    <div class="sample">
+        <h1 id="typography-showcase-title" data-type-sample>
+            Heading level one
+        </h1>
+        <output class="size" aria-label="Heading level one font size"></output>
+    </div>
+    <div class="sample">
+        <h2 data-type-sample>Heading level two</h2>
+        <output class="size" aria-label="Heading level two font size"></output>
+    </div>
+    <div class="sample">
+        <h3 data-type-sample>Heading level three</h3>
+        <output class="size" aria-label="Heading level three font size"></output>
+    </div>
+    <div class="sample">
+        <p class="body-copy" data-type-sample>
+            Paragraph text uses the base font size and line height from the
+            design system, creating a comfortable measure for longer-form
+            content.
+        </p>
+        <output class="size" aria-label="Paragraph font size"></output>
+    </div>
+    <div class="sample">
+        <small class="caption" data-type-sample>
+            Caption text provides supporting context and secondary information.
+        </small>
+        <output class="size" aria-label="Caption font size"></output>
+    </div>
+</section>
+
+<section class="spacing-showcase flow" aria-labelledby="spacing-showcase-title">
+    <div class="section-heading flow">
+        <p class="eyebrow">Spacing</p>
+        <h2 id="spacing-showcase-title">Gap sizes</h2>
+        <p class="body-copy">
+            The fluid spacing scale grows with the viewport while preserving
+            consistent relationships between each step.
+        </p>
+    </div>
+    <div class="space-list">
+        <div class="space-sample" data-space-sample>
+            <code>--space-3xs</code>
+            <span class="space-bar space-3xs" aria-hidden="true"></span>
+            <output class="size" aria-label="Extra extra extra small gap size"></output>
+        </div>
+        <div class="space-sample" data-space-sample>
+            <code>--space-2xs</code>
+            <span class="space-bar space-2xs" aria-hidden="true"></span>
+            <output class="size" aria-label="Extra extra small gap size"></output>
+        </div>
+        <div class="space-sample" data-space-sample>
+            <code>--space-xs</code>
+            <span class="space-bar space-xs" aria-hidden="true"></span>
+            <output class="size" aria-label="Extra small gap size"></output>
+        </div>
+        <div class="space-sample" data-space-sample>
+            <code>--space-s</code>
+            <span class="space-bar space-s" aria-hidden="true"></span>
+            <output class="size" aria-label="Small gap size"></output>
+        </div>
+        <div class="space-sample" data-space-sample>
+            <code>--space-m</code>
+            <span class="space-bar space-m" aria-hidden="true"></span>
+            <output class="size" aria-label="Medium gap size"></output>
+        </div>
+        <div class="space-sample" data-space-sample>
+            <code>--space-l</code>
+            <span class="space-bar space-l" aria-hidden="true"></span>
+            <output class="size" aria-label="Large gap size"></output>
+        </div>
+        <div class="space-sample" data-space-sample>
+            <code>--space-xl</code>
+            <span class="space-bar space-xl" aria-hidden="true"></span>
+            <output class="size" aria-label="Extra large gap size"></output>
+        </div>
+    </div>
+</section>
+
+<section class="colour-showcase flow" aria-labelledby="colour-showcase-title">
+    <div class="section-heading flow">
+        <p class="eyebrow">Colour</p>
+        <h2 id="colour-showcase-title">Semantic colours</h2>
+        <p class="body-copy">
+            Colour tokens describe their purpose so components remain consistent
+            if the palette changes.
+        </p>
+    </div>
+    <div class="colour-grid">
+        <article class="colour-sample" data-colour-token="--color-text">
+            <span class="colour-swatch colour-text" aria-hidden="true"></span>
+            <div class="colour-details flow">
+                <h3>Text</h3>
+                <code>--color-text</code>
+                <output aria-label="Text colour value"></output>
+                <p>Primary body copy, headings, and high-emphasis content.</p>
+            </div>
+        </article>
+        <article class="colour-sample" data-colour-token="--color-text-muted">
+            <span class="colour-swatch colour-text-muted" aria-hidden="true"></span>
+            <div class="colour-details flow">
+                <h3>Muted text</h3>
+                <code>--color-text-muted</code>
+                <output aria-label="Muted text colour value"></output>
+                <p>Captions, metadata, helper text, and secondary information.</p>
+            </div>
+        </article>
+        <article class="colour-sample" data-colour-token="--color-background">
+            <span class="colour-swatch colour-background" aria-hidden="true"></span>
+            <div class="colour-details flow">
+                <h3>Background</h3>
+                <code>--color-background</code>
+                <output aria-label="Background colour value"></output>
+                <p>The primary page canvas behind all content.</p>
+            </div>
+        </article>
+        <article class="colour-sample" data-colour-token="--color-surface">
+            <span class="colour-swatch colour-surface" aria-hidden="true"></span>
+            <div class="colour-details flow">
+                <h3>Surface</h3>
+                <code>--color-surface</code>
+                <output aria-label="Surface colour value"></output>
+                <p>Cards, panels, and grouped content raised from the page.</p>
+            </div>
+        </article>
+        <article class="colour-sample" data-colour-token="--color-border">
+            <span class="colour-swatch colour-border" aria-hidden="true"></span>
+            <div class="colour-details flow">
+                <h3>Border</h3>
+                <code>--color-border</code>
+                <output aria-label="Border colour value"></output>
+                <p>Dividers, outlines, and subtle boundaries between regions.</p>
+            </div>
+        </article>
+        <article class="colour-sample" data-colour-token="--color-accent">
+            <span class="colour-swatch colour-accent" aria-hidden="true"></span>
+            <div class="colour-details flow">
+                <h3>Accent</h3>
+                <code>--color-accent</code>
+                <output aria-label="Accent colour value"></output>
+                <p>Links, active states, focus cues, and primary actions.</p>
+            </div>
+        </article>
+        <article class="colour-sample" data-colour-token="--color-on-accent">
+            <span class="colour-swatch colour-on-accent" aria-hidden="true"></span>
+            <div class="colour-details flow">
+                <h3>On accent</h3>
+                <code>--color-on-accent</code>
+                <output aria-label="On accent colour value"></output>
+                <p>Text and icons placed on top of the accent colour.</p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<script>
+    const updateSizes = () => {
+        document.querySelectorAll<HTMLElement>("[data-type-sample]").forEach(
+            (sample) => {
+                const size = sample.nextElementSibling;
+
+                if (size instanceof HTMLOutputElement) {
+                    size.value = getComputedStyle(sample).fontSize;
+                }
+            },
+        );
+
+        document.querySelectorAll<HTMLElement>("[data-space-sample]").forEach(
+            (sample) => {
+                const bar = sample.querySelector<HTMLElement>(".space-bar");
+                const size = sample.querySelector("output");
+
+                if (bar && size instanceof HTMLOutputElement) {
+                    size.value = `${bar.getBoundingClientRect().width.toFixed(1)}px`;
+                }
+            },
+        );
+
+        const rootStyles = getComputedStyle(document.documentElement);
+
+        document.querySelectorAll<HTMLElement>("[data-colour-token]").forEach(
+            (sample) => {
+                const token = sample.dataset.colourToken;
+                const value = sample.querySelector("output");
+
+                if (token && value instanceof HTMLOutputElement) {
+                    value.value = rootStyles.getPropertyValue(token).trim();
+                }
+            },
+        );
+
+        const status = document.querySelector<HTMLElement>("[data-utopia-status]");
+
+        if (status) {
+            const minWidth = Number(status.dataset.minWidth);
+            const maxWidth = Number(status.dataset.maxWidth);
+            const viewportOutput = status.querySelector("[data-viewport-width]");
+            const rangeOutput = status.querySelector("[data-active-range]");
+            const viewportWidth = window.innerWidth;
+            let activeRange = "Fluid interpolation";
+
+            if (viewportWidth <= minWidth) {
+                activeRange = "Mobile minimum";
+            } else if (viewportWidth >= maxWidth) {
+                activeRange = "Desktop maximum";
+            }
+
+            if (viewportOutput instanceof HTMLOutputElement) {
+                viewportOutput.value = `${viewportWidth}px`;
+            }
+
+            if (rangeOutput instanceof HTMLOutputElement) {
+                rangeOutput.value = activeRange;
+            }
+        }
+    };
+
+    updateSizes();
+    window.addEventListener("resize", updateSizes, { passive: true });
+</script>
+
+<style>
+    .utopia-status {
+        --flow-space: var(--space-l);
+
+        padding-block: var(--space-xl-2xl);
+    }
+
+    .status-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+        gap: var(--space-s);
+    }
+
+    .status-item {
+        padding: var(--space-s);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--space-2xs);
+    }
+
+    .status-item dt {
+        color: var(--color-text-muted);
+        font-size: var(--step--1);
+    }
+
+    .status-item dd {
+        margin-block-start: var(--space-3xs);
+        font-size: var(--step-1);
+        font-weight: 700;
+    }
+
+    .status-item-live dd {
+        display: flex;
+        gap: var(--space-2xs);
+        align-items: center;
+    }
+
+    .status-indicator {
+        width: var(--space-2xs);
+        aspect-ratio: 1;
+        background: var(--color-accent);
+        border-radius: 50%;
+    }
+
+    .typography-showcase {
+        --flow-space: var(--space-m);
+
+        max-width: 48rem;
+        padding-block-end: var(--space-xl-2xl);
+    }
+
+    .spacing-showcase {
+        --flow-space: var(--space-l);
+
+        max-width: 48rem;
+        padding-block-end: var(--space-xl-2xl);
+    }
+
+    .colour-showcase {
+        --flow-space: var(--space-l);
+
+        padding-block-end: var(--space-xl-2xl);
+    }
+
+    .section-heading {
+        --flow-space: var(--space-xs);
+    }
+
+    .sample {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: var(--space-s);
+        align-items: baseline;
+        padding-block-end: var(--space-s);
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .eyebrow {
+        color: var(--color-accent);
+        font-size: var(--step--1);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .body-copy,
+    .caption {
+        color: var(--color-text-muted);
+    }
+
+    .caption,
+    .size {
+        font-size: var(--step--1);
+    }
+
+    .caption {
+        line-height: var(--leading-base);
+    }
+
+    .size {
+        color: var(--color-text-muted);
+        font-family: var(--font-base);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .space-list {
+        display: grid;
+        gap: var(--space-s);
+    }
+
+    .space-sample {
+        display: grid;
+        grid-template-columns: 8rem minmax(0, 1fr) auto;
+        gap: var(--space-s);
+        align-items: center;
+    }
+
+    .space-sample code {
+        color: var(--color-text-muted);
+        font-size: var(--step--1);
+    }
+
+    .space-bar {
+        display: block;
+        height: var(--space-xs);
+        background: var(--color-accent);
+        border-radius: var(--space-3xs);
+    }
+
+    .space-3xs {
+        width: var(--space-3xs);
+    }
+
+    .space-2xs {
+        width: var(--space-2xs);
+    }
+
+    .space-xs {
+        width: var(--space-xs);
+    }
+
+    .space-s {
+        width: var(--space-s);
+    }
+
+    .space-m {
+        width: var(--space-m);
+    }
+
+    .space-l {
+        width: var(--space-l);
+    }
+
+    .space-xl {
+        width: var(--space-xl);
+    }
+
+    .colour-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: var(--space-m);
+    }
+
+    .colour-sample {
+        overflow: hidden;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--space-2xs);
+    }
+
+    .colour-swatch {
+        display: block;
+        min-height: var(--space-2xl);
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .colour-details {
+        --flow-space: var(--space-2xs);
+
+        padding: var(--space-s);
+    }
+
+    .colour-details h3 {
+        font-size: var(--step-1);
+    }
+
+    .colour-details code,
+    .colour-details output,
+    .colour-details p {
+        font-size: var(--step--1);
+    }
+
+    .colour-details code,
+    .colour-details output {
+        color: var(--color-text-muted);
+    }
+
+    .colour-details output {
+        display: block;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .colour-details p {
+        color: var(--color-text-muted);
+    }
+
+    .colour-text {
+        background: var(--color-text);
+    }
+
+    .colour-text-muted {
+        background: var(--color-text-muted);
+    }
+
+    .colour-background {
+        background: var(--color-background);
+    }
+
+    .colour-surface {
+        background: var(--color-surface);
+    }
+
+    .colour-border {
+        background: var(--color-border);
+    }
+
+    .colour-accent {
+        background: var(--color-accent);
+    }
+
+    .colour-on-accent {
+        background: var(--color-on-accent);
+        box-shadow: inset 0 0 0 var(--space-xs) var(--color-accent);
+    }
+
+    @media (width <= 36rem) {
+        .space-sample {
+            grid-template-columns: minmax(0, 1fr) auto;
+        }
+
+        .space-bar {
+            grid-column: 1 / -1;
+            grid-row: 2;
+        }
+    }
+</style>
