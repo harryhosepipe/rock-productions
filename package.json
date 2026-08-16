@@ -1,11 +1,12 @@
 {
-  "name": "sm3",
+  "name": "base-astro",
   "version": "0.0.1",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "validate": "vp check && astro check && vp test --passWithNoTests && vp run build",
     "astro": "astro",
     "prepare": "vp config"
   },
@@ -15,8 +16,10 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.10",
     "postcss": "^8.5.26",
     "postcss-utopia": "^1.1.0",
+    "typescript": "^6.0.3",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },

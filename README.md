@@ -1,43 +1,53 @@
-# Astro Starter Kit: Minimal
+# Base Astro
+
+A small, reusable starting point for Astro websites. It includes strict TypeScript, Tailwind CSS, fluid sizing with Utopia, and Vite+ for formatting, linting, type checking, and tests.
+
+## Start a new project
+
+Use the **Use this template** button on GitHub, create a new repository, and then clone that new repository:
 
 ```sh
-pnpm create astro@latest -- --template minimal
+git clone https://github.com/YOUR-NAME/YOUR-PROJECT.git
+cd YOUR-PROJECT
+vp install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Before starting work, replace the starter details:
 
-## 🚀 Project Structure
+- Change `name` in `package.json`.
+- Replace the title and example content in `src/pages/index.astro`.
+- Replace the favicons in `public`.
+- Rewrite this README for the new project.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Requirements
+
+- Node.js 22.12 or newer
+- pnpm 11.22 (managed automatically by Vite+)
+
+## Commands
+
+| Command           | Purpose                              |
+| ----------------- | ------------------------------------ |
+| `vp install`      | Install the project's packages       |
+| `vp run dev`      | Start the local development server   |
+| `vp run validate` | Run every project health check       |
+| `vp run build`    | Create a production build            |
+| `vp run preview`  | Preview the production build locally |
+
+Run `vp run validate` before committing. It checks formatting, linting, TypeScript and Astro files, tests, and the production build. The test step succeeds when a new project does not have tests yet.
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+public/            Files served without processing, such as favicons
+src/assets/        Images and other assets processed by Astro
+src/components/    Reusable interface pieces
+src/layouts/       Shared page shells
+src/lib/           Shared helpers and application logic
+src/pages/         Website routes
+src/styles/        Global styles and the CSS reset
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Further reading
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+See the [Astro documentation](https://docs.astro.build) and [Vite+ documentation](https://viteplus.dev/guide/).
