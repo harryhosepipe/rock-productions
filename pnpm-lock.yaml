@@ -213,7 +213,7 @@ overrides:
   vite: npm:@voidzero-dev/vite-plus-core@0.2.9
 
 patchedDependencies:
-  postcss-utopia@1.1.0: ea4275218b73c10f925a4921042e2aed58b136fdc3bbe87671278ce62c22dd75
+  postcss-utopia@1.1.0: a67460952e1d26c7ae8c8c7f8f601c676eb6b259098b2c91131532b5b68d6964
 
 importers:
 
@@ -234,7 +234,7 @@ importers:
         version: 2.0.0(postcss@8.5.26)
       postcss-utopia:
         specifier: ^1.1.0
-        version: 1.1.0(patch_hash=ea4275218b73c10f925a4921042e2aed58b136fdc3bbe87671278ce62c22dd75)(postcss@8.5.26)
+        version: 1.1.0(patch_hash=a67460952e1d26c7ae8c8c7f8f601c676eb6b259098b2c91131532b5b68d6964)(postcss@8.5.26)
       stylelint:
         specifier: ^17.14.1
         version: 17.14.1(supports-color@10.2.2)(typescript@6.0.3)
@@ -4907,7 +4907,7 @@ snapshots:
       cssesc: 3.0.0
       util-deprecate: 1.0.2
 
-  postcss-utopia@1.1.0(patch_hash=ea4275218b73c10f925a4921042e2aed58b136fdc3bbe87671278ce62c22dd75)(postcss@8.5.26):
+  postcss-utopia@1.1.0(patch_hash=a67460952e1d26c7ae8c8c7f8f601c676eb6b259098b2c91131532b5b68d6964)(postcss@8.5.26):
     dependencies:
       postcss: 8.5.26
       postcss-value-parser: 4.2.0

@@ -6,11 +6,11 @@ index fcae4543924088a9e10c72b9eb2c347c91ffc3ec..893641944bb36f81213ed185e043e16e
  const CSSValueParser = require('postcss-value-parser')
 +const postcss = require('postcss')
  const { calculateClamp, calculateClamps, calculateSpaceScale, calculateTypeScale } = require('utopia-core');
- 
+
  /**
 @@ -44,9 +45,11 @@ module.exports = (opts) => {
      }
- 
+
      const typeScale = calculateTypeScale(typeParams);
 -    const response = `${typeScale.map(step => {
 -      return `--${typeParams.prefix || 'step'}-${step.step}: ${step.clamp};`
@@ -20,22 +20,22 @@ index fcae4543924088a9e10c72b9eb2c347c91ffc3ec..893641944bb36f81213ed185e043e16e
 +      value: step.clamp,
 +      source: atRule.source
 +    }))
- 
+
      typeScale.some(step => {
        if (step.wcagViolation) {
 @@ -59,7 +61,7 @@ module.exports = (opts) => {
        return false;
      });
- 
+
 -    atRule.replaceWith(response);
 +    atRule.replaceWith(...response);
- 
+
      return false;
    }
 @@ -116,11 +119,13 @@ module.exports = (opts) => {
- 
+
      const spaceScale = calculateSpaceScale(spaceParams);
- 
+
 -    const response = `${[...spaceScale.sizes, ...spaceScale.oneUpPairs, ...spaceScale.customPairs].map(step => {
 -      return `--${spaceParams.prefix || 'space'}-${step.label}: ${spaceParams.usePx ? step.clampPx : step.clamp};`
 -    }).join('\n')}`
@@ -44,15 +44,15 @@ index fcae4543924088a9e10c72b9eb2c347c91ffc3ec..893641944bb36f81213ed185e043e16e
 +      value: spaceParams.usePx ? step.clampPx : step.clamp,
 +      source: atRule.source
 +    }))
- 
+
 -    atRule.replaceWith(response);
 +    atRule.replaceWith(...response);
- 
+
      return false;
    }
 @@ -178,11 +183,13 @@ module.exports = (opts) => {
      }, []);
- 
+
      const clampScale = calculateClamps(clampsParams);
 -    const response = `${clampScale.map(step => {
 -      return `--${clampsParams.prefix || 'space'}-${step.label}: ${clampsParams.usePx ? step.clampPx : step.clamp};`
@@ -62,9 +62,9 @@ index fcae4543924088a9e10c72b9eb2c347c91ffc3ec..893641944bb36f81213ed185e043e16e
 +      value: clampsParams.usePx ? step.clampPx : step.clamp,
 +      source: atRule.source
 +    }));
- 
+
 -    atRule.replaceWith(response);
 +    atRule.replaceWith(...response);
- 
+
      return false;
    }
