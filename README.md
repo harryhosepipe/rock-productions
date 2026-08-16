@@ -26,15 +26,16 @@ Before starting work, replace the starter details:
 
 ## Commands
 
-| Command           | Purpose                              |
-| ----------------- | ------------------------------------ |
-| `vp install`      | Install the project's packages       |
-| `vp run dev`      | Start the local development server   |
-| `vp run validate` | Run every project health check       |
-| `vp run build`    | Create a production build            |
-| `vp run preview`  | Preview the production build locally |
+| Command              | Purpose                              |
+| -------------------- | ------------------------------------ |
+| `vp install`         | Install the project's packages       |
+| `vp run dev`         | Start the local development server   |
+| `vp run lint:styles` | Check CSS and Astro style blocks     |
+| `vp run validate`    | Run every project health check       |
+| `vp run build`       | Create a production build            |
+| `vp run preview`     | Preview the production build locally |
 
-Run `vp run validate` before committing. It checks formatting, linting, TypeScript and Astro files, tests, and the production build. The test step succeeds when a new project does not have tests yet.
+Run `vp run validate` before committing. It checks formatting, JavaScript, TypeScript, Astro files, CSS, tests, and the production build. The test step succeeds when a new project does not have tests yet.
 
 ## Project structure
 

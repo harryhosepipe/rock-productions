@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "validate": "vp check && astro check && vp test --passWithNoTests && vp run build",
+    "lint:styles": "stylelint \"src/**/*.{css,astro}\"",
+    "validate": "vp check && astro check && vp run lint:styles && vp test --passWithNoTests && vp run build",
     "astro": "astro",
     "prepare": "vp config"
   },
@@ -18,7 +19,10 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "postcss": "^8.5.26",
+    "postcss-html": "^2.0.0",
     "postcss-utopia": "^1.1.0",
+    "stylelint": "^17.14.1",
+    "stylelint-config-standard": "^40.0.0",
     "typescript": "^6.0.3",
     "vite": "catalog:",
     "vite-plus": "catalog:"
