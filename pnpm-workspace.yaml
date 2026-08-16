@@ -6,8 +6,6 @@ catalog:
   vite-plus: 0.2.9
 overrides:
   vite: "catalog:"
-patchedDependencies:
-  postcss-utopia@1.1.0: patches/postcss-utopia@1.1.0.patch
 peerDependencyRules:
   allowAny:
     - vite
