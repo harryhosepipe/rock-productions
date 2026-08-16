@@ -4,9 +4,13 @@
   --step--1: utopia.clamp(13.333, 14.4);
   --step-0: utopia.clamp(16, 18);
   --step-1: utopia.clamp(19.2, 22.5);
+  /*h3 headings*/
   --step-2: utopia.clamp(23.04, 28.125);
+  /*h2 headings*/
   --step-3: utopia.clamp(27.648, 35.156);
+  /*h1 headings*/
   --step-4: utopia.clamp(33.178, 43.945);
+  /*display text*/
   --step-5: utopia.clamp(39.813, 54.932);
 
   /* Fluid space */
