@@ -212,6 +212,9 @@ catalogs:
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@0.2.9
 
+patchedDependencies:
+  postcss-utopia@1.1.0: ea4275218b73c10f925a4921042e2aed58b136fdc3bbe87671278ce62c22dd75
+
 importers:
 
   .:
@@ -223,9 +226,15 @@ importers:
       '@astrojs/check':
         specifier: ^0.9.10
         version: 0.9.10(prettier@3.9.6)(typescript@6.0.3)
+      postcss:
+        specifier: ^8.5.26
+        version: 8.5.26
       postcss-html:
         specifier: ^2.0.0
         version: 2.0.0(postcss@8.5.26)
+      postcss-utopia:
+        specifier: ^1.1.0
+        version: 1.1.0(patch_hash=ea4275218b73c10f925a4921042e2aed58b136fdc3bbe87671278ce62c22dd75)(postcss@8.5.26)
       stylelint:
         specifier: ^17.14.1
         version: 17.14.1(supports-color@10.2.2)(typescript@6.0.3)
@@ -2394,6 +2403,11 @@ packages:
     resolution: {integrity: sha512-KvvtD7SrlBP7dlgkBghEE3r84CABm5SmV2aNcG4oCA+qDnJ/tvKonFVvwWAyyWUEwxuNawdfEAZKP9zM3oZ2Uw==}
     engines: {node: '>=4'}
 
+  postcss-utopia@1.1.0:
+    resolution: {integrity: sha512-ZzrQvD+WAISDDts0YHn8ChCPfaprMvN2pokl2Yzpa0isuDT9oTbwuwo0Mbwww/c8eMG7uia7PIBVmWWRSLuwDw==}
+    peerDependencies:
+      postcss: ^8.4.33
+
   postcss-value-parser@4.2.0:
     resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
 
@@ -2762,6 +2776,9 @@ packages:
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
+
+  utopia-core@1.6.0:
+    resolution: {integrity: sha512-1t74XWRugoMxwbPufCBlBRBfp4ebwXh9dLRoEEywAroO3prOQUyGykX4G4o5kHyX5PbfB3Zly1AjP2epeq6ycA==}
 
   vfile-location@5.0.3:
     resolution: {integrity: sha512-5yXvWDEgqeiYiBe1lbxYF7UMAIm/IcopxMHrMQDq3nvKcjPKIhZklUKL+AE7J7uApI4kwe2snsK+eI6UTj9EHg==}
@@ -4890,6 +4907,12 @@ snapshots:
       cssesc: 3.0.0
       util-deprecate: 1.0.2
 
+  postcss-utopia@1.1.0(patch_hash=ea4275218b73c10f925a4921042e2aed58b136fdc3bbe87671278ce62c22dd75)(postcss@8.5.26):
+    dependencies:
+      postcss: 8.5.26
+      postcss-value-parser: 4.2.0
+      utopia-core: 1.6.0
+
   postcss-value-parser@4.2.0: {}
 
   postcss@8.5.26:
@@ -5263,6 +5286,8 @@ snapshots:
       ufo: 1.6.4
 
   util-deprecate@1.0.2: {}
+
+  utopia-core@1.6.0: {}
 
   vfile-location@5.0.3:
     dependencies:
