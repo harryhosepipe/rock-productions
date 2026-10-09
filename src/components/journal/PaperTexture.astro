@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import paper from "../../assets/images/journal/paper.png";
+import atlas from "../../assets/images/journal/atlas-texture.png";
+import dark from "../../assets/images/journal/dark-texture.png";
+interface Props { variant?: "paper" | "atlas" | "dark"; }
+const { variant = "paper" } = Astro.props;
+---
+<Image class="paper-texture" src={variant === "atlas" ? atlas : variant === "dark" ? dark : paper} alt="" aria-hidden="true" data-variant={variant} />
+<style>
+    .paper-texture {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        opacity: 0.82;
+        pointer-events: none;
+    }
+
+    [data-variant="atlas"] {
+        opacity: 0.18;
+        mix-blend-mode: multiply;
+    }
+    [data-variant="dark"] { opacity: 0.05; }
+</style>

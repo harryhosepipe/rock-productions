@@ -1,8 +1,204 @@
 ---
-import DesignSystem from "../components/DesignSystem.astro";
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import lagoon from "../assets/images/blue-lagoon.jpg";
+import journal from "../assets/images/journal/hero.png";
+import cinema from "../assets/images/cinema/01-hero-malta-on-film.png";
+import signature from "../assets/images/cinema/rock-outline-signature.svg";
 ---
-
-<BaseLayout title="Base Astro Setup" description="Custom Astro Starter">
-    <DesignSystem />
+<BaseLayout title="Rock Productions — Website Concepts" description="Explore and compare website concepts for Rock Productions.">
+    <div class="concepts">
+        <header class="overview-header wrapper cluster"><a href="/" aria-label="Rock Productions website concepts"><Image src="/images/journal/logo.svg" width={210} height={83.9675} alt="Rock Productions" loading="eager" /></a><p class="label">WEBSITE CONCEPTS / DESIGN REVIEW</p></header>
+        <main class="wrapper" id="main">
+            <div class="overview-intro flow"><p class="label">ROCK PRODUCTIONS · MALTA</p><h1>One island.<br /><span>Three perspectives.</span></h1><p>Explore the directions for your new website. Open a version, take a look around, and find the one that feels most like Rock.</p></div>
+            <div class="concept-grid">
+                <a class="concept-card" href="/version-1/"><div class="concept-preview" data-variant="cinematic"><Image src={lagoon} alt="Blue Lagoon in Malta" width={700} widths={[400,700,1000]} sizes="(min-width: 1024px) 30vw, 100vw" /><span class="preview-headline">YOUR VISION.<br />OUR ISLAND.</span><span class="preview-tag label">FILM. STILLS. PRODUCTION.</span></div><div class="concept-content flow"><div class="cluster card-meta"><p class="label">VERSION 01</p><span class="status label">READY TO EXPLORE</span></div><h2>The cinematic edit <span aria-hidden="true">↗</span></h2><p>Bold typography, expansive imagery, and a confident introduction to the island.</p><span class="open-version label">EXPLORE VERSION 1 →</span></div></a>
+                <a class="concept-card" href="/version-2/"><div class="concept-preview" data-variant="journal"><Image src={journal} alt="Malta’s turquoise coast" width={700} widths={[400,700,1000]} sizes="(min-width: 1024px) 30vw, 100vw" /><span class="journal-preview-title">On the Roll</span><span class="journal-preview-label label">THE PRODUCTION JOURNAL</span></div><div class="concept-content flow"><div class="cluster card-meta"><p class="label">VERSION 02</p><span class="status label">READY TO EXPLORE</span></div><h2>The production journal <span aria-hidden="true">↗</span></h2><p>Warm paper textures, a photographic archive, and the spirit of a production notebook.</p><span class="open-version label">EXPLORE VERSION 2 →</span></div></a>
+                <a class="concept-card" href="/version-3/"><div class="concept-preview" data-variant="cinema"><Image src={cinema} alt="Comino’s turquoise Blue Lagoon" width={700} widths={[400,700,1000]} sizes="(min-width: 1024px) 30vw, 100vw" /><div class="cinema-preview-signature"><Image src={signature} alt="ROCK" /></div><span class="preview-tag label">YOUR NEXT STORY. MADE IN MALTA.</span></div><div class="concept-content flow"><div class="cluster card-meta"><p class="label">VERSION 03</p><span class="status label">READY TO EXPLORE</span></div><h2>Cinema first <span aria-hidden="true">↗</span></h2><p>Immersive island photography, an outlined signature, and a cinematic showcase of Rock.</p><span class="open-version label">EXPLORE VERSION 3 →</span></div></a>
+            </div>
+            <p class="review-note">Each version is a working preview. Use the version switcher in the lower corner to return here or compare designs.</p>
+        </main>
+        <footer class="overview-footer wrapper cluster label"><p>ROCK PRODUCTIONS MALTA</p><a href="mailto:info@rockproductionsmalta.com">LET’S TALK ↗</a></footer>
+    </div>
 </BaseLayout>
+<style>
+    .concepts {
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+        min-block-size: 100svh;
+        padding-block-end: var(--space-content);
+    }
+
+    .overview-header {
+        justify-content: space-between;
+        padding-block: var(--space-l);
+        border-block-end: 1px solid var(--color-surface-border);
+    }
+
+    .overview-header a { inline-size: 10rem; }
+    .overview-header p { color: var(--color-surface-accent); }
+
+    .overview-intro {
+        --flow-space: var(--space-content);
+
+        padding-block: var(--space-section);
+    }
+
+    h1 {
+        font-size: var(--text-section);
+        line-height: 0.98;
+    }
+
+    h1 span { color: var(--color-surface-accent); }
+    .overview-intro > :where(p:last-child) { max-inline-size: 40rem; }
+
+    .concept-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-content);
+    }
+
+    .concept-card {
+        min-inline-size: 0;
+        border: 1px solid var(--color-surface-border);
+        background: #fff;
+        text-decoration: none;
+    }
+
+    .concept-card:hover { text-decoration: none; }
+
+    .concept-preview {
+        position: relative;
+        isolation: isolate;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        color: #fff;
+    }
+
+    .concept-preview img {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+    }
+
+    [data-variant="cinematic"]::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(90deg, rgb(16 37 43 / 80%), transparent);
+    }
+
+    .preview-headline {
+        position: absolute;
+        inset-inline-start: var(--space-content);
+        inset-block-start: 32%;
+        font-family: var(--font-heading);
+        font-size: var(--step-5);
+        font-weight: 700;
+        line-height: 0.95;
+    }
+
+    .preview-tag {
+        position: absolute;
+        inset-inline-start: var(--space-content);
+        inset-block-end: var(--space-content);
+        color: var(--color-accent);
+    }
+
+    [data-variant="journal"] { border: 12px solid #e9dfc8; }
+
+    .journal-preview-title {
+        position: absolute;
+        inset-inline-start: var(--space-content);
+        inset-block-start: var(--space-content);
+        font-family: Pacifico, cursive;
+        font-size: var(--step-4);
+        color: var(--color-background);
+    }
+
+    .journal-preview-label {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        padding: var(--space-xs);
+        background: #e9dfc8;
+        color: var(--color-background);
+    }
+
+    .concept-content {
+        --flow-space: var(--space-s);
+
+        padding: var(--space-content);
+    }
+
+    .card-meta {
+        justify-content: space-between;
+        gap: var(--space-2xs);
+    }
+
+    .status {
+        font-size: var(--text-brand);
+        color: var(--color-surface-accent);
+    }
+
+    h2 {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-xs);
+        font-size: var(--step-2);
+        line-height: 1.2;
+    }
+
+    .concept-content > p { font-size: var(--step--1); }
+
+    .open-version {
+        display: block;
+        padding-block-start: var(--space-s);
+    }
+
+    a.concept-card:hover .open-version { text-decoration: underline; }
+    a:focus-visible { outline-color: currentcolor; }
+
+    [data-variant="cinema"] {
+        border-radius: 1.75rem;
+        background: var(--color-cinema-background);
+    }
+
+    [data-variant="cinema"]::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 30%, rgb(3 10 13 / 85%));
+    }
+
+    .cinema-preview-signature {
+        position: absolute;
+        inset-inline: var(--space-content);
+        inset-block-start: 30%;
+    }
+
+    .cinema-preview-signature img {
+        position: static;
+        inline-size: auto;
+        block-size: auto;
+    }
+
+    .review-note {
+        max-inline-size: 42rem;
+        margin-block: var(--space-xl);
+        font-size: var(--step--1);
+    }
+
+    .overview-footer {
+        justify-content: space-between;
+        padding-block: var(--space-content);
+        border-block-start: 1px solid var(--color-surface-border);
+    }
+
+    @media (width >= 64rem) { .concept-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

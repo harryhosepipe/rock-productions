@@ -1,0 +1,149 @@
+---
+import { Image } from "astro:assets";
+import EnquiryLink from "./EnquiryLink.astro";
+
+const links = [
+    { label: "Work", href: "#work" },
+    { label: "Why Malta", href: "#why-malta" },
+    { label: "Services", href: "#services" },
+    { label: "About", href: "https://rockproductionsmalta.com/aboutus.html" },
+];
+---
+
+<header id="top" class="site-header">
+    <div class="masthead wrapper cluster">
+        <a class="brand cluster" href="#top" aria-label="Rock Productions home">
+            <span class="brand-logo">
+                <Image src="/images/rock-productions-logo.svg" width={776.248} height={310.7} alt="Rock Productions" loading="eager" />
+            </span>
+            <span class="brand-description">
+                FILM &amp; STILL PRODUCTION<br />MALTA · MEDITERRANEAN
+            </span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+            <ul class="navigation-links cluster" role="list">
+                {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+            </ul>
+        </nav>
+        <div class="desktop-enquiry"><EnquiryLink variant="navigation" /></div>
+        <details class="mobile-menu">
+            <summary>Menu <span aria-hidden="true">+</span></summary>
+            <nav aria-label="Mobile navigation">
+                <ul class="mobile-links" role="list">
+                    {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+                    <li><EnquiryLink variant="navigation" /></li>
+                </ul>
+            </nav>
+        </details>
+    </div>
+</header>
+
+<script>
+    const menu = document.querySelector<HTMLDetailsElement>(".mobile-menu");
+    menu?.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
+            menu.open = false;
+        }
+    });
+</script>
+
+<style>
+    .site-header {
+        position: relative;
+        z-index: 2;
+        background: var(--color-background);
+    }
+
+    .masthead {
+        justify-content: space-between;
+        min-block-size: 7rem;
+        padding-block: var(--space-content);
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .brand {
+        flex-wrap: nowrap;
+        text-decoration: none;
+    }
+
+    .brand-logo {
+        flex: none;
+        inline-size: 9.75rem;
+    }
+
+    .brand-description {
+        inline-size: 11.75rem;
+        padding-inline-start: var(--space-content);
+        border-inline-start: 1px solid var(--color-border);
+        color: var(--color-text-muted);
+        font-size: var(--text-brand);
+        font-weight: 600;
+        line-height: 1.7778;
+        letter-spacing: 0.039em;
+    }
+
+    .navigation-links {
+        justify-content: space-between;
+        inline-size: 22.125rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    .navigation-links a,
+    .mobile-menu {
+        font-size: var(--text-navigation);
+        font-weight: 500;
+        line-height: 1.4286;
+    }
+
+    .navigation-links a {
+        display: block;
+        padding-block: var(--space-xs);
+        text-decoration: none;
+    }
+
+    .mobile-links a {
+        display: inline-flex;
+        padding-block: var(--space-xs);
+    }
+
+    .navigation-links a:hover {
+        color: var(--color-accent);
+        text-decoration: underline;
+    }
+    .mobile-menu { display: none; }
+
+    .mobile-menu summary {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        min-block-size: 2.75rem;
+        cursor: pointer;
+        list-style: none;
+    }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu[open] summary span { transform: rotate(45deg); }
+
+    .mobile-menu nav {
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline: 0;
+        padding: var(--space-content) var(--gutter);
+        border-block-end: 1px solid var(--color-border);
+        background: var(--color-background);
+    }
+
+    .mobile-links {
+        padding: 0;
+        list-style: none;
+    }
+
+    @media (width < 70rem) {
+        .brand-description { display: none; }
+    }
+
+    @media (width < 54rem) {
+        .desktop-nav, .desktop-enquiry { display: none; }
+        .mobile-menu { display: block; }
+    }
+</style>

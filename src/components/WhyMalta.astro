@@ -1,0 +1,118 @@
+---
+const benefits = [
+    {
+        title: ["Great weather", "all year"],
+        detail: ["Summer highs 24–32°C", "Winter lows 12–14°C"],
+    },
+    {
+        title: ["World-class", "crew"],
+        detail: ["Experienced, professional", "and ready to roll."],
+    },
+    {
+        title: ["English", "& Maltese"],
+        detail: ["Two official languages.", "Easy communication on set."],
+    },
+    {
+        title: ["Filming", "incentives"],
+        detail: ["Production incentives", "& competitive prices."],
+    },
+];
+---
+
+<section id="why-malta" class="why-malta" aria-labelledby="why-malta-title">
+    <div class="wrapper flow">
+        <div class="malta-intro">
+            <div class="malta-heading flow">
+                <p class="label">02 / WHY MALTA?</p>
+                <h2 id="why-malta-title">GOOD REASONS.<br />GREAT PRODUCTIONS.</h2>
+            </div>
+            <p class="malta-description">
+                300 days of sunshine, an extraordinary filming track record and incredible locations.
+                The islands make production feel full of possibility.
+            </p>
+        </div>
+        <ul class="benefits" role="list">
+            {benefits.map(({ title, detail }) => (
+                <li class="benefit flow">
+                    <h3>{title[0]}<br />{title[1]}</h3>
+                    <p>{detail[0]}<br />{detail[1]}</p>
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>
+
+<style>
+    .why-malta {
+        --flow-space: var(--space-xl);
+
+        padding-block: var(--space-section) var(--space-page);
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+        font-size: var(--text-introduction);
+        line-height: 1.6471;
+    }
+
+    .malta-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-actions);
+    }
+
+    .malta-heading {
+        --flow-space: var(--space-heading);
+    }
+
+    .label {
+        color: var(--color-surface-accent);
+    }
+
+    h2 {
+        font-size: var(--text-section);
+        line-height: 0.9545;
+    }
+
+    .benefits {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-actions);
+        padding: 0;
+        list-style: none;
+    }
+
+    .benefit {
+        --flow-space: var(--space-content);
+
+        padding-block-start: var(--space-content);
+        border-block-start: 1px solid var(--color-surface-border);
+    }
+
+    h3 {
+        font-family: inherit;
+        font-size: var(--text-project);
+        font-weight: 500;
+        line-height: 1.3077;
+    }
+
+    @media (width >= 36rem) {
+        .benefits {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (width >= 64rem) {
+        .malta-intro {
+            grid-template-columns: minmax(0, 700fr) minmax(0, 548fr);
+            gap: var(--space-page);
+            min-block-size: 14rem;
+        }
+
+        .benefits {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .benefit {
+            min-block-size: 17.75rem;
+        }
+    }
+</style>

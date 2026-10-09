@@ -1,0 +1,101 @@
+---
+import { Image } from "astro:assets";
+import road from "../assets/images/malta/winding-road.jpg";
+import streets from "../assets/images/malta/limestone-streets.jpg";
+const locations = [
+    { title: "COASTLINES", detail: "OPEN WATER. ENDLESS HORIZONS." },
+    { title: "CITY STREETS", detail: "HISTORY AROUND EVERY CORNER." },
+    { title: "COUNTRYSIDE", detail: "ROOM FOR A DIFFERENT STORY." },
+];
+---
+
+<section id="locations" class="locations" aria-labelledby="locations-title">
+    <div class="wrapper flow">
+        <div class="location-intro">
+            <div class="location-heading flow">
+                <p class="eyebrow label">04 / AMAZING LOCATIONS</p>
+                <h2 id="locations-title" class="section-title">SMALL ISLAND.<br />ENDLESS POSSIBILITIES.</h2>
+            </div>
+            <div class="location-description flow">
+                <p class="section-copy">Wild coastlines. Cinematic streets. A different world around every corner. All with the ease of short distances and a crew that knows the way.</p>
+                <a class="text-link label" href="https://rockproductionsmalta.com/locationsrock.html">FIND YOUR LOCATION <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="location-images">
+            <figure class="flow">
+                <Image src={road} alt="A winding road through the Maltese countryside, seen from above." width={792} widths={[400, 800, 1200, 1600]} sizes="(min-width: 1024px) 55vw, 100vw" />
+                <figcaption class="label">01 / THE ROAD LESS TRAVELLED</figcaption>
+            </figure>
+            <figure class="flow" data-variant="architecture">
+                <Image src={streets} alt="A limestone courtyard shaded by a tree, with blue doors and shutters." width={496} widths={[400, 800, 1200]} sizes="(min-width: 1024px) 35vw, 100vw" />
+                <figcaption class="label">02 / CENTURIES OF CHARACTER</figcaption>
+            </figure>
+        </div>
+        <ul class="location-types" role="list">
+            {locations.map(({ title, detail }) => (
+                <li class="flow"><h3>{title}</h3><p class="label">{detail}</p></li>
+            ))}
+        </ul>
+    </div>
+</section>
+
+<style>
+    .locations {
+        --flow-space: var(--space-caption);
+        --section-title-size: var(--text-locations);
+        --section-title-leading: 1.0244;
+
+        padding-block: var(--space-section) var(--space-page);
+    }
+
+    .location-intro,
+    .location-images,
+    .location-types {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-content);
+    }
+
+    .location-heading { --flow-space: var(--space-heading); }
+    .location-description { --flow-space: var(--space-content); }
+    .eyebrow, .text-link, h3 { color: var(--color-accent); }
+    figure { --flow-space: var(--space-xs); }
+    figcaption { color: var(--color-text-muted); }
+
+    .location-images img {
+        inline-size: 100%;
+        aspect-ratio: 792 / 384;
+        object-fit: cover;
+    }
+
+    [data-variant="architecture"] img { aspect-ratio: 496 / 384; }
+
+    .location-types {
+        padding: var(--space-caption) 0 0;
+        border-block-start: 1px solid var(--color-text-muted);
+        list-style: none;
+    }
+
+    .location-types li { --flow-space: var(--space-2xs); }
+
+    h3 {
+        font-size: var(--text-stat);
+        line-height: 1.125;
+    }
+
+    @media (width >= 64rem) {
+        .location-intro {
+            grid-template-columns: minmax(0, 816fr) minmax(0, 432fr);
+            gap: var(--space-page);
+            min-block-size: 15.125rem;
+        }
+
+        .location-description { padding-block-start: var(--space-caption); }
+        .location-images { grid-template-columns: minmax(0, 792fr) minmax(0, 496fr); }
+
+        .location-types {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            min-block-size: 11.75rem;
+        }
+    }
+</style>

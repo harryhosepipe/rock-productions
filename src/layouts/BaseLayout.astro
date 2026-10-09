@@ -22,12 +22,13 @@ const {
         <meta name="viewport" content="width=device-width" />
         <meta name="description" content={description} />
         <meta name="generator" content={Astro.generator} />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/rock-favicon.svg" />
+        <link rel="preload" href="/fonts/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin />
+        <link rel="preload" href="/fonts/montserrat-regular.ttf" as="font" type="font/ttf" crossorigin />
         <title>{title}</title>
         <slot name="head" />
     </head>
-    <body class="wrapper">
+    <body>
         <slot />
     </body>
 </html>

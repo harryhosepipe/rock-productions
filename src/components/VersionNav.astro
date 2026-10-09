@@ -1,0 +1,41 @@
+---
+interface Props { current: 1 | 2 | 3; }
+const { current } = Astro.props;
+---
+<nav class="version-nav" aria-label="Design versions">
+    <a href="/">All versions</a>
+    <span aria-hidden="true">/</span>
+    <a href="/version-1/" aria-current={current === 1 ? "page" : undefined}>V1</a>
+    <a href="/version-2/" aria-current={current === 2 ? "page" : undefined}>V2</a>
+    <a href="/version-3/" aria-current={current === 3 ? "page" : undefined}>V3</a>
+</nav>
+<style>
+    .version-nav {
+        position: fixed;
+        z-index: 20;
+        inset-inline-start: var(--space-s);
+        inset-block-end: var(--space-s);
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        padding: 0 var(--space-s);
+        border: 1px solid var(--color-surface-border);
+        border-radius: 2rem;
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+        box-shadow: 0 3px 16px rgb(0 0 0 / 12%);
+        font-size: var(--text-label);
+        font-weight: 600;
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+        text-decoration: none;
+    }
+    a[aria-current] { text-decoration: underline; }
+    a:focus-visible { outline-color: currentcolor; }
+
+    @media print { .version-nav { display: none; } }
+</style>

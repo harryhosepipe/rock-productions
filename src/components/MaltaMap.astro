@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import islands from "../assets/images/malta/islands.png";
+import world from "../assets/images/malta/world.png";
+---
+
+<section class="malta-map" aria-labelledby="map-title">
+    <div class="map-layout wrapper">
+        <figure class="islands flow">
+            <p class="label">03 / MALTA ON THE MAP</p>
+            <Image src={islands} alt="The islands of Gozo, Comino and Malta, with the ferry crossing and route across Malta marked." width={560} densities={[1, 2]} />
+            <figcaption class="label">MALTA / GOZO / COMINO</figcaption>
+        </figure>
+        <div class="map-description flow">
+            <h2 id="map-title" class="section-title">IN THE HEART OF<br />THE MEDITERRANEAN.</h2>
+            <p class="section-copy">Three islands, one extraordinary place to shoot.<br />An independent republic just south of Sicily,<br />between Europe and North Africa.</p>
+            <Image src={world} alt="World map marking Malta in the Mediterranean, between Europe and North Africa." width={510} densities={[1, 2]} />
+        </div>
+    </div>
+</section>
+
+<style>
+    .malta-map {
+        --flow-space: var(--space-content);
+        --section-title-size: var(--text-map);
+        --section-title-leading: 1;
+
+        padding-block: var(--space-section);
+        color: var(--color-on-accent);
+        background: var(--color-accent);
+    }
+
+    .map-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        gap: var(--space-page);
+    }
+
+    .islands img {
+        inline-size: 100%;
+        aspect-ratio: 560 / 488;
+        object-fit: contain;
+    }
+
+    .map-description img {
+        inline-size: min(100%, 31.875rem);
+        aspect-ratio: 510 / 336;
+        object-fit: contain;
+    }
+
+    @media (width >= 64rem) {
+        .map-layout {
+            grid-template-columns: minmax(0, 560fr) minmax(0, 688fr);
+        }
+    }
+</style>

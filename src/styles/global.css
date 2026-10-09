@@ -1,17 +1,96 @@
+@font-face {
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/montserrat-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/montserrat-medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/montserrat-semibold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-bold.ttf') format('truetype');
+}
+
 /* Tokens */
+@font-face {
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/montserrat-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Pacifico;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/pacifico-regular.ttf') format('truetype');
+}
+
 :root {
   /* Fluid type */
   --step--1: utopia.clamp(13.333, 14.4);
   --step-0: utopia.clamp(16, 18);
   --step-1: utopia.clamp(19.2, 22.5);
-  /*h3 headings*/
+
+  /* h3 headings */
   --step-2: utopia.clamp(23.04, 28.125);
-  /*h2 headings*/
+
+  /* h2 headings */
   --step-3: utopia.clamp(27.648, 35.156);
-  /*h1 headings*/
+
+  /* h1 headings */
   --step-4: utopia.clamp(33.178, 43.945);
-  /*display text*/
+
+  /* display text */
   --step-5: utopia.clamp(39.813, 54.932);
+  --text-label: 0.75rem;
+  --text-navigation: 0.875rem;
+  --text-brand: 0.5625rem;
+  --text-hero: utopia.clamp(56, 160);
+  --text-section: utopia.clamp(48, 88);
+  --text-project: utopia.clamp(20, 26);
+  --text-introduction: utopia.clamp(16, 17);
+  --text-map: utopia.clamp(40, 66);
+  --text-locations: utopia.clamp(44, 82);
+  --text-services: utopia.clamp(48, 80);
+  --text-contact: utopia.clamp(72, 240);
+  --text-stat: utopia.clamp(36, 64);
+  --text-journal-display: utopia.clamp(48, 104);
+  --text-journal-title: utopia.clamp(32, 66);
+  --text-journal-subtitle: utopia.clamp(28, 48);
+  --text-journal-script: utopia.clamp(30, 58);
+  --text-journal-hero: utopia.clamp(48, 100);
+  --text-cinema-heading: utopia.clamp(38, 70);
+  --text-cinema-contact: utopia.clamp(40, 76);
+  --text-cinema-about: utopia.clamp(36, 58);
+  --text-cinema-clients: utopia.clamp(36, 62);
+  --text-cinema-promise: utopia.clamp(24, 36);
+  --text-cinema-card: utopia.clamp(19, 22);
+  --text-cinema-label: 0.6875rem;
+  --text-cinema-body: 0.9375rem;
+  --text-cinema-detail: 0.8125rem;
+  --text-cinema-experience: utopia.clamp(64, 96);
 
   /* Fluid space */
   --space-3xs: utopia.clamp(4, 5);
@@ -33,26 +112,43 @@
   --space-2xl-3xl: utopia.clamp(64, 108);
   --space-s-l: utopia.clamp(16, 36);
   --space-s-xl: utopia.clamp(16, 54);
+  --space-content: utopia.clamp(20, 24);
+  --space-actions: utopia.clamp(24, 32);
+  --space-page: utopia.clamp(24, 64);
+  --space-hero: utopia.clamp(64, 127);
+  --space-caption: utopia.clamp(24, 40);
+  --space-caption-gap: utopia.clamp(24, 128);
+  --space-section: utopia.clamp(48, 80);
+  --space-heading: utopia.clamp(16, 20);
+  --space-services: utopia.clamp(48, 96);
+  --space-cinema-inset: utopia.clamp(24, 48);
+  --space-cinema-radius: utopia.clamp(28, 56);
 
   /* Semantic colors */
-  --color-text: #17212b;
-  --color-text-muted: #52606d;
-  --color-background: #fff;
-  --color-surface: #f3f5f7;
-  --color-border: #cbd2d9;
-  --color-accent: #2563eb;
-  --color-on-accent: #fff;
+  --color-text: #fff;
+  --color-text-muted: #b4c0bf;
+  --color-background: #10252b;
+  --color-cinema-background: #050808;
+  --color-surface: #f4f2ea;
+  --color-on-surface: #10252b;
+  --color-surface-accent: #1d788e;
+  --color-surface-border: #d6dad4;
+  --color-border: rgb(180 192 191 / 20%);
+  --color-accent: #f4c447;
+  --color-on-accent: #10252b;
+  --hero-overlay: linear-gradient(90deg, rgb(6 19 23 / 94%), rgb(6 19 23 / 25%) 63%, rgb(6 19 23 / 4%));
 
   /* Typography */
-  --font-base: system-ui, sans-serif;
-  --font-heading: var(--font-base);
-  --leading-base: 1.6;
-  --leading-heading: 1.1;
+  --font-base: 'Montserrat', sans-serif;
+  --font-heading: 'Barlow Condensed', sans-serif;
+  --leading-base: 1.6667;
+  --leading-heading: 0.9063;
 
   /* Layout */
-  --gutter: var(--space-s-m);
-  --wrapper-max-width: 80rem;
+  --gutter: var(--space-page);
+  --wrapper-max-width: 90rem;
   --flow-space: 1em;
+  --cluster-space: var(--space-content);
 }
 
 /* Global styles */
@@ -62,6 +158,25 @@ body {
   font-family: var(--font-base);
   font-size: var(--step-0);
   line-height: var(--leading-base);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 5px;
+}
+
+img {
+  height: auto;
 }
 
 h1,
@@ -104,4 +219,51 @@ h6 {
 
 .flow > * + * {
   margin-block-start: var(--flow-space);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-space);
+}
+
+/* Utilities */
+.section-title {
+  font-size: var(--section-title-size, var(--text-section));
+  line-height: var(--section-title-leading, 0.9545);
+}
+
+.section-copy {
+  font-size: var(--text-introduction);
+  line-height: 1.6471;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  min-block-size: 2.75rem;
+  text-decoration: none;
+}
+
+.label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  inset-block-start: var(--space-xs);
+  inset-inline-start: var(--gutter);
+  padding: var(--space-xs) var(--space-s);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }

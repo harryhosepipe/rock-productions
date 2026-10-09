@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="214" height="56" viewBox="0 0 214 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ticket / Budget">
+<path id="Vector" d="M2 1H212V20C202 20 202 36 212 36V55H2V36C12 36 12 20 2 20V1Z" fill="#F4F2EA" stroke-width="1.5" stroke="#C99C50"/>
+<g id="Vector_2">
+<path d="M178 8V48Z" fill="black"/>
+<path d="M178 8V9M178 48V47M178 12V14M178 17V19M178 22V24M178 27V29M178 32V34M178 37V39M178 42V44" stroke="#10252B" stroke-opacity="0.3"/>
+</g>
+</g>
+</svg>

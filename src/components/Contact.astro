@@ -1,0 +1,40 @@
+---
+import EnquiryLink from "./EnquiryLink.astro";
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrapper flow">
+        <p class="label">HAVE A SCRIPT, A SHOT LIST, OR JUST A BIG IDEA?</p>
+        <h2 id="contact-title">LET’S ROLL.</h2>
+        <div class="contact-actions cluster">
+            <p>Tell us what you have in mind.<br />We’ll take it from here.</p>
+            <EnquiryLink variant="on-gold" />
+        </div>
+    </div>
+</section>
+
+<style>
+    .contact {
+        --flow-space: var(--space-m);
+
+        padding-block: var(--space-page) var(--space-services);
+        color: var(--color-on-accent);
+        background: var(--color-accent);
+    }
+
+    h2 {
+        font-size: var(--text-contact);
+        line-height: 1.0083;
+        letter-spacing: -0.0125em;
+    }
+
+    .contact-actions {
+        justify-content: space-between;
+        min-block-size: 5.875rem;
+    }
+
+    .contact-actions p {
+        font-size: var(--step-1);
+        line-height: 1.4783;
+    }
+</style>

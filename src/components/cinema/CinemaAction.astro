@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import arrow from "../../assets/images/cinema/arrow-up-right1.svg";
+interface Props { href: string; }
+const { href } = Astro.props;
+---
+<a class="cinema-action" href={href}><span><slot /></span><span class="cinema-action-disc" aria-hidden="true"><Image src={arrow} alt="" /></span></a>
+<style>
+    .cinema-action {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-s);
+        font-size: var(--text-label);
+        font-weight: 600;
+        line-height: 1.5;
+        text-decoration: none;
+    }
+
+    .cinema-action-disc {
+        display: grid;
+        place-items: center;
+        flex: none;
+        inline-size: 3rem;
+        block-size: 3rem;
+        border-radius: 50%;
+        background: var(--color-accent);
+    }
+</style>

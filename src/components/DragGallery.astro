@@ -1,0 +1,218 @@
+---
+interface Props {
+    id: string;
+    label: string;
+    caption: string;
+    itemLabel?: string;
+}
+const { id, label, caption, itemLabel = "item" } = Astro.props;
+---
+<div data-drag-gallery>
+    <div class="gallery-toolbar cluster">
+        <p class="label">{caption}</p>
+        <div class="gallery-controls cluster" hidden>
+            <p class="gallery-hint label">DRAG TO EXPLORE</p>
+            <button type="button" data-direction="previous" aria-label={`Previous ${itemLabel}`} aria-controls={id}>←</button>
+            <button type="button" data-direction="next" aria-label={`Next ${itemLabel}`} aria-controls={id}>→</button>
+        </div>
+    </div>
+    <div id={id} class="gallery-rail" tabindex="0" role="region" aria-label={`${label}. Swipe, drag, or use the arrow keys to explore.`}>
+        <slot />
+    </div>
+</div>
+<script>
+    for (const gallery of document.querySelectorAll<HTMLElement>("[data-drag-gallery]")) {
+        const rail = gallery.querySelector<HTMLElement>(".gallery-rail");
+        const controls = gallery.querySelector<HTMLElement>(".gallery-controls");
+        const previous = gallery.querySelector<HTMLButtonElement>('[data-direction="previous"]');
+        const next = gallery.querySelector<HTMLButtonElement>('[data-direction="next"]');
+        if (!rail || !controls || !previous || !next) continue;
+
+        controls.hidden = false;
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+        let pointer: number | null = null;
+        let startX = 0;
+        let startScroll = 0;
+        let lastX = 0;
+        let lastTime = 0;
+        let velocity = 0;
+        let frame = 0;
+        let dragged = false;
+
+        const syncControls = () => {
+            previous.disabled = rail.scrollLeft <= 1;
+            next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 1;
+        };
+        const stopMomentum = () => {
+            cancelAnimationFrame(frame);
+            frame = 0;
+            delete gallery.dataset.dragging;
+        };
+        const move = (direction: number) => {
+            stopMomentum();
+            const cards = rail.querySelectorAll<HTMLElement>(":scope > *");
+            const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth;
+            rail.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? "instant" : "smooth" });
+        };
+        previous.addEventListener("click", () => move(-1));
+        next.addEventListener("click", () => move(1));
+        rail.addEventListener("scroll", syncControls, { passive: true });
+        new ResizeObserver(syncControls).observe(rail);
+
+        rail.addEventListener("keydown", (event) => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            if (event.key.startsWith("Arrow")) move(event.key === "ArrowRight" ? 1 : -1);
+            else {
+                stopMomentum();
+                rail.scrollTo({ left: event.key === "Home" ? 0 : rail.scrollWidth, behavior: reducedMotion.matches ? "instant" : "smooth" });
+            }
+        });
+
+        // Touch keeps the browser's native scrolling and momentum. Mouse/pen gain drag support.
+        rail.addEventListener("pointerdown", (event) => {
+            stopMomentum();
+            dragged = false;
+            if (event.pointerType === "touch" || !event.isPrimary || event.button !== 0) return;
+            pointer = event.pointerId;
+            startX = lastX = event.clientX;
+            startScroll = rail.scrollLeft;
+            lastTime = performance.now();
+            velocity = 0;
+            dragged = false;
+        });
+        rail.addEventListener("dragstart", event => event.preventDefault());
+        rail.addEventListener("click", event => {
+            if (dragged && event.detail !== 0) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+        }, true);
+        rail.addEventListener("pointermove", (event) => {
+            if (event.pointerId !== pointer) return;
+            if (!dragged && Math.abs(event.clientX - startX) < 5) return;
+            if (!dragged) {
+                dragged = true;
+                gallery.dataset.dragging = "true";
+                rail.setPointerCapture(event.pointerId);
+            }
+            const now = performance.now();
+            const measuredVelocity = Math.max(-2, Math.min(2, (lastX - event.clientX) / Math.max(now - lastTime, 8)));
+            velocity = velocity * 0.65 + measuredVelocity * 0.35;
+            rail.scrollLeft = startScroll + startX - event.clientX;
+            lastX = event.clientX;
+            lastTime = now;
+        });
+        const release = (cancelled = false) => {
+            if (pointer === null) return;
+            const id = pointer;
+            pointer = null;
+            if (rail.hasPointerCapture(id)) rail.releasePointerCapture(id);
+            if (cancelled || reducedMotion.matches || !dragged) {
+                stopMomentum();
+                return;
+            }
+            if (performance.now() - lastTime > 100) velocity = 0;
+            delete gallery.dataset.dragging;
+
+            const maximum = rail.scrollWidth - rail.clientWidth;
+            const projected = Math.max(0, Math.min(maximum, rail.scrollLeft + velocity * 180));
+            const cards = Array.from(rail.querySelectorAll<HTMLElement>(":scope > *"));
+            const stops = cards.map(card => Math.min(maximum, card.offsetLeft - cards[0].offsetLeft));
+            const target = stops.reduce((nearest, stop) => Math.abs(stop - projected) < Math.abs(nearest - projected) ? stop : nearest, 0);
+            const started = performance.now();
+            const displacement = rail.scrollLeft - target;
+            const damping = 0.009;
+            const initialSlope = velocity + damping * displacement;
+
+            // A critically damped spring carries the release velocity into one continuous settle.
+            // CSS snapping stays off, so there is no second jump when the animation ends.
+            const settle = (now: number) => {
+                const elapsed = now - started;
+                const decay = Math.exp(-damping * elapsed);
+                const remaining = (displacement + initialSlope * elapsed) * decay;
+                const speed = (initialSlope - damping * (displacement + initialSlope * elapsed)) * decay;
+                rail.scrollLeft = target + remaining;
+                if (Math.abs(remaining) < 0.25 && Math.abs(speed) < 0.005) {
+                    rail.scrollLeft = target;
+                    stopMomentum();
+                } else frame = requestAnimationFrame(settle);
+            };
+            frame = requestAnimationFrame(settle);
+        };
+        rail.addEventListener("pointerup", () => release());
+        rail.addEventListener("pointercancel", () => release(true));
+        rail.addEventListener("lostpointercapture", () => release(true));
+        rail.addEventListener("pointerleave", () => { if (!dragged) release(true); });
+        rail.addEventListener("wheel", stopMomentum, { passive: true });
+        window.addEventListener("blur", () => { release(true); stopMomentum(); });
+        reducedMotion.addEventListener("change", stopMomentum);
+        syncControls();
+    }
+</script>
+<style>
+    .gallery-toolbar {
+        justify-content: space-between;
+        margin-block-end: var(--space-m);
+    }
+
+    .gallery-hint {
+        color: var(--color-text-muted);
+        margin-inline-end: var(--space-s);
+    }
+    .gallery-controls { --cluster-space: var(--space-xs); }
+    .gallery-controls[hidden] { display: none; }
+
+    button {
+        display: grid;
+        place-items: center;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    button:disabled {
+        opacity: 0.3;
+        cursor: default;
+    }
+
+    button:hover:enabled {
+        border-color: var(--gallery-accent, var(--color-accent));
+        color: var(--gallery-accent, var(--color-accent));
+    }
+
+    .gallery-rail {
+        position: relative;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 84%;
+        gap: var(--space-content);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--gallery-accent, var(--color-accent)) transparent;
+        padding-block: var(--space-2xs) var(--space-content);
+        cursor: grab;
+        user-select: none;
+    }
+
+    [data-dragging] .gallery-rail {
+        cursor: grabbing;
+    }
+
+    @media (width >= 40rem) {
+        .gallery-rail { grid-auto-columns: 46%; }
+    }
+
+    @media (width >= 64rem) {
+        .gallery-rail { grid-auto-columns: 31%; }
+    }
+
+    @media (pointer: coarse) {
+        .gallery-hint { display: none; }
+    }
+</style>

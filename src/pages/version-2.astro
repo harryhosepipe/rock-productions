@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Journal from "../components/journal/Journal.astro";
+import VersionNav from "../components/VersionNav.astro";
+import "../styles/journal.css";
+---
+<BaseLayout title="Version 2 — Rock Productions" description="The production journal. A new direction for Rock Productions, Malta.">
+    <Journal />
+    <VersionNav current={2} />
+</BaseLayout>

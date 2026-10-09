@@ -1,0 +1,117 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import emilioPucci from "../assets/images/work/emilio-pucci.jpg";
+import cocaCola from "../assets/images/work/coca-cola.jpg";
+import mossBros from "../assets/images/work/moss-bros.jpg";
+---
+
+<section id="work" class="selected-work" aria-labelledby="work-title">
+    <div class="wrapper flow">
+        <div class="work-intro">
+            <div class="work-heading flow">
+                <p class="label">01 / SELECTED WORK</p>
+                <h2 id="work-title">MADE HERE.<br />SEEN EVERYWHERE.</h2>
+            </div>
+            <div class="work-description flow">
+                <p>From global campaigns to great stories.<br />A few productions we helped bring to life.</p>
+                <a class="all-work label" href="https://rockproductionsmalta.com/work.html">
+                    EXPLORE ALL WORK <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+        <div class="work-grid">
+            <ProjectCard
+                title="Emilio Pucci — SS20"
+                discipline="STILLS & FILM"
+                image={emilioPucci}
+                href="https://rockproductionsmalta.com/work/emilio-pucci-ss20-campaign.html"
+                featured
+            />
+            <div class="more-work">
+                <ProjectCard
+                    title="Coca-Cola"
+                    discipline="STILLS"
+                    image={cocaCola}
+                    href="https://rockproductionsmalta.com/work/coca-cola-2.html"
+                />
+                <ProjectCard
+                    title="Moss Bros"
+                    discipline="STILLS"
+                    image={mossBros}
+                    href="https://rockproductionsmalta.com/work/moss-bros.html"
+                />
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .selected-work {
+        --flow-space: var(--space-caption);
+
+        padding-block: var(--space-section) var(--space-page);
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    .work-intro,
+    .work-grid,
+    .more-work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: var(--space-actions);
+    }
+
+    .work-heading {
+        --flow-space: var(--space-heading);
+    }
+
+    h2 {
+        font-size: var(--text-section);
+        line-height: 0.9545;
+    }
+
+    .work-description {
+        --flow-space: var(--space-content);
+
+        font-size: var(--text-introduction);
+        line-height: 1.6471;
+    }
+
+    .all-work {
+        display: inline-flex;
+        align-items: baseline;
+        gap: var(--space-2xs);
+        min-block-size: 2.75rem;
+        text-decoration: none;
+    }
+
+    .all-work:hover {
+        text-decoration: underline;
+    }
+
+    .all-work:focus-visible {
+        outline-color: currentcolor;
+    }
+
+    .more-work {
+        gap: var(--space-content);
+    }
+
+    @media (width >= 64rem) {
+        .work-intro {
+            grid-template-columns: minmax(0, 848fr) minmax(0, 400fr);
+            gap: var(--space-page);
+            min-block-size: 14.75rem;
+        }
+
+        .work-description {
+            padding-block-start: 2.75rem;
+        }
+
+        .work-grid {
+            grid-template-columns: minmax(0, 97fr) minmax(0, 63fr);
+        }
+    }
+</style>

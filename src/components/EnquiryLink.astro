@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+interface Props {
+    variant?: "navigation" | "primary" | "on-gold";
+}
+
+const { variant = "primary" } = Astro.props;
+const isNavigation = variant === "navigation";
+---
+
+<a
+    class="enquiry-link"
+    data-variant={variant}
+    href={isNavigation ? "#contact" : "https://rockproductionsmalta.com/contactrock.html#budgetform"}
+>
+    <span>{isNavigation ? "Let’s talk" : "START A PROJECT"}</span>
+    <span class="enquiry-arrow" aria-hidden="true">
+        <Image
+            src={isNavigation ? "/images/nav-arrow-up-right.svg" : variant === "on-gold" ? "/images/arrow-up-right-white.svg" : "/images/arrow-up-right.svg"}
+            width={isNavigation ? 18 : 20}
+            height={isNavigation ? 18 : 20}
+            alt=""
+        />
+    </span>
+</a>
+
+<style>
+    .enquiry-link {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-content);
+        min-block-size: 3.5rem;
+        inline-size: 15rem;
+        max-inline-size: 100%;
+        padding: var(--space-xs) var(--space-content);
+        color: var(--color-on-accent);
+        background: var(--color-accent);
+        font-size: var(--text-label);
+        font-weight: 600;
+        line-height: 1.5;
+        text-decoration: none;
+    }
+
+    .enquiry-link:hover {
+        text-decoration: underline;
+    }
+
+    .enquiry-arrow {
+        flex: none;
+    }
+
+    .enquiry-link[data-variant="on-gold"] {
+        color: var(--color-text);
+        background: var(--color-background);
+    }
+
+    .enquiry-link[data-variant="on-gold"]:focus-visible {
+        outline-color: var(--color-background);
+    }
+
+    .enquiry-link[data-variant="navigation"] {
+        inline-size: 9.75rem;
+        min-block-size: 2.75rem;
+        padding: 0;
+        color: var(--color-text);
+        background: transparent;
+        font-size: var(--text-navigation);
+        font-weight: 500;
+    }
+
+    [data-variant="navigation"] .enquiry-arrow {
+        display: grid;
+        place-items: center;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        border-radius: 50%;
+        background: var(--color-accent);
+    }
+</style>

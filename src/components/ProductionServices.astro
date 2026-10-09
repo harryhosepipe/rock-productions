@@ -1,0 +1,88 @@
+---
+const services = [
+    { title: "Plan & prepare", detail: "Pre-production, budgeting, locations & permits." },
+    { title: "Bring the right people", detail: "Experienced crew, casting & local production support." },
+    { title: "Make it happen", detail: "Equipment rental, art department & on-set coordination." },
+    { title: "Take care of the details", detail: "Travel, accommodation & post-production support." },
+];
+---
+
+<section id="services" class="services" aria-labelledby="services-title">
+    <div class="services-layout wrapper">
+        <div class="services-intro flow">
+            <p class="eyebrow label">05 / YOUR PEOPLE ON THE GROUND</p>
+            <h2 id="services-title" class="section-title">BIG ON IDEAS.<br />SOLID ON<br />DETAILS.</h2>
+            <p class="section-copy">20+ years of international production experience. One well-connected local team, with you from first brief to final wrap.</p>
+            <a class="text-link label" href="https://rockproductionsmalta.com/aboutus.html">MEET ROCK PRODUCTIONS <span aria-hidden="true">↗</span></a>
+        </div>
+        <ol class="service-list">
+            {services.map(({ title, detail }, index) => (
+                <li>
+                    <div class="service-heading"><span class="label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3></div>
+                    <p class="section-copy">{detail}</p>
+                </li>
+            ))}
+        </ol>
+    </div>
+</section>
+
+<style>
+    .services {
+        --section-title-size: var(--text-services);
+        --section-title-leading: 0.975;
+
+        padding-block: var(--space-services);
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    .services-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-page);
+    }
+
+    .services-intro { --flow-space: var(--space-m); }
+    .eyebrow, .service-heading .label { color: var(--color-surface-accent); }
+    .text-link:focus-visible { outline-color: currentcolor; }
+
+    .service-list {
+        display: grid;
+        gap: var(--space-caption);
+        padding: 0;
+        list-style: none;
+    }
+
+    .service-list li {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-s);
+        padding-block-end: var(--space-s);
+        border-block-end: 1px solid var(--color-surface-border);
+    }
+
+    .service-heading {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        gap: var(--space-content);
+    }
+
+    h3 {
+        font-family: inherit;
+        font-size: var(--step-2);
+        font-weight: 500;
+        line-height: 1.2857;
+    }
+
+    @media (width >= 64rem) {
+        .services-layout {
+            grid-template-columns: minmax(0, 484fr) minmax(0, 764fr);
+            min-block-size: 39rem;
+        }
+
+        .service-list {
+            align-content: start;
+            gap: var(--space-xl);
+        }
+    }
+</style>

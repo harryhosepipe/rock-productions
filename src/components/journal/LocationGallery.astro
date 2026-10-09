@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import DragGallery from "../DragGallery.astro";
+import { locationPhotos } from "../../data/location-photos";
+---
+<div class="location-gallery">
+    <DragGallery id="location-rail" label="Location photographs" itemLabel="location" caption={`THE LOCATION NOTEBOOK / ${locationPhotos.length} SETTINGS`}>
+        {locationPhotos.map(({image,title,type,alt},index)=><figure class="location-frame">
+            <Image src={image} alt={alt} width={720} widths={[400,720,1000]} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 82vw" draggable="false" />
+            <figcaption><div class="location-caption"><h3>{title}</h3><span class="label">{String(index + 1).padStart(2,"0")}</span></div><p class="label">{type}</p></figcaption>
+        </figure>)}
+    </DragGallery>
+</div>
+<style>
+    .location-gallery { --gallery-accent: var(--journal-ochre); }
+
+    .location-frame {
+        min-inline-size: 0;
+        padding: var(--space-xs);
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+        user-select: none;
+    }
+
+    .location-frame img {
+        inline-size: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    figcaption { padding-block: var(--space-s) var(--space-2xs); }
+
+    .location-caption {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-xs);
+        margin-block-end: var(--space-2xs);
+    }
+
+    .location-frame h3 {
+        font-size: var(--text-introduction);
+        font-weight: 500;
+        line-height: 1.5;
+        text-wrap: initial;
+    }
+
+    figcaption .label { color: var(--journal-teal); }
+
+</style>

@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+---
+
+<footer class="site-footer">
+    <div class="wrapper flow">
+        <div class="footer-details">
+            <a class="footer-brand" href="#top" aria-label="Rock Productions, back to top">
+                <Image src="/images/rock-productions-logo.svg" width={776.248} height={310.7} alt="Rock Productions" />
+            </a>
+            <div class="footer-contact flow">
+                <p class="label">SAY HELLO</p>
+                <a class="email" href="mailto:info@rockproductionsmalta.com">info@rockproductionsmalta.com</a>
+                <p class="phone-numbers"><a href="tel:+35627359999">+356 2735 9999</a><span aria-hidden="true"> / </span><a href="tel:+35699613344">+356 9961 3344</a></p>
+            </div>
+            <div class="footer-address flow">
+                <p class="label">OUR ISLAND HOME</p>
+                <address>67 Marina Street, Pieta<br />PTA 9045, Malta</address>
+            </div>
+        </div>
+        <div class="footer-bottom cluster label">
+            <p>© ROCK PRODUCTIONS MALTA LTD.</p>
+            <nav class="social-links cluster" aria-label="Social media">
+                <a href="https://www.instagram.com/rockprodmalta/">INSTAGRAM <span aria-hidden="true">↗</span></a>
+                <a href="https://www.facebook.com/RockProductionsMalta/">FACEBOOK <span aria-hidden="true">↗</span></a>
+            </nav>
+            <a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        --flow-space: var(--space-actions);
+
+        padding-block: var(--space-page);
+        font-size: var(--text-introduction);
+    }
+
+    .footer-details {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-caption);
+    }
+
+    .footer-brand {
+        display: block;
+        inline-size: 11.5rem;
+        max-inline-size: 100%;
+    }
+    .footer-contact, .footer-address { --flow-space: var(--space-s); }
+    .label { color: var(--color-text-muted); }
+    a { text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .email {
+        display: block;
+        font-size: var(--step-1);
+        overflow-wrap: anywhere;
+    }
+    address { font-style: normal; }
+
+    .phone-numbers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2xs);
+    }
+
+    .footer-bottom {
+        justify-content: space-between;
+        padding-block-start: var(--space-actions);
+        border-block-start: 1px solid var(--color-text-muted);
+    }
+
+    .footer-bottom a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+        min-block-size: 2.75rem;
+        color: var(--color-text);
+    }
+    .social-links { --cluster-space: var(--space-s); }
+
+    @media (width >= 64rem) {
+        .footer-details {
+            grid-template-columns: minmax(0, 274fr) minmax(0, 550fr) minmax(0, 360fr);
+            gap: var(--space-page);
+            min-block-size: 11rem;
+        }
+    }
+</style>

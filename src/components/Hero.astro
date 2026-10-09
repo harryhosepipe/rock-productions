@@ -1,0 +1,107 @@
+---
+import { Image } from "astro:assets";
+import blueLagoon from "../assets/images/blue-lagoon.jpg";
+import EnquiryLink from "./EnquiryLink.astro";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+    <Image class="hero-image" src={blueLagoon} alt="" loading="eager" fetchpriority="high" />
+    <div class="hero-layout wrapper">
+        <div class="hero-content flow">
+            <p class="hero-eyebrow label">FILM. &nbsp;STILLS. &nbsp;PRODUCTION. &nbsp;MALTA.</p>
+            <h1 id="hero-title">YOUR VISION.<br />OUR ISLAND.</h1>
+            <p class="hero-introduction">
+                Big ideas find their home here. Full-service film, photo<br class="desktop-break" />{
+                    " "
+                }and TV production on the islands of Malta.
+            </p>
+            <div class="hero-actions cluster">
+                <EnquiryLink />
+                <a class="showreel-link label" href="https://rockproductionsmalta.com/work.html">
+                    <span aria-hidden="true">▶</span> WATCH OUR SHOWREEL
+                </a>
+            </div>
+        </div>
+        <div class="hero-caption cluster label">
+            <p>MALTA, GOZO &amp; COMINO</p>
+            <p>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></p>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .hero-image,
+    .hero::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+    }
+
+    .hero-image {
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .hero::before {
+        z-index: 0;
+        content: "";
+        background: var(--hero-overlay);
+        pointer-events: none;
+    }
+
+    .hero-layout {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-block-size: 49.25rem;
+    }
+
+    .hero-content {
+        --flow-space: var(--space-content);
+
+        padding-block: var(--space-hero) var(--space-xl);
+    }
+    .hero-eyebrow { color: var(--color-accent); }
+
+    h1 {
+        font-size: var(--text-hero);
+        letter-spacing: -0.0063em;
+    }
+    .hero-introduction { max-inline-size: 41.25rem; }
+    .hero-actions { --cluster-space: var(--space-actions); }
+
+    .showreel-link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        min-block-size: 2.75rem;
+        text-decoration: none;
+    }
+    .showreel-link:hover { text-decoration: underline; }
+    .showreel-link span { font-size: 0.65em; }
+
+    .hero-caption {
+        --cluster-space: var(--space-caption-gap);
+
+        margin-block-start: auto;
+        padding-block: var(--space-content) var(--space-caption);
+    }
+
+    @media (width < 54rem) {
+        .hero-layout { min-block-size: calc(100svh - 7rem); }
+        .desktop-break { display: none; }
+
+        .hero-caption {
+            --cluster-space: var(--space-content);
+
+            justify-content: space-between;
+        }
+    }
+</style>
