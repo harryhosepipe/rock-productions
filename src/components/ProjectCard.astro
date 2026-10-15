@@ -8,13 +8,12 @@ interface Props {
     image: ImageMetadata;
     href: string;
     featured?: boolean;
-    variant?: "cinema" | "location";
 }
 
-const { title, discipline, image, href, featured = false, variant } = Astro.props;
+const { title, discipline, image, href, featured = false } = Astro.props;
 ---
 
-<a class="project-card" data-variant={variant ?? (featured ? "featured" : undefined)} href={href}>
+<a class="project-card" data-variant={featured ? "featured" : undefined} href={href}>
     <Image
         src={image}
         width={featured ? 776 : 504}
@@ -26,7 +25,7 @@ const { title, discipline, image, href, featured = false, variant } = Astro.prop
     />
     <div class="project-caption">
         <h3>{title}</h3>
-        <span class="label">{discipline} {!variant && <span aria-hidden="true">↗</span>}</span>
+        <span class="label">{discipline} <span aria-hidden="true">↗</span></span>
     </div>
 </a>
 
@@ -83,29 +82,4 @@ const { title, discipline, image, href, featured = false, variant } = Astro.prop
         aspect-ratio: 776 / 668;
     }
 
-    .project-card:where([data-variant="cinema"], [data-variant="location"]) {
-        gap: var(--space-heading);
-    }
-
-    .project-card[data-variant="cinema"] img {
-        aspect-ratio: 424 / 404;
-        border-radius: 1.75rem;
-    }
-
-    .project-card[data-variant="location"] img {
-        aspect-ratio: 424 / 210;
-        border-radius: 1.5rem;
-    }
-
-    .project-card[data-variant="cinema"] h3 { font-size: var(--text-cinema-card); }
-    .project-card[data-variant="location"] h3 { font-size: var(--step-0); }
-
-    .project-card:where([data-variant="cinema"], [data-variant="location"]) .label {
-        flex: 0 0 6.25rem;
-        font-size: var(--text-cinema-label);
-        font-weight: 400;
-        letter-spacing: 0.0625rem;
-    }
-
-    .project-card[data-variant="location"] .label { font-size: var(--text-brand); }
 </style>

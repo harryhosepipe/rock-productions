@@ -39,14 +39,6 @@
   src: url('/fonts/montserrat-bold.ttf') format('truetype');
 }
 
-@font-face {
-  font-family: Pacifico;
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/pacifico-regular.ttf') format('truetype');
-}
-
 :root {
   /* Fluid type */
   --step--1: utopia.clamp(13.333, 14.4);
@@ -76,21 +68,6 @@
   --text-services: utopia.clamp(48, 80);
   --text-contact: utopia.clamp(72, 240);
   --text-stat: utopia.clamp(36, 64);
-  --text-journal-display: utopia.clamp(48, 104);
-  --text-journal-title: utopia.clamp(32, 66);
-  --text-journal-subtitle: utopia.clamp(28, 48);
-  --text-journal-script: utopia.clamp(30, 58);
-  --text-journal-hero: utopia.clamp(48, 100);
-  --text-cinema-heading: utopia.clamp(38, 70);
-  --text-cinema-contact: utopia.clamp(40, 76);
-  --text-cinema-about: utopia.clamp(36, 58);
-  --text-cinema-clients: utopia.clamp(36, 62);
-  --text-cinema-promise: utopia.clamp(24, 36);
-  --text-cinema-card: utopia.clamp(19, 22);
-  --text-cinema-label: 0.6875rem;
-  --text-cinema-body: 0.9375rem;
-  --text-cinema-detail: 0.8125rem;
-  --text-cinema-experience: utopia.clamp(64, 96);
 
   /* Fluid space */
   --space-3xs: utopia.clamp(4, 5);
@@ -121,14 +98,11 @@
   --space-section: utopia.clamp(48, 80);
   --space-heading: utopia.clamp(16, 20);
   --space-services: utopia.clamp(48, 96);
-  --space-cinema-inset: utopia.clamp(24, 48);
-  --space-cinema-radius: utopia.clamp(28, 56);
 
   /* Semantic colors */
   --color-text: #fff;
   --color-text-muted: #b4c0bf;
   --color-background: #10252b;
-  --color-cinema-background: #050808;
   --color-surface: #f4f2ea;
   --color-on-surface: #10252b;
   --color-surface-accent: #1d788e;
