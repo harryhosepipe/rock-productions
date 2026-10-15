@@ -4,7 +4,7 @@ The Rock Productions website, built with Astro. The client selected version 1 (t
 
 ## Development
 
-Requires Node.js 22.12 or newer and pnpm 11.22, managed by Vite+.
+Requires Node.js 22.22 or newer and pnpm 11.22, managed by Vite+.
 
 Run all commands from the repository root (`Rock Productions/`).
 
