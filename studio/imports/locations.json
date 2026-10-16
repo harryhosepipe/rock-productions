@@ -1,0 +1,1423 @@
+{
+  "sourcePageUrl": "https://rockproductionsmalta.com/locationsrock.html",
+  "locations": [
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Comino-Beach.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Comino-Beach-595x274.jpg",
+      "sortOrder": 1,
+      "name": "Comino beach",
+      "alt": "Turquoise water and a sandy beach framed by low rocky islands.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/6df3f5f0e0a8e972f7816d87eabba925309e79c56d167671aca17439c54da6e2.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/6df3f5f0e0a8e972f7816d87eabba925309e79c56d167671aca17439c54da6e2-595x413.jpg",
+      "sortOrder": 2,
+      "name": "Street with red telephone box",
+      "alt": "A red telephone box beside colourful doors and limestone townhouses.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Place.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Place-595x298.jpg",
+      "sortOrder": 3,
+      "name": "Narrow stone stairway",
+      "alt": "A steep stone staircase with a handrail between weathered limestone walls.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/69e6d1e89c3acdffad1fbda1b82a692a.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/69e6d1e89c3acdffad1fbda1b82a692a-595x685.jpg",
+      "sortOrder": 4,
+      "name": "Harbour-view balcony",
+      "alt": "A shaded balcony with a table and chairs overlooking a harbour and waterfront buildings.",
+      "categories": ["leisure", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12063070_1743182009246328_1809824934_n.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12063070_1743182009246328_1809824934_n-595x1059.jpg",
+      "sortOrder": 5,
+      "name": "Weathered limestone balconies",
+      "alt": "Old limestone facades with wooden balconies and shuttered windows.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12070859_163486970664158_1805548727_n.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12070859_163486970664158_1805548727_n-595x791.jpg",
+      "sortOrder": 6,
+      "name": "Traditional town balconies",
+      "alt": "Tall townhouses with enclosed Maltese balconies above a narrow street.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12070963_1652995208293200_473978391_n.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12070963_1652995208293200_473978391_n-595x1057.jpg",
+      "sortOrder": 7,
+      "name": "Sea at sunset",
+      "alt": "The sun setting over calm water beneath a patterned evening sky.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12081113_542627719247147_762806786_n.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12081113_542627719247147_762806786_n-595x793.jpg",
+      "sortOrder": 8,
+      "name": "Arched townhouse doorway",
+      "alt": "A pale double door beneath a carved limestone arch and upper window.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/1389477_881002571981258_1147041709_n.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/1389477_881002571981258_1147041709_n-595x726.jpg",
+      "sortOrder": 9,
+      "name": "Historic industrial building collage",
+      "alt": "Four views of a weathered industrial building with large windows and open interiors.",
+      "categories": ["industry"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/St-Georges-Square-Valletta.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/St-Georges-Square-Valletta-595x333.jpg",
+      "sortOrder": 10,
+      "name": "St George's Square, Valletta",
+      "alt": "An illuminated colonnaded building beside St George's Square at night.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Bay-Street.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Bay-Street-595x196.jpg",
+      "sortOrder": 11,
+      "name": "Bay Street at dusk",
+      "alt": "The Bay Street shopping complex and surrounding streets illuminated at dusk.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-house-2.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-house-2-595x214.jpg",
+      "sortOrder": 12,
+      "name": "Mdina house with pale blue door",
+      "alt": "A limestone house in Mdina with a pale blue door and flowering plants.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Victoria-Gardens-Ibragg-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Victoria-Gardens-Ibragg-1-595x397.jpg",
+      "sortOrder": 13,
+      "name": "Victoria Gardens, Ibragg – pool",
+      "alt": "A modern glass-fronted villa beside a long pool overlooking the sea.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151213_152011_resized.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151213_152011_resized-595x1057.jpg",
+      "sortOrder": 14,
+      "name": "Limestone steps and high walls",
+      "alt": "A quiet stepped passage enclosed by high limestone walls.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151213_150854_resized.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151213_150854_resized-595x335.jpg",
+      "sortOrder": 15,
+      "name": "Historic stone square",
+      "alt": "An open paved square surrounded by limestone buildings and a large arched entrance.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151213_150713_resized.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151213_150713_resized-595x335.jpg",
+      "sortOrder": 16,
+      "name": "Square with stone clock tower",
+      "alt": "A broad paved square with a tall stone clock tower and low historic buildings.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151213_145232_resized.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151213_145232_resized-595x335.jpg",
+      "sortOrder": 17,
+      "name": "Vaulted stone passage",
+      "alt": "A shaded vaulted corridor opening through a sunlit stone arch.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151211_154622_resized.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151211_154622_resized-595x1057.jpg",
+      "sortOrder": 18,
+      "name": "Tree-lined historic courtyard",
+      "alt": "A leafy courtyard beside a historic stone building with pointed arches.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151114_102923_resized.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151114_102923_resized-595x335.jpg",
+      "sortOrder": 19,
+      "name": "Lush garden steps",
+      "alt": "Stone steps climb through dense green planting beneath mature trees.",
+      "categories": ["countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151026_164540_resized.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151026_164540_resized-595x335.jpg",
+      "sortOrder": 20,
+      "name": "Rocky coastal inlet",
+      "alt": "A rocky shoreline and sheltered inlet beneath flat-topped sea cliffs.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-streets-4.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-streets-4-595x335.jpg",
+      "sortOrder": 21,
+      "name": "Mdina street corner",
+      "alt": "A sunlit limestone street corner in Mdina with pale shutters and potted plants.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-house.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-house-595x394.jpg",
+      "sortOrder": 22,
+      "name": "Mdina house with flowers",
+      "alt": "A pale blue doorway and pink climbing flowers outside a limestone house in Mdina.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-streets-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-streets-1-595x475.jpg",
+      "sortOrder": 23,
+      "name": "Mdina winding lane",
+      "alt": "A narrow paved lane curves between tall limestone houses in Mdina.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-streets-5.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-streets-5-595x793.jpg",
+      "sortOrder": 24,
+      "name": "Mdina sunlit alley",
+      "alt": "A tight alley between honey-coloured limestone walls in Mdina.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-Narrow-Streets.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mdina-Narrow-Streets-595x395.jpg",
+      "sortOrder": 25,
+      "name": "Mdina arched narrow street",
+      "alt": "A narrow Mdina street passes beneath an arch between old stone buildings.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-streets-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-streets-1-595x398.jpg",
+      "sortOrder": 26,
+      "name": "Valletta colourful balconies",
+      "alt": "A stepped Valletta street lined with brightly coloured enclosed balconies.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valetta-corner.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valetta-corner-595x300.jpg",
+      "sortOrder": 27,
+      "name": "Valletta corner building",
+      "alt": "A stone corner building and street shrine at a junction of sloping Valletta streets.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-streets-2.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-streets-2-595x889.jpg",
+      "sortOrder": 28,
+      "name": "Valletta shaded street",
+      "alt": "A long narrow Valletta street bordered by tall stone buildings and balconies.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000015139140Medium.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000015139140Medium-595x409.jpg",
+      "sortOrder": 29,
+      "name": "Waterfront church and promenade",
+      "alt": "A waterfront promenade beside a tall church and rows of seafront buildings.",
+      "categories": ["towns", "coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/3fec66216e59ce88e6f5acaf2a4fd81e-large.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/3fec66216e59ce88e6f5acaf2a4fd81e-large-595x373.jpg",
+      "sortOrder": 30,
+      "name": "Modern residential courtyard",
+      "alt": "A landscaped courtyard surrounded by white contemporary apartment buildings.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/MMA001cDavidPisani.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/MMA001cDavidPisani-595x691.jpg",
+      "sortOrder": 31,
+      "name": "Angular contemporary building",
+      "alt": "A dramatic cantilevered contemporary building with dark cladding and a white base.",
+      "categories": ["heritage"],
+      "credit": "David Pisani"
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Luxury-penthouse-patio-furniture-balcony.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Luxury-penthouse-patio-furniture-balcony-595x395.jpg",
+      "sortOrder": 32,
+      "name": "Luxury penthouse terrace",
+      "alt": "White outdoor sofas line a spacious penthouse terrace overlooking the sea.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151025_155126.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151025_155126-595x335.jpg",
+      "sortOrder": 33,
+      "name": "Industrial hall with arched window",
+      "alt": "An empty stone-walled industrial hall with a large arched window and timber floor.",
+      "categories": ["industry", "interiors"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151025_155105.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151025_155105-595x335.jpg",
+      "sortOrder": 34,
+      "name": "Industrial hall interior",
+      "alt": "A long industrial hall with stone walls, timber flooring and work tables.",
+      "categories": ["industry", "interiors"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151025_155001.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151025_155001-595x335.jpg",
+      "sortOrder": 35,
+      "name": "Workshop with timber crate",
+      "alt": "A wooden crate stands in a sunlit room with tall windows and exposed stone walls.",
+      "categories": ["industry", "interiors"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151025_122935.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20151025_122935-595x335.jpg",
+      "sortOrder": 36,
+      "name": "Open industrial workshop",
+      "alt": "Work tables stand in a spacious weathered workshop with tall arched windows.",
+      "categories": ["industry", "interiors"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12081282_1744954825728537_233046_n.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12081282_1744954825728537_233046_n-595x396.jpg",
+      "sortOrder": 37,
+      "name": "Sunlit factory windows",
+      "alt": "Warm sunlight falls through a row of large windows in an empty industrial room.",
+      "categories": ["industry", "interiors"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12139686_553018991528988_1747717668_n.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/12139686_553018991528988_1747717668_n-595x744.jpg",
+      "sortOrder": 38,
+      "name": "Limestone balcony facade",
+      "alt": "A tall limestone building with projecting stone balconies above a narrow street.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta_-_Valletta_-_Pjazza_KastiljaAuberge_de_Castille_01_ies.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta_-_Valletta_-_Pjazza_KastiljaAuberge_de_Castille_01_ies-595x397.jpg",
+      "sortOrder": 39,
+      "name": "Castille Square, Valletta",
+      "alt": "The ornate facade of Auberge de Castille beside its paved square in Valletta.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/1d.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/1d-595x341.jpg",
+      "sortOrder": 40,
+      "name": "Colonnaded square by day",
+      "alt": "A neoclassical colonnade with a clock and flagpoles beside a paved square.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/1426698203.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/1426698203-595x280.jpg",
+      "sortOrder": 41,
+      "name": "Townhouse with red doors",
+      "alt": "An ornate stone townhouse with red doors, enclosed balconies and a red telephone box.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Palio-s-Terrace-and-Quadro_Reception-set-up-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Palio-s-Terrace-and-Quadro_Reception-set-up-1-595x397.jpg",
+      "sortOrder": 42,
+      "name": "Palio's terrace and staircase",
+      "alt": "A white terrace and sweeping double staircase outside a large waterfront building.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/City-Gate-Valletta-5.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/City-Gate-Valletta-5-595x397.jpg",
+      "sortOrder": 43,
+      "name": "City Gate, Valletta – avenue",
+      "alt": "Pedestrians walk between the contemporary Parliament building and a limestone arcade.",
+      "categories": ["heritage", "towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/City-Gate-Valletta-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/City-Gate-Valletta-1-595x452.jpg",
+      "sortOrder": 44,
+      "name": "City Gate, Valletta – steps",
+      "alt": "Broad stone steps rise between high limestone walls at Valletta's City Gate.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/City-Gate-Valletta-2.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/City-Gate-Valletta-2-595x328.jpg",
+      "sortOrder": 45,
+      "name": "City Gate, Valletta – facade",
+      "alt": "The sculpted limestone facade of the Parliament building beside City Gate.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/City-Gate-Valletta-4.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/City-Gate-Valletta-4-595x396.jpg",
+      "sortOrder": 46,
+      "name": "City Gate, Valletta – evening",
+      "alt": "The contemporary Parliament building and entrance square in warm evening light.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/City-Gate-Valletta-3.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/City-Gate-Valletta-3-595x396.jpg",
+      "sortOrder": 47,
+      "name": "City Gate, Valletta – corner view",
+      "alt": "A corner view of the patterned limestone Parliament building against a clear sky.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Hotel-Lobby.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Hotel-Lobby-595x393.jpg",
+      "sortOrder": 48,
+      "name": "Hotel lobby staircase",
+      "alt": "A grand hotel lobby with twin red-carpeted staircases and a patterned marble floor.",
+      "categories": ["interiors"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Palazzo-Parisio-11.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Palazzo-Parisio-11-595x398.jpg",
+      "sortOrder": 49,
+      "name": "Palazzo Parisio ballroom",
+      "alt": "An ornate gilded ballroom with painted ceilings, chandeliers and tall windows.",
+      "categories": ["interiors", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/2948_bellearti24.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/2948_bellearti24-595x369.jpg",
+      "sortOrder": 50,
+      "name": "Green portrait gallery",
+      "alt": "A green-walled gallery with framed portraits and antique furniture.",
+      "categories": ["interiors", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Villa-Macedonia.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Villa-Macedonia-595x399.jpg",
+      "sortOrder": 51,
+      "name": "Villa Macedonia",
+      "alt": "A curved ornate villa facade with green shutters, balustrades and a central staircase.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/malta_590.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/malta_590-595x446.jpg",
+      "sortOrder": 52,
+      "name": "Stone courtyard and fountain",
+      "alt": "A historic courtyard with a round stone fountain and buildings with red doors.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/WATERSEDGE4201304241124144621.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/WATERSEDGE4201304241124144621-595x446.jpg",
+      "sortOrder": 53,
+      "name": "Waterfront infinity pool",
+      "alt": "An infinity pool and sun loungers beside a terrace overlooking the open sea.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/v1_villabologna.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/v1_villabologna-595x395.jpg",
+      "sortOrder": 54,
+      "name": "Villa Bologna garden",
+      "alt": "A formal garden at Villa Bologna with an ornate gateway and outdoor tables.",
+      "categories": ["heritage", "countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/dreemz-planners-gozo-villa.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/dreemz-planners-gozo-villa-595x246.jpg",
+      "sortOrder": 55,
+      "name": "Gozo villa pool terrace",
+      "alt": "A blue swimming pool and shaded loungers beside a stone villa and garden.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/filename-exiles-pm-031.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/filename-exiles-pm-031.jpg",
+      "sortOrder": 56,
+      "name": "Seafront dining terrace",
+      "alt": "A restaurant table on a glass-fronted terrace overlooking a bay at sunset.",
+      "categories": ["leisure", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/food-drink_08_2_temp-1373627212-51dfe34c-620x348.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/food-drink_08_2_temp-1373627212-51dfe34c-620x348-595x334.jpg",
+      "sortOrder": 57,
+      "name": "Waterfront restaurant terrace",
+      "alt": "Yellow dining chairs and shaded tables beside the water with a town skyline beyond.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/exiles-1.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/exiles-1-595x257.jpeg",
+      "sortOrder": 58,
+      "name": "Exiles seaside loungers",
+      "alt": "Rows of white sun loungers and parasols on a rocky waterfront terrace.",
+      "categories": ["leisure", "coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/mediterranean-malta-_-baia-beach-club-2.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/mediterranean-malta-_-baia-beach-club-2-595x397.jpg",
+      "sortOrder": 59,
+      "name": "Baia Beach Club lounge",
+      "alt": "White sofas and fabric shade sails on a beach club terrace overlooking the sea.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/tigne-point.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/tigne-point-595x395.jpg",
+      "sortOrder": 60,
+      "name": "Tigne Point pool",
+      "alt": "A lit swimming pool on a seafront terrace beside apartment buildings at dusk.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/321.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/321-595x244.jpg",
+      "sortOrder": 61,
+      "name": "Fortified harbour outlook",
+      "alt": "A view across coastal fortifications and open water towards a dense town skyline.",
+      "categories": ["harbours", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Hilton-Pool.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Hilton-Pool-595x444.jpg",
+      "sortOrder": 62,
+      "name": "Hilton pool",
+      "alt": "A large swimming pool surrounded by palm trees and a seafront hotel terrace.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/tumblr_ns959tfh1c1qfzb0io1_1280.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/tumblr_ns959tfh1c1qfzb0io1_1280-595x397.jpg",
+      "sortOrder": 63,
+      "name": "Modern sea-view living room",
+      "alt": "A contemporary living room opens through large glass doors to a sea-view deck.",
+      "categories": ["interiors"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/tumblr_mp9w3auaYr1qfzb0io1_1280.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/tumblr_mp9w3auaYr1qfzb0io1_1280-595x335.jpg",
+      "sortOrder": 64,
+      "name": "Harbour panorama at dusk",
+      "alt": "Curving waterfront roads and dense buildings surround a harbour at dusk.",
+      "categories": ["harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/MIA_ka__228B3.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/MIA_ka__228B3-595x397.jpg",
+      "sortOrder": 65,
+      "name": "Fortified peninsula at sunset",
+      "alt": "An aerial view of a fortified peninsula surrounded by harbours in low evening sunlight.",
+      "categories": ["heritage", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/1-595x338.jpg",
+      "sortOrder": 66,
+      "name": "Fortified hill town aerial",
+      "alt": "An aerial view of a walled hill town amid fields and surrounding roads.",
+      "categories": ["heritage", "countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/gejsaqvdz97amgtj5cxp7x97z0i.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/gejsaqvdz97amgtj5cxp7x97z0i-595x394.jpg",
+      "sortOrder": 67,
+      "name": "Rooftop pool and deck",
+      "alt": "A small rooftop pool surrounded by timber decking, glass railings and outdoor furniture.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Superior-Sea-View-Balcony.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Superior-Sea-View-Balcony-595x395.jpg",
+      "sortOrder": 68,
+      "name": "Sea-view balcony table",
+      "alt": "A balcony table and chairs overlook bright blue sea and a breakwater.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Edited-7-Malta-and-Gozo-CC3TJ2-1680x1050.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Edited-7-Malta-and-Gozo-CC3TJ2-1680x1050-595x372.jpg",
+      "sortOrder": 69,
+      "name": "Colourful fishing harbour",
+      "alt": "Traditional colourful fishing boats moor below limestone waterfront buildings and a church.",
+      "categories": ["harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/IMG_0857.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/IMG_0857-595x595.jpg",
+      "sortOrder": 70,
+      "name": "Blue pool at dusk",
+      "alt": "An illuminated blue swimming pool beneath a row of flags at dusk.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/maxresdefault.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/maxresdefault-595x335.jpg",
+      "sortOrder": 71,
+      "name": "Harbour-side restaurant balcony",
+      "alt": "A small dining table on an ornate balcony above a busy fishing harbour.",
+      "categories": ["leisure", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/3-Reduced-Size.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/3-Reduced-Size-595x431.jpg",
+      "sortOrder": 72,
+      "name": "Cave restaurant terrace",
+      "alt": "Tables and chairs inside a rocky cave opening onto a blue evening sky.",
+      "categories": ["interiors", "leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/restaurants-in-malta-_-medina-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/restaurants-in-malta-_-medina-1-595x396.jpg",
+      "sortOrder": 73,
+      "name": "Medina restaurant courtyard",
+      "alt": "Restaurant tables in a leafy stone courtyard with arches and climbing plants.",
+      "categories": ["leisure", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/copy_of_casino_di_venezia_-_restaurant_terrace_with_view.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/copy_of_casino_di_venezia_-_restaurant_terrace_with_view-595x397.jpg",
+      "sortOrder": 74,
+      "name": "Casino di Venezia restaurant terrace",
+      "alt": "Set dining tables on a terrace overlooking the harbour at dusk.",
+      "categories": ["leisure", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_2620.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_2620-595x394.jpg",
+      "sortOrder": 75,
+      "name": "Harbour-front lawn terrace",
+      "alt": "A long formal lawn and rows of loungers above a harbour beside a historic building.",
+      "categories": ["leisure", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Barrakka-Gardens-Folly.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Barrakka-Gardens-Folly-595x353.jpg",
+      "sortOrder": 76,
+      "name": "Barrakka Gardens folly",
+      "alt": "A classical garden pavilion among palms, hedges and flowering borders.",
+      "categories": ["heritage", "countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/3615994659_5a637d16aa_z.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/3615994659_5a637d16aa_z-595x394.jpg",
+      "sortOrder": 77,
+      "name": "Street with overhead bridge",
+      "alt": "A narrow street with enclosed balconies and a small metal bridge connecting buildings.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/6927243032_9579b6dbbf_b.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/6927243032_9579b6dbbf_b-595x595.jpg",
+      "sortOrder": 78,
+      "name": "Stepped street with railings",
+      "alt": "A steep stepped street with black railings between weathered limestone houses.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Gozo.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Gozo-595x394.jpg",
+      "sortOrder": 79,
+      "name": "Gozo sheltered inlet",
+      "alt": "Calm blue water in a sheltered inlet between high limestone cliffs.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/landscape.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/landscape-595x309.jpg",
+      "sortOrder": 80,
+      "name": "Coastal salt pans at sunset",
+      "alt": "Shallow rock-cut salt pans reflect a pink sunset beside the sea.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta-Mdina.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta-Mdina.jpg",
+      "sortOrder": 81,
+      "name": "Mdina skyline",
+      "alt": "Mdina's fortified skyline and cathedral towers above a green countryside foreground.",
+      "categories": ["heritage", "countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/MT_Banner-Gozo-Landscape_HD_S.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/MT_Banner-Gozo-Landscape_HD_S-595x356.jpeg",
+      "sortOrder": 82,
+      "name": "Gozo green valley",
+      "alt": "A green terraced valley with a winding path and hills in the distance.",
+      "categories": ["countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/blue-hole-Malta-Landscape-Photography.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/blue-hole-Malta-Landscape-Photography-595x394.jpg",
+      "sortOrder": 83,
+      "name": "Blue Hole, Gozo",
+      "alt": "A deep blue natural rock pool below layered limestone cliffs.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/impressive-mgarr-ix-xini-Malta-Landscape-Photography1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/impressive-mgarr-ix-xini-Malta-Landscape-Photography1-595x395.jpg",
+      "sortOrder": 84,
+      "name": "Mgarr ix-Xini inlet",
+      "alt": "Clear turquoise water and a rocky shore in the narrow inlet of Mgarr ix-Xini.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/three-cities-malta-birgu-isla-vittoriosa.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/three-cities-malta-birgu-isla-vittoriosa-595x330.jpg",
+      "sortOrder": 85,
+      "name": "Three Cities waterfront",
+      "alt": "Waterfront limestone buildings, moored boats and a calm harbour in warm evening light.",
+      "categories": ["harbours", "towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/early-morn-valletta-Malta-Landscape-Photography.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/early-morn-valletta-Malta-Landscape-Photography-595x396.jpg",
+      "sortOrder": 86,
+      "name": "Valletta harbour lift at dawn",
+      "alt": "A glass-sided lift beside stone fortifications overlooks the harbour at sunrise.",
+      "categories": ["heritage", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/azure-window-from-the-back-Malta-Landscape-Photography.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/azure-window-from-the-back-Malta-Landscape-Photography-595x396.jpg",
+      "sortOrder": 87,
+      "name": "Azure Window from the sea",
+      "alt": "A historic view of the Azure Window rock arch from the sea beneath a cloudy sky.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/landscape_01.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/landscape_01.jpg",
+      "sortOrder": 88,
+      "name": "Seafront salt-pan sunset",
+      "alt": "Rounded coastal rock pools reflect the colours of the setting sun.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/S_91e9be8cb3.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/S_91e9be8cb3-595x335.jpg",
+      "sortOrder": 89,
+      "name": "Night-time harbour promenade",
+      "alt": "An illuminated waterfront promenade with moored boats and restaurant terraces.",
+      "categories": ["harbours", "towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/LaDolceVita_ristorante.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/LaDolceVita_ristorante-595x304.jpg",
+      "sortOrder": 90,
+      "name": "La Dolce Vita waterfront at night",
+      "alt": "La Dolce Vita restaurant and the surrounding seafront illuminated at night.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/St.-Peters-Pool-2.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/St.-Peters-Pool-2-595x245.jpg",
+      "sortOrder": 91,
+      "name": "St Peter's Pool",
+      "alt": "A natural rocky swimming inlet with clear blue water and low coastal cliffs.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Baia4a.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Baia4a-595x397.jpg",
+      "sortOrder": 92,
+      "name": "Shaded sea-view dining lounge",
+      "alt": "A cushioned dining lounge beneath a timber canopy with the sea beyond.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/malta_-_siggiewi__mnajdra_temples_by_clive_vella.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/malta_-_siggiewi__mnajdra_temples_by_clive_vella-595x421.jpg",
+      "sortOrder": 93,
+      "name": "Mnajdra temples",
+      "alt": "Large prehistoric limestone blocks and a stone doorway at the Mnajdra temple site.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta-Beaches.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta-Beaches-595x398.jpg",
+      "sortOrder": 94,
+      "name": "Turquoise swimming cove",
+      "alt": "Swimmers and a small boat in a turquoise cove beside a rocky shore.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/malta-nature-.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/malta-nature--595x396.jpg",
+      "sortOrder": 95,
+      "name": "Sheltered sandy bay",
+      "alt": "A curved sandy bay with clear shallow water beneath green and rocky hills.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Aerial-View-on-Saint-Julien-and-Spinola-Bay-at-Dawn-Malta.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Aerial-View-on-Saint-Julien-and-Spinola-Bay-at-Dawn-Malta-595x371.jpg",
+      "sortOrder": 96,
+      "name": "Spinola Bay aerial view",
+      "alt": "An aerial view of Spinola Bay with moored boats, waterfront buildings and curving roads.",
+      "categories": ["harbours", "towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/fallback_backgrounds_image1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/fallback_backgrounds_image1-595x340.jpg",
+      "sortOrder": 97,
+      "name": "Illuminated bay and marina",
+      "alt": "Boats moor around an illuminated bay under a vivid evening sky.",
+      "categories": ["harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta_-_Ghajnsielem_-_Cominotto__Blue_Lagoon_Comino_05_ies.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta_-_Ghajnsielem_-_Cominotto__Blue_Lagoon_Comino_05_ies-595x397.jpg",
+      "sortOrder": 98,
+      "name": "Blue Lagoon, Comino – shore view",
+      "alt": "A sandy shore and clear turquoise water facing Comino's low rocky islands.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/malta-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/malta-1-595x335.jpg",
+      "sortOrder": 99,
+      "name": "Fishing boats and village church",
+      "alt": "Colourful fishing boats fill a harbour below a waterfront village and church towers.",
+      "categories": ["harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Balluta-Bay-and-Church-of-Our-Lady-of-Mount-Carmel-in-Saint-Julien-Malta.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Balluta-Bay-and-Church-of-Our-Lady-of-Mount-Carmel-in-Saint-Julien-Malta-595x476.jpg",
+      "sortOrder": 100,
+      "name": "Balluta Bay and church",
+      "alt": "The church and waterfront of Balluta Bay reflected in blue evening water.",
+      "categories": ["towns", "coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/0001.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/0001-595x335.jpg",
+      "sortOrder": 101,
+      "name": "Busy rocky swimming bay",
+      "alt": "A busy turquoise swimming cove with parasols on the surrounding rocks.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Popeye-Village-side-view.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Popeye-Village-side-view-595x372.jpg",
+      "sortOrder": 102,
+      "name": "Popeye Village – side view",
+      "alt": "Colourful timber buildings of Popeye Village line a rocky bay below high cliffs.",
+      "categories": ["heritage", "coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/IMG_5319.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/IMG_5319-595x446.jpg",
+      "sortOrder": 103,
+      "name": "Quiet lane with scooters",
+      "alt": "Scooters stand outside old limestone townhouses on a narrow paved lane.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-harbour.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-harbour-595x399.jpeg",
+      "sortOrder": 104,
+      "name": "Valletta harbour at sunset",
+      "alt": "A ship passes stone fortifications in Valletta harbour beneath an orange evening sky.",
+      "categories": ["harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Clay-hills.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Clay-hills-595x201.jpeg",
+      "sortOrder": 105,
+      "name": "Clay hills by the coast",
+      "alt": "Eroded clay slopes descend towards a calm blue bay and coastal cliffs.",
+      "categories": ["coast", "countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20150503_085752.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/20150503_085752-595x335.jpg",
+      "sortOrder": 106,
+      "name": "Stone jetty and calm sea",
+      "alt": "A narrow stone jetty with metal handrails extends into calm open water.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Breakwater-Bridge-Valletta-2.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Breakwater-Bridge-Valletta-2-595x397.jpg",
+      "sortOrder": 107,
+      "name": "Breakwater Bridge, Valletta – side view",
+      "alt": "A red steel bridge crosses between stone sections of the Valletta breakwater.",
+      "categories": ["harbours", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000040756920_Medium-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000040756920_Medium-1-595x474.jpg",
+      "sortOrder": 108,
+      "name": "Colourful enclosed balconies",
+      "alt": "Rows of coloured enclosed wooden balconies on limestone townhouse facades.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000058356730_Medium.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000058356730_Medium-595x343.jpg",
+      "sortOrder": 109,
+      "name": "Ornate church square at dusk",
+      "alt": "An illuminated church facade beside an open stone-paved square at dusk.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000036947470_Medium-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000036947470_Medium-1-595x395.jpg",
+      "sortOrder": 110,
+      "name": "Sandy beach and surf",
+      "alt": "White waves wash onto a sandy beach beneath a low rocky coastline.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000053041256_Medium.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000053041256_Medium-595x395.jpg",
+      "sortOrder": 111,
+      "name": "Stone breakwater and lighthouse",
+      "alt": "A broad stone breakwater leads to a small lighthouse above blue water.",
+      "categories": ["harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000036683432_Medium.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000036683432_Medium-595x446.jpg",
+      "sortOrder": 112,
+      "name": "Traditional fishing boats",
+      "alt": "Colourful wooden fishing boats moor in clear water beside a village waterfront.",
+      "categories": ["harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000013850805_Medium.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/iStock_000013850805_Medium-595x395.jpg",
+      "sortOrder": 113,
+      "name": "Illuminated walled town",
+      "alt": "A fortified town and domed church illuminated against a deep blue evening sky.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Jubilee-Cafe-Gozo-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Jubilee-Cafe-Gozo-1-595x390.jpg",
+      "sortOrder": 114,
+      "name": "Jubilee Cafe, Gozo",
+      "alt": "A cosy cafe interior with framed pictures, wooden fittings and small round tables.",
+      "categories": ["interiors"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Caffe-Angelica-3.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Caffe-Angelica-3-595x397.jpg",
+      "sortOrder": 115,
+      "name": "Caffe Angelica",
+      "alt": "Small cafe tables and pink chairs outside Caffe Angelica on a limestone street.",
+      "categories": ["leisure", "towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSCF9103.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSCF9103-595x335.jpg",
+      "sortOrder": 116,
+      "name": "Bay-view hotel gardens",
+      "alt": "A landscaped hotel garden and circular swimming pool overlook a sheltered bay.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/malta-bus.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/malta-bus-595x446.jpg",
+      "sortOrder": 117,
+      "name": "Traditional Maltese bus",
+      "alt": "A vintage red and yellow Maltese bus parked beside a tree-lined road.",
+      "categories": ["industry"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/castille_1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/castille_1-595x465.jpg",
+      "sortOrder": 118,
+      "name": "Castille interior staircase",
+      "alt": "A grand white staircase with balustrades, arches and indoor plants.",
+      "categories": ["interiors", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/13899434.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/13899434-595x446.jpg",
+      "sortOrder": 119,
+      "name": "Sandy bay and coastal path",
+      "alt": "A path through coastal vegetation descends towards a broad sandy beach.",
+      "categories": ["coast", "countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-Waterfront-3.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-Waterfront-3-595x421.jpg",
+      "sortOrder": 120,
+      "name": "Valletta Waterfront",
+      "alt": "A row of historic waterfront buildings and outdoor dining terraces beside the harbour.",
+      "categories": ["harbours", "towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_5723test.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_5723test-595x396.jpg",
+      "sortOrder": 121,
+      "name": "Countryside aqueduct",
+      "alt": "A long stone aqueduct crosses green fields beneath bright sunshine.",
+      "categories": ["heritage", "countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-from-Sliema-Senglea-Birgu_1261.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-from-Sliema-Senglea-Birgu_1261-595x397.jpeg",
+      "sortOrder": 122,
+      "name": "Harbour-view roof terrace",
+      "alt": "A white-railed roof terrace overlooks calm harbour water and the opposite shore.",
+      "categories": ["leisure", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta-Pool-a007.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta-Pool-a007-595x476.jpg",
+      "sortOrder": 123,
+      "name": "Palm-lined hotel pool at night",
+      "alt": "An illuminated pool and palm trees in front of a hotel at dusk.",
+      "categories": ["leisure"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_5752.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_5752-595x396.jpg",
+      "sortOrder": 124,
+      "name": "Green fields and distant city",
+      "alt": "A panorama of green agricultural fields with a dense town and sea in the distance.",
+      "categories": ["countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Breakwater-Bridge-Valletta-1.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Breakwater-Bridge-Valletta-1-595x895.jpg",
+      "sortOrder": 125,
+      "name": "Breakwater Bridge, Valletta – beneath the arch",
+      "alt": "A view from shaded stonework towards the steel breakwater bridge and open sea.",
+      "categories": ["harbours", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_3550.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_3550-595x396.jpg",
+      "sortOrder": 126,
+      "name": "Historic library interior",
+      "alt": "An ornate library with tall shelves, framed portraits and reading tables.",
+      "categories": ["interiors", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_5417.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_5417-595x396.jpg",
+      "sortOrder": 127,
+      "name": "Contemporary campus courtyard",
+      "alt": "An open courtyard outside modern institutional buildings with broad glass windows.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_5462.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSC_5462-595x895.jpg",
+      "sortOrder": 128,
+      "name": "Modern campus walkway",
+      "alt": "A paved walkway and glass railings beside a contemporary building and landscaped grounds.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/enhanced-buzz-wide-15081-1403038227-32.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/enhanced-buzz-wide-15081-1403038227-32-595x397.jpg",
+      "sortOrder": 129,
+      "name": "Valletta skyline across the sea",
+      "alt": "Valletta's domed skyline rises above stone waterfront walls across blue water.",
+      "categories": ["towns", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/enhanced-buzz-wide-31659-1403104503-23.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/enhanced-buzz-wide-31659-1403104503-23-595x396.jpg",
+      "sortOrder": 130,
+      "name": "Waterfront church at sunset",
+      "alt": "A tall waterfront church and seafront buildings beneath a pink and orange sunset.",
+      "categories": ["towns", "coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSCF3410.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSCF3410-595x446.jpeg",
+      "sortOrder": 131,
+      "name": "Covered shopping steps",
+      "alt": "A stepped shopping passage with metal walkways, shopfronts and fabric shade canopies.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSCF3404.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSCF3404-595x446.jpeg",
+      "sortOrder": 132,
+      "name": "Modern shopping street",
+      "alt": "A pedestrian shopping street lined with contemporary buildings and palm trees.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSCF3277.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/DSCF3277-595x446.jpg",
+      "sortOrder": 133,
+      "name": "Open stone courtyard with arcade",
+      "alt": "A broad limestone courtyard beside a long arcade and historic stone building.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Popeye_Village_overview.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Popeye_Village_overview-595x396.jpg",
+      "sortOrder": 134,
+      "name": "Popeye Village – overview",
+      "alt": "An elevated view of colourful Popeye Village buildings around a sheltered turquoise bay.",
+      "categories": ["heritage", "coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/1_Tigné-Point-Carvaggio-Court-wide-FLT-high-res-Large.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/1_Tigné-Point-Carvaggio-Court-wide-FLT-high-res-Large-595x373.jpg",
+      "sortOrder": 135,
+      "name": "Tigne Point – Caravaggio Court",
+      "alt": "A landscaped courtyard between contemporary white apartments at Tigne Point.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Belveder.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Belveder-595x396.jpg",
+      "sortOrder": 136,
+      "name": "Belvedere waterfront footbridge",
+      "alt": "An illuminated pedestrian bridge with white cables and steps beside waterfront buildings.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/IMG_2483.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/IMG_2483-595x397.jpg",
+      "sortOrder": 137,
+      "name": "Fortified waterfront across calm sea",
+      "alt": "A fortified waterfront and dense town buildings reflected in calm blue water.",
+      "categories": ["harbours", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/IMG_2468.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/IMG_2468-595x397.jpg",
+      "sortOrder": 138,
+      "name": "Baroque church steps",
+      "alt": "Broad stone steps lead to an ornate baroque church facade.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-from-Sliema-Senglea-Birgu_1278.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-from-Sliema-Senglea-Birgu_1278-595x397.jpeg",
+      "sortOrder": 139,
+      "name": "Harbour from a stone rampart",
+      "alt": "A view along a sunlit stone rampart across the harbour towards a domed skyline.",
+      "categories": ["heritage", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Ta-Pino-SanctuaryB-Maysun-Abu-khdeir-Granados.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Ta-Pino-SanctuaryB-Maysun-Abu-khdeir-Granados-595x298.jpg",
+      "sortOrder": 140,
+      "name": "Ta' Pinu Sanctuary",
+      "alt": "Ta' Pinu Sanctuary and its tall bell tower stand in open countryside on Gozo.",
+      "categories": ["heritage", "countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mellieha-Bay_2389.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mellieha-Bay_2389-595x446.jpeg",
+      "sortOrder": 141,
+      "name": "Mellieha Bay – broad beach",
+      "alt": "A wide sandy beach at Mellieha Bay with parasols and a red lifeguard flag.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mellieha-Bay_2393.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Mellieha-Bay_2393-595x446.jpeg",
+      "sortOrder": 142,
+      "name": "Mellieha Bay – shallow water",
+      "alt": "Swimmers enjoy the shallow clear water beside Mellieha Bay's sandy shore.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Golden-Bay_2452.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Golden-Bay_2452-595x446.jpeg",
+      "sortOrder": 143,
+      "name": "Golden Bay – parasols",
+      "alt": "Sun loungers and colourful parasols on the sandy beach at Golden Bay.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Golden-Bay_2451.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Golden-Bay_2451-595x446.jpeg",
+      "sortOrder": 144,
+      "name": "Golden Bay – shoreline",
+      "alt": "Golden Bay's sandy shoreline with beach umbrellas and coastal buildings in the distance.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Armier-Little-Armier-Bay_2425.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Armier-Little-Armier-Bay_2425-595x446.jpeg",
+      "sortOrder": 145,
+      "name": "Armier and Little Armier Bay",
+      "alt": "White loungers and closed parasols beside pale sand and turquoise water.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Manoel-Theatre-1.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Manoel-Theatre-1-595x477.jpeg",
+      "sortOrder": 146,
+      "name": "Manoel Theatre – stage view",
+      "alt": "The ornate balconies of Manoel Theatre frame its curtained stage and auditorium.",
+      "categories": ["interiors", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Manoel-Theatre-2.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Manoel-Theatre-2-595x382.jpeg",
+      "sortOrder": 147,
+      "name": "Manoel Theatre – balconies",
+      "alt": "Rows of gilded theatre boxes beneath a decorated ceiling and central chandelier.",
+      "categories": ["interiors", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/MCC-1.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/MCC-1-595x476.jpeg",
+      "sortOrder": 148,
+      "name": "Mediterranean Conference Centre hall",
+      "alt": "A long vaulted stone hall with patterned flooring and chandeliers.",
+      "categories": ["interiors", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Birgu-Vittoriosa_0589.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Birgu-Vittoriosa_0589-595x397.jpeg",
+      "sortOrder": 149,
+      "name": "Birgu – stepped lane",
+      "alt": "A stepped limestone lane in Birgu with shuttered windows and potted plants.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Birgu-Vittoriosa_0584.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Birgu-Vittoriosa_0584-595x397.jpeg",
+      "sortOrder": 150,
+      "name": "Birgu – leafy alley",
+      "alt": "A narrow Birgu alley lined with climbing plants and limestone doorways.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Pretty-Bay-3.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Pretty-Bay-3-595x398.jpg",
+      "sortOrder": 151,
+      "name": "Pretty Bay",
+      "alt": "A busy sandy beach and shallow swimming water beside Pretty Bay's town waterfront.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/IMG_8197.jpeg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/IMG_8197-595x397.jpeg",
+      "sortOrder": 152,
+      "name": "Steep residential street",
+      "alt": "A steep stone street lined with enclosed balconies and old limestone houses.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Rock-Locations-assorted077.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Rock-Locations-assorted077-595x396.jpg",
+      "sortOrder": 153,
+      "name": "Limestone corner and street shrine",
+      "alt": "Green balconies and a blue street shrine above a limestone corner doorway.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Rock-Locations-assorted031.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Rock-Locations-assorted031-595x896.jpg",
+      "sortOrder": 154,
+      "name": "Arched stone alley",
+      "alt": "A narrow limestone alley passes beneath a sequence of curved stone arches.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/regatta_8th_sept_000459.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/regatta_8th_sept_000459-595x397.jpg",
+      "sortOrder": 155,
+      "name": "Grand Harbour regatta scene",
+      "alt": "A swimmer jumps from waterfront fortifications above boats in Grand Harbour.",
+      "categories": ["harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/palace.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/palace-595x464.jpg",
+      "sortOrder": 156,
+      "name": "Palace corridor",
+      "alt": "A richly decorated palace corridor with portraits, chandeliers and patterned flooring.",
+      "categories": ["interiors", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/mosta_sepia.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/mosta_sepia-595x595.jpg",
+      "sortOrder": 157,
+      "name": "Mosta church colonnade",
+      "alt": "Sunlight falls across tall stone columns and a statue in a church portico.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/UW_comino_19.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/UW_comino_19-595x399.jpg",
+      "sortOrder": 158,
+      "name": "Comino above and below the water",
+      "alt": "A split-level view of a yacht above clear water and a snorkeller below the surface.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/gozo_landscape.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/gozo_landscape-595x479.jpg",
+      "sortOrder": 159,
+      "name": "Gozo countryside panorama",
+      "alt": "Green fields and stone-walled terraces spread across rolling Gozo countryside.",
+      "categories": ["countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/palace_2.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/palace_2-595x470.jpg",
+      "sortOrder": 160,
+      "name": "Palace reception room",
+      "alt": "An ornate palace room with painted walls, chandeliers and patterned marble flooring.",
+      "categories": ["interiors", "heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/3_cities_1623.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/3_cities_1623-595x397.jpg",
+      "sortOrder": 161,
+      "name": "Three Cities yacht harbour",
+      "alt": "A large sailing yacht moors across the harbour from limestone waterfront buildings.",
+      "categories": ["harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/comino_BL_020.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/comino_BL_020-595x397.jpg",
+      "sortOrder": 162,
+      "name": "Comino Blue Lagoon – rocky shore",
+      "alt": "Clear turquoise lagoon water surrounds low rocks and the rugged Comino shoreline.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/ghar_lapsi_117.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/ghar_lapsi_117-595x890.jpg",
+      "sortOrder": 163,
+      "name": "Ghar Lapsi at dusk",
+      "alt": "Small boats beside the waterfront at Ghar Lapsi in warm evening light.",
+      "categories": ["harbours", "coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/saltpans_29.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/saltpans_29-595x397.jpg",
+      "sortOrder": 164,
+      "name": "Coastal salt pans and worker",
+      "alt": "A person walks beside a grid of shallow rock-cut salt pans filled with seawater.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/D3X0760.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/D3X0760-595x397.jpg",
+      "sortOrder": 165,
+      "name": "Contemporary lounge interior",
+      "alt": "A warmly lit contemporary lounge with stone walls, low furniture and broad windows.",
+      "categories": ["interiors"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Comino-Blue-Lagoon-Aerial.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Comino-Blue-Lagoon-Aerial-595x389.jpg",
+      "sortOrder": 166,
+      "name": "Comino Blue Lagoon aerial",
+      "alt": "An aerial view of turquoise Blue Lagoon water, boats and the surrounding rocky coast.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Marsamxett-Harbour-Aerial-View.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Marsamxett-Harbour-Aerial-View-595x397.jpg",
+      "sortOrder": 167,
+      "name": "Marsamxett Harbour aerial",
+      "alt": "An aerial panorama of Marsamxett Harbour, marinas and dense waterfront buildings.",
+      "categories": ["harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-Upper-Barrakka.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Valletta-Upper-Barrakka-595x398.jpg",
+      "sortOrder": 168,
+      "name": "Upper Barrakka Gardens – open square",
+      "alt": "Palm trees and a classical stone arcade frame an open paved garden square.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/View-from-the-Citadel.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/View-from-the-Citadel-595x397.jpg",
+      "sortOrder": 169,
+      "name": "Gozo view from the Citadel",
+      "alt": "Fields, small roads and low hills seen from Gozo's Citadel.",
+      "categories": ["countryside"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta-Cliffs.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Malta-Cliffs-595x398.jpg",
+      "sortOrder": 170,
+      "name": "Malta sea cliffs at sunset",
+      "alt": "High layered sea cliffs catch the setting sun above calm water.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Gozo-Azure-Window.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Gozo-Azure-Window-595x398.jpg",
+      "sortOrder": 171,
+      "name": "Azure Window, Gozo",
+      "alt": "A historic view of Gozo's Azure Window rock arch above a rugged shore.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Gozo-By-the-Seaside.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Gozo-By-the-Seaside-595x396.jpg",
+      "sortOrder": 172,
+      "name": "Gozo seaside cliffs",
+      "alt": "Birds fly above a rocky shoreline with tall layered cliffs across the bay.",
+      "categories": ["coast"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Siege-Memorial-Grand-Harbour.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Siege-Memorial-Grand-Harbour-595x223.jpg",
+      "sortOrder": 173,
+      "name": "Siege Memorial and Grand Harbour",
+      "alt": "A circular classical memorial overlooks Grand Harbour and coastal fortifications.",
+      "categories": ["heritage", "harbours"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Birgu-Street.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Birgu-Street-595x828.jpg",
+      "sortOrder": 174,
+      "name": "Birgu flower-lined steps",
+      "alt": "A stepped Birgu street bordered by leafy plants, flowers and a bright wooden balcony.",
+      "categories": ["towns"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Credits_Malta_Tourism_Authority_Upper-Barrakka-Gardens.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Credits_Malta_Tourism_Authority_Upper-Barrakka-Gardens-595x285.jpg",
+      "sortOrder": 175,
+      "name": "Upper Barrakka Gardens – arcades",
+      "alt": "Sunlit stone arcades, balustrades and palms around the Upper Barrakka Gardens.",
+      "categories": ["heritage"],
+      "credit": "Malta Tourism Authority"
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/MaltaLocations071.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/MaltaLocations071-595x446.jpg",
+      "sortOrder": 176,
+      "name": "Ornate outdoor stone staircase",
+      "alt": "An elaborate limestone staircase and balustrades between historic stone buildings.",
+      "categories": ["heritage"]
+    },
+    {
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Salt-Pans-all-over-Malta.jpg",
+      "thumbnailUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/Salt-Pans-all-over-Malta-595x395.jpg",
+      "sortOrder": 177,
+      "name": "Salt pans beneath a rock overhang",
+      "alt": "Rock-cut salt pans and a coastal track seen beneath a sculpted stone overhang.",
+      "categories": ["coast"]
+    }
+  ]
+}

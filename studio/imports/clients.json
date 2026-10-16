@@ -1,0 +1,384 @@
+{
+  "sourcePages": [
+    "https://rockproductionsmalta.com/",
+    "https://rockproductionsmalta.com/clients.html"
+  ],
+  "capturedAt": "2026-10-16T14:22:29.181527+00:00",
+  "clients": [
+    {
+      "name": "Prometheus Entertainment",
+      "alt": "Prometheus Entertainment",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2022/11/prometheus_entertainment.jpg"
+    },
+    {
+      "name": "Emilio Pucci",
+      "alt": "Emilio Pucci",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2019/11/emilio_pucci.jpg"
+    },
+    {
+      "name": "Phoenix Television",
+      "alt": "Phoenix Television",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2021/11/phoenix_television-1.jpg"
+    },
+    {
+      "name": "Anthropologie",
+      "alt": "Anthropologie",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2018/05/anthropologie_malta.jpg"
+    },
+    {
+      "name": "Visa",
+      "alt": "Visa",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/Visa_Malta.jpg"
+    },
+    {
+      "name": "Faconnable",
+      "alt": "Faconnable",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/Faconnable.jpg"
+    },
+    {
+      "name": "Motif Management",
+      "alt": "Motif Management",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2020/02/motif_management.jpg"
+    },
+    {
+      "name": "Boden Clothing",
+      "alt": "Boden Clothing",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2017/12/boden_clothing.jpg"
+    },
+    {
+      "name": "Wheeler Dealers World Tour Malta",
+      "alt": "Wheeler Dealers World Tour Malta",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/Wheeler_Dealers_World_Tour_Malta.jpg"
+    },
+    {
+      "name": "Coca-Cola",
+      "alt": "Coca-Cola",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2018/11/coca-cola.jpg"
+    },
+    {
+      "name": "The Outnet",
+      "alt": "The Outnet",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2022/11/the_outnet.jpg"
+    },
+    {
+      "name": "90 Day Fiance Love in Paradise Malta",
+      "alt": "90 Day Fiance Love in Paradise Malta",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/90_day_fiance_love_in_paradise_Malta.jpg"
+    },
+    {
+      "name": "Element E Filmproduktion",
+      "alt": "Element E Filmproduktion",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2019/02/elemente_filmproduktion2.jpg"
+    },
+    {
+      "name": "Ralph Lauren",
+      "alt": "Ralph Lauren",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2018/01/ralph_lauren.jpg"
+    },
+    {
+      "name": "Coming Up Roses",
+      "alt": "Coming Up Roses",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2023/11/Coming_Up_Roses.jpg"
+    },
+    {
+      "name": "The Curse of Oak Island",
+      "alt": "The Curse of Oak Island",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/The_Curse_of_Oak_Island_Malta.jpg"
+    },
+    {
+      "name": "Woman",
+      "alt": "Woman",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2017/08/woman_magazine.jpg"
+    },
+    {
+      "name": "Mango",
+      "alt": "Mango",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/mango.jpg"
+    },
+    {
+      "name": "Parfois",
+      "alt": "Parfois",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2020/02/parfois.jpg"
+    },
+    {
+      "name": "Long Tall Sally Clothing",
+      "alt": "Long Tall Sally Clothing",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2017/02/long_tall_sally_logo_clothing.jpg"
+    },
+    {
+      "name": "North One Television",
+      "alt": "North One Television",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/North_One_Television.jpg"
+    },
+    {
+      "name": "Ancient Aliens",
+      "alt": "Ancient Aliens",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2022/11/ancient_aliens.jpg"
+    },
+    {
+      "name": "Skyhigh TV Netherlands",
+      "alt": "Skyhigh TV Netherlands",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/11/skyhigh_tv_logo.jpg"
+    },
+    {
+      "name": "Lalaland Production",
+      "alt": "Lalaland Production",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2018/08/lalaland_production.jpg"
+    },
+    {
+      "name": "Ring",
+      "alt": "Ring",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/ring.jpg"
+    },
+    {
+      "name": "Liu Jo",
+      "alt": "Liu Jo",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2018/03/liujo.jpg"
+    },
+    {
+      "name": "Channel 5",
+      "alt": "Channel 5",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2023/06/channel_5_UK.jpg"
+    },
+    {
+      "name": "Next",
+      "alt": "Next",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/next_clothing_logo.jpg"
+    },
+    {
+      "name": "H&M",
+      "alt": "H&M",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2018/08/HM.jpg"
+    },
+    {
+      "name": "Sharp Entertainment",
+      "alt": "Sharp Entertainment",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2023/11/Sharp_Entertainment_USA.jpg"
+    },
+    {
+      "name": "Woom",
+      "alt": "Woom",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/Woom.jpg"
+    },
+    {
+      "name": "Lufthansa Systems",
+      "alt": "Lufthansa Systems",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2019/02/lufthansa_systems.jpg"
+    },
+    {
+      "name": "Blink Films UK",
+      "alt": "Blink Films UK",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2018/08/blink_films_uk.jpg"
+    },
+    {
+      "name": "NU Projects",
+      "alt": "NU Projects",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2018/02/nu_projects.jpg"
+    },
+    {
+      "name": "pukka films",
+      "alt": "pukka films",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/pukka_films_logo.jpg"
+    },
+    {
+      "name": "Locals Worldwide Production Berlin",
+      "alt": "Locals Worldwide Production Berlin",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/Production_Berlin_Locals_Worldwide.jpg"
+    },
+    {
+      "name": "Banijay Zodiak Media Group",
+      "alt": "Banijay Zodiak Media Group",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/11/banijay_zodiak_media_group_logo.jpg"
+    },
+    {
+      "name": "Woman’s Weekly",
+      "alt": "Woman’s Weekly",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2017/08/womans_weekly.jpg"
+    },
+    {
+      "name": "Brigitte Magazine",
+      "alt": "Brigitte Magazine",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2017/12/brigitte_magazine.jpg"
+    },
+    {
+      "name": "KO",
+      "alt": "KO",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2026/02/KO_Collective.jpg"
+    },
+    {
+      "name": "sports illustrated swimsuit 2016",
+      "alt": "sports illustrated swimsuit 2016",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/sports_illustrated_swimsuit_2016_logo.jpg"
+    },
+    {
+      "name": "Equipe Agency",
+      "alt": "Equipe Agency",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/11/equipe_agency_logo.jpg"
+    },
+    {
+      "name": "Anna Aura",
+      "alt": "Anna Aura",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2018/08/anna_aura.jpg"
+    },
+    {
+      "name": "central films",
+      "alt": "central films",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/central_films_logo-1.jpg"
+    },
+    {
+      "name": "Peter Hahn",
+      "alt": "Peter Hahn",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2018/08/peter_hahn.jpg"
+    },
+    {
+      "name": "Annabelle Magazine",
+      "alt": "Annabelle Magazine",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2017/12/annabelle_magazine.jpg"
+    },
+    {
+      "name": "Mastiff TV",
+      "alt": "Mastiff TV",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/11/mastiff_tv_logo.jpg"
+    },
+    {
+      "name": "Gala Magazine",
+      "alt": "Gala Magazine",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2017/12/gala_magazine.jpg"
+    },
+    {
+      "name": "emirates airlines",
+      "alt": "emirates airlines",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/emirates_airlines_logo.jpg"
+    },
+    {
+      "name": "filmgasten",
+      "alt": "filmgasten",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/filmgasten_films_logo.jpg"
+    },
+    {
+      "name": "Jeans Fritz",
+      "alt": "Jeans Fritz",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2017/12/jeans_fritz_clothing.jpg"
+    },
+    {
+      "name": "grandma film productions",
+      "alt": "grandma film productions",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/grandma_film_productions_lithuania_logo.jpg"
+    },
+    {
+      "name": "Hajo Clothing",
+      "alt": "Hajo Clothing",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2017/12/hajo_clothing.jpg"
+    },
+    {
+      "name": "education first",
+      "alt": "education first",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/education_first_logo.jpg"
+    },
+    {
+      "name": "gruppe 5 filmproduktion",
+      "alt": "gruppe 5 filmproduktion",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/gruppe_5_filmproduktion_logo.jpg"
+    },
+    {
+      "name": "HH107 De Filistijnen",
+      "alt": "HH107 De Filistijnen",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/HH107_De_Filistijnen_logo.jpg"
+    },
+    {
+      "name": "pizza hut",
+      "alt": "pizza hut",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/pizza_hut_logo.jpg"
+    },
+    {
+      "name": "jcrew",
+      "alt": "jcrew",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/jcrew_logo.jpg"
+    },
+    {
+      "name": "the production factory",
+      "alt": "the production factory",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/the_production_factory_logo.jpg"
+    },
+    {
+      "name": "tbwa",
+      "alt": "tbwa",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/tbwa_logo.jpg"
+    },
+    {
+      "name": "komia helsinki",
+      "alt": "komia helsinki",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/komia_bronson_club_logo.jpg"
+    },
+    {
+      "name": "madewell",
+      "alt": "madewell",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/madewell_logo.jpg"
+    },
+    {
+      "name": "agile films",
+      "alt": "agile films",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/agilefilms.png"
+    },
+    {
+      "name": "playground media productions",
+      "alt": "playground media productions",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/playground_media_productions_logo.jpg"
+    },
+    {
+      "name": "publips",
+      "alt": "publips",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/publips_logo.jpg"
+    },
+    {
+      "name": "evolution films",
+      "alt": "evolution films",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/evolution_films_logo.jpg"
+    },
+    {
+      "name": "impact bbdo",
+      "alt": "impact bbdo",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/impactbbdo.png"
+    },
+    {
+      "name": "general electric",
+      "alt": "general electric",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/generalelectric.png"
+    },
+    {
+      "name": "time inc",
+      "alt": "time inc",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/time_inc_logo.jpg"
+    },
+    {
+      "name": "unilever",
+      "alt": "unilever",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/unilever_logo.jpg"
+    },
+    {
+      "name": "white label productions",
+      "alt": "white label productions",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/white_label_productions_logo.jpg"
+    },
+    {
+      "name": "wrap london",
+      "alt": "wrap london",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/05/wrap_london_logo.jpg"
+    },
+    {
+      "name": "barclays wealth",
+      "alt": "barclays wealth",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/barclayswealth.png"
+    },
+    {
+      "name": "Windfall Films",
+      "alt": "Windfall Films",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2023/11/Windfall_Films_UK.jpg"
+    },
+    {
+      "name": "foster clarks",
+      "alt": "foster clarks",
+      "sourceUrl": "https://rockproductionsmalta.com/wp-content/uploads/2016/03/fosterclarks.png"
+    }
+  ]
+}

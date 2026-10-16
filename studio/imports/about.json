@@ -1,0 +1,176 @@
+{
+  "sourceUrl": "https://rockproductionsmalta.com/aboutus.html",
+  "title": "About",
+  "sections": [
+    {
+      "heading": "The Company",
+      "text": "Rock Productions Malta Ltd. is a full-service production house covering the Maltese Archipelago Islands, including Malta, Gozo & Comino."
+    },
+    {
+      "heading": "Our Scope",
+      "text": "We produce and service international films, photo shoots, TV content, commercials, corporate image films, documentaries & music videos."
+    },
+    {
+      "heading": "Associations",
+      "text": "We are part of IQ-International Quorum of Motion Picture Producers, a worldwide global network of trusted filmmakers in 46 countries.",
+      "image": {
+        "url": "https://rockproductionsmalta.com/wp-content/uploads/2022/01/IQ_RGB_Grey_logo4.png",
+        "alt": "IQ – International Quorum of Motion Picture Producers"
+      }
+    },
+    {
+      "heading": "The Team",
+      "text": "Rock features a boutique core team of dedicated professionals, which is extended by excellent freelancers depending on the requirements of each production."
+    },
+    {
+      "heading": "Malta as a production destination",
+      "text": "Maltas’ favorable weather conditions and diverse locations make it a top destination within Europe for shooting 12 months a year. Malta has long summers and short mild winters with beautiful golden sunlight that bounces off the limestone architecture all 300 sunlit days of the year.",
+      "image": {
+        "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/weatherchart.png",
+        "alt": "Malta climate chart comparing monthly rainfall, average minimum and maximum temperatures, and daily sunshine hours."
+      },
+      "link": {
+        "label": "Contact us for the latest updates.",
+        "url": "https://rockproductionsmalta.com/contactrock.html"
+      }
+    },
+    {
+      "heading": "Sustainability",
+      "text": "In an effort to reduce waste and impact on the environment, we strive to provide green production services and sustainable solutions.",
+      "image": {
+        "url": "https://rockproductionsmalta.com/wp-content/uploads/2022/03/Green_The_Bid_Logo-2048x1091.png",
+        "alt": "Green the Bid",
+        "linkUrl": "https://greenthebid.earth"
+      }
+    },
+    {
+      "heading": "The Name",
+      "text": "Last but not least, if you are wondering why we called the company Rock Productions!? Well, Malta is known as “The Rock” and we have been rocking and rolling ever since."
+    }
+  ],
+  "galleryHeading": "Rock Productions in action",
+  "galleryIntroduction": "Check out some ‘behind the scenes’",
+  "gallery": [
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/1-1-scaled.jpg",
+      "alt": "Film crew and camera equipment on a stone terrace overlooking the sea."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/2_DKs-modigste-5.jpg",
+      "alt": "Crew preparing a stunt with a bus tilted above a waterfront quay."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/20180304_115807-scaled.jpg",
+      "alt": "Production crew using a reflector in a green field in Malta."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/4_lufthansa-scaled.jpg",
+      "alt": "Crew preparing a shoot beside an aircraft on the airport apron."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/5-1-scaled.jpg",
+      "alt": "Film crew and lighting equipment in a limestone quarry."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/6-1.jpg",
+      "alt": "Camera crew filming beside a traditional Maltese fishing boat in a harbour."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/20181113_1132260-scaled.jpg",
+      "alt": "Crew filming a street scene outside a red corner shop in Malta."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/8-1-scaled.jpg",
+      "alt": "Production crew and camera equipment on a waterfront terrace beneath cliffs."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/9-1-scaled.jpg",
+      "alt": "Crew using a large reflector while filming performers in a garden courtyard."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/10_LH-scaled.jpg",
+      "alt": "Camera operator filming inside an aircraft cabin."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/11_DKs-modigste-2.jpg",
+      "alt": "A van suspended over a dock during a stunt production."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/12-1-scaled.jpg",
+      "alt": "Camera crew filming a group of performers on an outdoor set."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/20180928_161605-scaled.jpg",
+      "alt": "A camera mounted on a Shotover stabilised camera head."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/14_cliff_bravest.png",
+      "alt": "A person suspended from a helicopter above the sea beside a cliff."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/15-scaled.jpg",
+      "alt": "Production crew using reflectors and lighting on a sunny terrace."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/16-1-scaled.jpg",
+      "alt": "Camera crew filming a scene on a narrow Maltese street."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/17-1-scaled.jpg",
+      "alt": "A red production vehicle and equipment inside a large hangar."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/18_DKs-modigste-1.jpg",
+      "alt": "A suspended metal cage partly submerged in the sea during a production."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/19-1-scaled.jpg",
+      "alt": "Crew using a reflector on a stone walkway beside a rocky bay."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/20-1-scaled.jpg",
+      "alt": "Lighting and camera equipment arranged beside a waterfront bar."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/21-1-scaled.jpg",
+      "alt": "Film crew and a performer on a residential street in Malta."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/22.png",
+      "alt": "Performers running past flames during a stunt scene."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/23-1-scaled.jpg",
+      "alt": "Crew and lighting equipment on a terrace at sunset."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/24-1-scaled.jpg",
+      "alt": "A cinema camera overlooking coastal cliffs and the sea."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/25.png",
+      "alt": "Crew standing along the top of a large artificial waterfall on a set."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/26-1-scaled.jpg",
+      "alt": "Production crew filming in an outdoor garden with stage smoke."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/27-1-scaled.jpg",
+      "alt": "A photographer directing a model on a rocky seashore."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/28-1-scaled.jpg",
+      "alt": "Crew and production equipment outside an ornate stone building."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/IMG_20140327_210712-scaled.jpg",
+      "alt": "Crew, cameras and lighting beneath a canopy on a night shoot."
+    },
+    {
+      "url": "https://rockproductionsmalta.com/wp-content/uploads/2021/03/30-1-scaled.jpg",
+      "alt": "A waterfront rooftop terrace prepared with seating and a large reflector."
+    }
+  ],
+  "searchTitle": "Rock Film Commercial Photo Production Services Malta"
+}
