@@ -44,6 +44,30 @@ src/components/    Website sections and reusable interface pieces
 src/layouts/       Shared page shell
 src/pages/         Website routes
 src/styles/        Global tokens, styles, and compositions
+studio/            Standalone Sanity Studio, hosted separately on sanity.studio
 ```
 
 Read `AGENTS.md`, `STYLING.md`, and `documentation/vite-plus.md` before making changes.
+
+## Sanity
+
+The CMS foundation uses Sanity 6.19 with a separate Studio deployment. The project is **Rock Productions** (`youin7wv`), with a public `production` dataset. Manage it at <https://www.sanity.io/manage/project/youin7wv>.
+
+Open Studio at <https://rock-productions.sanity.studio/> and sign in with an authorized Sanity account.
+
+Run these commands from the repository root:
+
+| Command                | Purpose                                     |
+| ---------------------- | ------------------------------------------- |
+| `vp run studio:dev`    | Start the standalone Studio locally         |
+| `vp run studio:check`  | Type-check Studio configuration and schemas |
+| `vp run studio:build`  | Build Studio independently of the website   |
+| `vp run studio:deploy` | Deploy Studio to its Sanity-hosted address  |
+
+The Astro read client is exported as `sanityClient` from `src/lib/sanity.ts`. It reads published content without an API token. Project IDs and dataset names are public identifiers; credentials must never be added to this client.
+
+Studio is hosted separately at the owner's request to isolate the editing application from the public website. Editing requires Sanity authentication and project permissions. Published documents in the public dataset are readable through the Content API.
+
+No content has been migrated. The schema list in `studio/schemaTypes/index.ts` is intentionally empty until content modeling begins. The website still renders its existing local content; publishing in Studio will affect it only after queries are connected and the static site is rebuilt. `vp run validate` checks and builds both applications.
+
+See [the Studio README](studio/README.md) for editing and deployment details and [Sanity's deployment documentation](https://www.sanity.io/docs/studio/deployment) for hosted Studio behavior.

@@ -2,6 +2,8 @@
 dist/
 # generated types
 .astro/
+.sanity/
+*.tsbuildinfo
 
 # dependencies
 node_modules/

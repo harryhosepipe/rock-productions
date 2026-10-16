@@ -6,12 +6,17 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "studio:dev": "vp run @rock-productions/studio#dev",
+    "studio:check": "vp run @rock-productions/studio#check",
+    "studio:build": "vp run @rock-productions/studio#build",
+    "studio:deploy": "vp run @rock-productions/studio#deploy",
     "lint:styles": "stylelint \"src/**/*.{css,astro}\"",
-    "validate": "vp check && astro check && vp run lint:styles && vp test --passWithNoTests && vp run build",
+    "validate": "vp check && astro check && vp run studio:check && vp run lint:styles && vp test --passWithNoTests && vp run build && vp run studio:build",
     "astro": "astro",
     "prepare": "vp config"
   },
   "dependencies": {
+    "@sanity/client": "^8.9.0",
     "astro": "^7.4.0",
     "sharp": "^0.35.5"
   },
