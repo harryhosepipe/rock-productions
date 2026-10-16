@@ -1,7 +1,19 @@
-import { defineConfig } from "sanity";
+import { HelpCircleIcon } from "@sanity/icons/HelpCircle";
+import { defineConfig, defineSingleton } from "sanity";
+import { route } from "sanity/router";
 import { structureTool } from "sanity/structure";
-import { visionTool } from "@sanity/vision";
+import { DocumentEditorLayout, StudioToolMenu } from "./components/DocumentEditorLayout";
+import { documentEditors } from "./documentEditors";
+import { editorStructure } from "./editorStructure";
+import { StartHere } from "./components/StudioGuide";
+import { WebsiteTool } from "./components/WebsiteTool";
+import { websiteIcon } from "./navigation";
 import { schemaTypes } from "./schemaTypes";
+import { contactDetailsInitialValue } from "./schemaTypes/contactDetails";
+import { websiteSettingsInitialValue } from "./schemaTypes/websiteSettings";
+import { servicesPageInitialValue } from "./schemaTypes/servicesPage";
+import { aboutPageInitialValue } from "./schemaTypes/aboutPage";
+import { incentivesPageInitialValue } from "./schemaTypes/incentivesPage";
 
 export default defineConfig({
   name: "default",
@@ -10,7 +22,71 @@ export default defineConfig({
   projectId: "youin7wv",
   dataset: "production",
 
-  plugins: [structureTool(), visionTool()],
+  plugins: documentEditors.map((editor) =>
+    structureTool({
+      name: editor.name,
+      title: editor.title,
+      icon: editor.icon,
+      structure: editorStructure,
+    }),
+  ),
+
+  studio: {
+    components: { activeToolLayout: DocumentEditorLayout, toolMenu: StudioToolMenu },
+  },
+
+  document: {
+    singletons: [
+      defineSingleton({
+        documentId: "aboutPage",
+        schemaType: "aboutPage",
+        title: "About",
+        initialValue: aboutPageInitialValue,
+      }),
+      defineSingleton({
+        documentId: "servicesPage",
+        schemaType: "servicesPage",
+        title: "Services",
+        initialValue: servicesPageInitialValue,
+      }),
+      defineSingleton({
+        documentId: "incentivesPage",
+        schemaType: "incentivesPage",
+        title: "Incentives",
+        initialValue: incentivesPageInitialValue,
+      }),
+      defineSingleton({
+        documentId: "contactDetails",
+        schemaType: "contactDetails",
+        title: "Contact details",
+        initialValue: contactDetailsInitialValue,
+      }),
+      defineSingleton({
+        documentId: "websiteSettings",
+        schemaType: "websiteSettings",
+        title: "Website settings",
+        initialValue: websiteSettingsInitialValue,
+      }),
+    ],
+    actions: (actions, context) =>
+      documentEditors.some(
+        (editor) => editor.singletonId && editor.singletonId === context.singleton,
+      )
+        ? actions.filter(({ action }) => action !== "delete")
+        : actions,
+  },
+
+  tools: (tools) => [
+    { name: "start", title: "Start here", icon: HelpCircleIcon, component: StartHere },
+    {
+      name: "website",
+      title: "Website",
+      icon: websiteIcon,
+      component: WebsiteTool,
+      router: route.create("/", [route.create("/:section", [route.create("/:subsection")])]),
+    },
+    ...tools,
+  ],
 
   schema: {
     types: schemaTypes,
