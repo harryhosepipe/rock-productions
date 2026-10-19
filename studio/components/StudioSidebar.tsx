@@ -9,6 +9,7 @@ import {
   pages,
   settings,
   startSection,
+  updatesSection,
   type StudioSection,
 } from "../navigation";
 import { useWebsiteLink } from "./WebsiteLink";
@@ -61,6 +62,8 @@ function SidebarNavigation({
   return (
     <Stack gap={1}>
       <SidebarLink section={startSection} {...linkProps} />
+      <SidebarLink section={updatesSection} {...linkProps} />
+      <MenuDivider />
       <SidebarLink section={homePage} {...linkProps} />
       {(activeSection === homePage.id ||
         homePage.children?.some((child) => child.id === activeSection)) && (

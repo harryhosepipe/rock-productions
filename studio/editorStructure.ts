@@ -8,6 +8,7 @@ import {
   libraries,
   settings,
   startSection,
+  updatesSection,
   type StudioSection,
 } from "./navigation";
 import { createElement } from "react";
@@ -91,6 +92,8 @@ export const editorStructure: StructureResolver = (S, context) => {
     .title("Your website")
     .items([
       navigationItem(S, startSection),
+      navigationItem(S, updatesSection),
+      S.divider(),
       ...pages.map((section) => navigationItem(S, section)),
       S.divider(),
       ...libraries.map(item),

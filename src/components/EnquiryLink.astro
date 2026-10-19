@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import type { ContentLink } from "../lib/homepage";
+import { siteHref, type ContentLink } from "../lib/homepage";
 interface Props {
     variant?: "navigation" | "primary" | "on-gold";
     link?: ContentLink;
@@ -14,7 +14,7 @@ if (!isNavigation && !link) throw new Error("Supply the published project enquir
 <a
     class="enquiry-link"
     data-variant={variant}
-    href={isNavigation ? "#contact" : link!.url}
+    href={isNavigation ? "#contact" : siteHref(link!.url)}
 >
     <span>{isNavigation ? "Let’s talk" : link!.label}</span>
     <span class="enquiry-arrow" aria-hidden="true">

@@ -3,6 +3,7 @@ import type { ActiveToolLayoutProps, ToolMenuProps } from "sanity";
 import { useEffect } from "react";
 import { useRouter, useRouterState } from "sanity/router";
 import { documentEditors, isDocumentEditor } from "../documentEditors";
+import { WebsiteLink } from "./WebsiteLink";
 
 export function DocumentEditorLayout(props: ActiveToolLayoutProps) {
   const editor = documentEditors.find((item) => item.name === props.activeTool.name);
@@ -31,8 +32,9 @@ function EditorContent({
     <Flex direction="column" height="fill">
       <Card padding={3} tone="primary" borderBottom flex="none">
         <Text size={1}>
-          Changes save as drafts. Published content appears on the website after its next build and
-          deployment.
+          Changes save as drafts. Publish your edits, then open{" "}
+          <WebsiteLink path="updates">Website updates</WebsiteLink> and choose Rebuild website when
+          you are ready.
         </Text>
       </Card>
       <Flex as="main" aria-label={`${editor?.title ?? "Website"} editor`} flex={1} overflow="auto">
