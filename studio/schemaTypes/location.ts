@@ -59,6 +59,16 @@ export const location = defineType({
       validation: (rule) => rule.unique(),
     }),
     defineField({
+      name: "searchTerms",
+      title: "Scouting keywords",
+      type: "array",
+      of: [defineArrayMember({ type: "string" })],
+      options: { layout: "tags" },
+      description:
+        "Optional visual details scouts may search for, such as rooftop, limestone, modern, or period. Add only details you can confirm. Names, image descriptions, and location categories are already searchable.",
+      validation: (rule) => rule.unique(),
+    }),
+    defineField({
       name: "sortOrder",
       title: "Listing order",
       type: "number",

@@ -16,12 +16,16 @@
     "prepare": "vp config"
   },
   "dependencies": {
+    "@portabletext/to-html": "^6.0.0",
     "@sanity/client": "^8.9.0",
+    "@sanity/image-url": "^2.1.1",
     "astro": "^7.4.0",
+    "groq": "^6.19.0",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "groq-js": "^2.0.0",
     "postcss": "^8.5.30",
     "postcss-html": "^2.0.0",
     "postcss-utopia": "^1.1.0",

@@ -4,6 +4,6 @@ export const sanityClient = createClient({
   projectId: "youin7wv",
   dataset: "production",
   apiVersion: "2026-10-16",
-  useCdn: true,
+  useCdn: false,
   perspective: "published",
 });

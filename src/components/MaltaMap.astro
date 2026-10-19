@@ -1,20 +1,23 @@
 ---
 import { Image } from "astro:assets";
-import islands from "../assets/images/malta/islands.png";
-import world from "../assets/images/malta/world.png";
+import TextLines from "./TextLines.astro";
+import type { HomePage } from "../lib/homepage";
+import { imageProps } from "../lib/images";
+interface Props { content: HomePage["map"] }
+const { content } = Astro.props;
 ---
 
 <section class="malta-map" aria-labelledby="map-title">
     <div class="map-layout wrapper">
         <figure class="islands flow">
-            <p class="label">03 / MALTA ON THE MAP</p>
-            <Image src={islands} alt="The islands of Gozo, Comino and Malta, with the ferry crossing and route across Malta marked." width={560} densities={[1, 2]} />
-            <figcaption class="label">MALTA / GOZO / COMINO</figcaption>
+            <p class="label">{content.eyebrow}</p>
+            <Image {...imageProps(content.islandsImage, 1120)} alt={content.islandsImage.alt || ""} widths={[400, 560, 800, 1120]} sizes="(min-width: 64rem) 45vw, 100vw" loading="lazy" />
+            <figcaption class="label">{content.caption}</figcaption>
         </figure>
         <div class="map-description flow">
-            <h2 id="map-title" class="section-title">IN THE HEART OF<br />THE MEDITERRANEAN.</h2>
-            <p class="section-copy">Three islands, one extraordinary place to shoot.<br />An independent republic just south of Sicily,<br />between Europe and North Africa.</p>
-            <Image src={world} alt="World map marking Malta in the Mediterranean, between Europe and North Africa." width={510} densities={[1, 2]} />
+            <h2 id="map-title" class="section-title"><TextLines text={content.heading} /></h2>
+            <p class="section-copy"><TextLines text={content.introduction} /></p>
+            <Image {...imageProps(content.worldImage, 1020)} alt={content.worldImage.alt || ""} widths={[400, 510, 800, 1020]} sizes="(min-width: 64rem) 40vw, 100vw" loading="lazy" />
         </div>
     </div>
 </section>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import Contact from "../../components/Contact.astro";
+import LocationGallery from "../../components/LocationGallery.astro";
+import { getLocationsPageData } from "../../lib/locations";
+
+const { locations, home, settings, contact } = await getLocationsPageData();
+---
+
+<BaseLayout title={`Filming locations in Malta — ${settings.siteName}`} tabTitle="Locations" description="Find your next filming location in Malta. Explore coastlines, streets, historic architecture, interiors, and more. Search and filter our photographic location library." sharingImage={settings.sharingImage} siteName={settings.siteName}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader settings={settings} />
+    <main id="main" tabindex="-1">
+        <header class="locations-opening page-opening">
+            <div class="wrapper">
+                <h1 class="page-heading">FIND YOUR<br />NEXT SCENE.</h1>
+            </div>
+        </header>
+        <section id="location-library" class="location-library" aria-label="Find and explore filming locations">
+            <div class="wrapper">
+                <LocationGallery locations={locations} email={contact.email} />
+                <aside class="scouting-invitation flow" aria-labelledby="scouting-title">
+                    <h2 id="scouting-title" class="section-title">HAVE A PLACE<br />IN MIND?</h2>
+                    <div class="flow">
+                        <p>This library is a starting point. Send us the views you like, your dates, and your brief. We’ll scout the right setting and help arrange access, permits, and the practical details.</p>
+                        <a class="text-link label" href={`mailto:${contact.email}?subject=${encodeURIComponent("Location scouting brief")}`}>TALK TO OUR LOCATION TEAM <span aria-hidden="true">↗</span></a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+        <Contact content={home.contact} enquiryLink={home.enquiryLink} />
+    </main>
+    <SiteFooter settings={settings} contact={contact} />
+</BaseLayout>
+
+<style>
+    .locations-opening {
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    .location-library {
+        padding-block: var(--space-caption) var(--space-section);
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    .scouting-invitation {
+        --flow-space: var(--space-actions);
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-caption);
+        padding-block-start: var(--space-section);
+        border-block-start: 1px solid var(--color-surface-border);
+    }
+
+    .scouting-invitation > * + * { margin: 0; }
+    .scouting-invitation > .flow { max-inline-size: 55ch; }
+    .scouting-invitation .text-link { color: var(--color-surface-accent); }
+
+    @media (width >= 56rem) {
+        .scouting-invitation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+</style>

@@ -7,14 +7,11 @@ export const websiteSettingsInitialValue = {
   locationLabel: "Malta · Mediterranean",
   copyrightHolder: "Rock Productions Malta Ltd.",
   mainNavigation: [
-    { _type: "navigationLink", label: "Work", destinationType: "section", section: "work" },
-    {
-      _type: "navigationLink",
-      label: "Why Malta",
-      destinationType: "section",
-      section: "why-malta",
-    },
-    { _type: "navigationLink", label: "Services", destinationType: "section", section: "services" },
+    { _type: "navigationLink", label: "Work", destinationType: "page", page: "work" },
+    { _type: "navigationLink", label: "Locations", destinationType: "page", page: "locations" },
+    { _type: "navigationLink", label: "Services", destinationType: "page", page: "services" },
+    { _type: "navigationLink", label: "Incentives", destinationType: "page", page: "incentives" },
+    { _type: "navigationLink", label: "Directors", destinationType: "page", page: "directors" },
     {
       _type: "navigationLink",
       label: "About",

@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import Contact from "../../components/Contact.astro";
+import TextLines from "../../components/TextLines.astro";
+import { getServicesPageData } from "../../lib/services";
+
+const { content, home, settings, contact } = await getServicesPageData();
+---
+
+<BaseLayout
+    title={content.searchTitle?.trim() || settings.defaultTitle}
+    tabTitle={content.title}
+    description={content.searchDescription?.trim() || settings.defaultDescription}
+    sharingImage={content.sharingImage?.asset ? content.sharingImage : settings.sharingImage}
+    siteName={settings.siteName}
+>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader settings={settings} />
+    <main id="main" tabindex="-1">
+        <div class="services-page">
+            <header class="page-opening wrapper">
+                <h1 class="page-heading">{content.title}</h1>
+            </header>
+            <div class="services-sections wrapper">
+                <section class="services-section" aria-labelledby="approach-title">
+                    <h2 id="approach-title">{content.approachHeading}</h2>
+                    <div class="approach-copy flow">
+                        {content.approachText.split(/\r?\n\s*\r?\n/).filter(text => text.trim()).map(text => <p><TextLines text={text} /></p>)}
+                    </div>
+                </section>
+                <section class="services-section" aria-labelledby="service-list-title">
+                    <div class="services-introduction flow">
+                        <h2 id="service-list-title">{content.servicesHeading}</h2>
+                        <p class="section-copy"><TextLines text={content.servicesIntroduction} /></p>
+                    </div>
+                    <ul class="service-list" role="list">
+                        {content.services.map((service, index) => <li>
+                            <span class="service-number label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                            <span>{service.title}</span>
+                        </li>)}
+                    </ul>
+                </section>
+            </div>
+        </div>
+        <Contact content={home.contact} enquiryLink={home.enquiryLink} />
+    </main>
+    <SiteFooter settings={settings} contact={contact} />
+</BaseLayout>
+
+<style>
+    .services-page {
+        --color-accent: var(--color-surface-accent);
+
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    h1, h2 { text-transform: uppercase; }
+    .services-sections { padding-block-end: var(--space-section); }
+
+    .services-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-content) var(--space-section);
+        padding-block: var(--space-xl-2xl);
+        border-block-start: 1px solid var(--color-surface-border);
+    }
+
+    .approach-copy { max-inline-size: 60ch; }
+    .services-introduction { --flow-space: var(--space-m); }
+
+    .service-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        column-gap: var(--space-l-xl);
+        padding: 0;
+        list-style: none;
+    }
+
+    .service-list li {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-s);
+        padding-block: var(--space-s);
+        border-block-end: 1px solid var(--color-surface-border);
+    }
+
+    .service-number {
+        flex: 0 0 2ch;
+        color: var(--color-accent);
+    }
+
+    @media (width >= 60rem) {
+        .services-section { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    }
+</style>

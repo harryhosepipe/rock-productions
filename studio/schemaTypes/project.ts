@@ -1,7 +1,11 @@
 import { CaseIcon } from "@sanity/icons/Case";
 import { PlayIcon } from "@sanity/icons/Play";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { orderRankField } from "@sanity/orderable-document-list";
+import { isProjectSlug } from "../../src/lib/projectPaths";
 import { validateVideoUrl } from "./director";
+import { validateCoverVideoAsset, type CoverVideoAsset } from "../coverVideo";
+import { projectImageSource } from "../components/ProjectImageSource";
 
 const imageFields = () => [
   defineField({
@@ -26,6 +30,7 @@ export const project = defineType({
     { name: "media", title: "Images & films" },
   ],
   fields: [
+    orderRankField({ type: "project" }),
     defineField({
       name: "title",
       title: "Project title",
@@ -40,9 +45,17 @@ export const project = defineType({
       type: "slug",
       group: "details",
       description:
-        "Use a unique name for each campaign, even when the project titles are the same.",
+        "Appears after /work/ in the website address. Use a unique name for each campaign; keep it stable after publishing.",
       options: { source: "title", maxLength: 96 },
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule
+          .required()
+          .custom(
+            (value) =>
+              !value?.current ||
+              isProjectSlug(value.current) ||
+              "Use lowercase letters, numbers, and single hyphens. Motion, photo, and index are reserved.",
+          ),
     }),
     defineField({
       name: "format",
@@ -87,8 +100,10 @@ export const project = defineType({
       title: "Listing order",
       type: "number",
       group: "details",
-      description:
-        "Lower numbers appear first. Imported projects follow the original Work page order.",
+      hidden: true,
+      readOnly: true,
+      deprecated: { reason: "Use Projects → All projects to drag campaigns into order." },
+      description: "Retained to preserve the original imported order.",
       validation: (rule) => rule.integer().min(1),
     }),
     defineField({
@@ -96,9 +111,35 @@ export const project = defineType({
       title: "Cover image",
       type: "image",
       group: "media",
-      options: { hotspot: true, accept: "image/jpeg,image/png,image/webp" },
+      options: {
+        hotspot: true,
+        accept: "image/jpeg,image/png,image/webp",
+        sources: [projectImageSource],
+      },
       fields: imageFields(),
+      description:
+        "Select an image from this project's gallery or upload a new cover. Also used as the still fallback for a cover video and on the project page.",
       validation: (rule) => rule.required().assetRequired().error("Upload a project cover image."),
+    }),
+    defineField({
+      name: "coverVideo",
+      title: "Cover video (optional)",
+      type: "file",
+      group: "media",
+      description:
+        "A short, silent preview for the Work page. Upload an MP4 (H.264 recommended) or WebM, up to 10 MB; aim for 5–15 seconds in 16:9. It loops without sound. Keep the cover image for the still fallback; full films belong below.",
+      options: { accept: "video/mp4,video/webm" },
+      validation: (rule) =>
+        rule.custom(async (value, context) => {
+          if (!value?.asset?._ref) return true;
+          const asset = await context
+            .getClient({ apiVersion: "2026-10-16" })
+            .fetch<CoverVideoAsset | null>(
+              '*[_id == $id && _type == "sanity.fileAsset"][0]{mimeType, size}',
+              { id: value.asset._ref },
+            );
+          return validateCoverVideoAsset(asset);
+        }),
     }),
     defineField({
       name: "gallery",
@@ -163,6 +204,7 @@ export const project = defineType({
       title: "Listing order",
       name: "listingOrder",
       by: [
+        { field: "orderRank", direction: "asc" },
         { field: "sortOrder", direction: "asc" },
         { field: "title", direction: "asc" },
       ],

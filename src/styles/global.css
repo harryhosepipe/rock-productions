@@ -119,6 +119,7 @@
   --leading-heading: 0.9063;
 
   /* Layout */
+  --size-client-logo: utopia.clamp(120, 180);
   --gutter: var(--space-page);
   --wrapper-max-width: 90rem;
   --flow-space: 1em;
@@ -202,7 +203,17 @@ h6 {
   gap: var(--cluster-space);
 }
 
+.page-opening {
+  padding-block: var(--space-section) var(--space-page);
+}
+
 /* Utilities */
+.page-heading {
+  max-inline-size: 16ch;
+  font-size: var(--text-section);
+  letter-spacing: -0.0063em;
+}
+
 .section-title {
   font-size: var(--section-title-size, var(--text-section));
   line-height: var(--section-title-leading, 0.9545);

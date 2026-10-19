@@ -34,13 +34,15 @@ function StudioProgressNotice() {
     <Card padding={4} radius={2} tone="primary" border>
       <Stack gap={3}>
         <Text weight="semibold">
-          About, Services, Incentives, Locations, Clients, Directors, Contact details, and Website
-          settings are ready to edit
+          Home page, Work, Projects, About, Services, Incentives, Locations, Clients, Directors,
+          Contact details, and Website settings are ready to edit
         </Text>
         <Text size={1}>
-          Other areas are navigation previews. Changes and publishing in the Studio do not update
-          your website yet.
+          Publish your edits to update the live website automatically. Changes appear after the
+          website finishes building, so allow a little time before checking the live page.
         </Text>
+        <WebsiteLink path="home-page">Open home page</WebsiteLink>
+        <WebsiteLink path="projects">Open projects</WebsiteLink>
         <WebsiteLink path="about-page">Open about</WebsiteLink>
         <WebsiteLink path="services-page">Open services</WebsiteLink>
         <WebsiteLink path="incentives-page">Open incentives</WebsiteLink>
@@ -80,8 +82,15 @@ function EditingGuide() {
         Where to find things
       </Heading>
       <Text as="p" size={2}>
+        <strong>Projects</strong> holds each campaign's details, credits, photographs, and films.
+        Open All projects to drag campaigns into portfolio order, or use Motion and Photo to find a
+        campaign. Add an optional short cover video under Images &amp; films to animate its Work
+        page card. Choose homepage highlights separately in Home page → Selected work.
+      </Text>
+      <Text as="p" size={2}>
         <strong>Home page</strong> follows your website from top to bottom. Choose the section you
-        want to update.
+        want to update in its editing tabs. Client logos come from all published Clients, in
+        alphabetical order.
       </Text>
       <Text as="p" size={2}>
         <strong>About</strong> holds your company story, information about Malta and sustainability,
@@ -100,7 +109,7 @@ function EditingGuide() {
         <strong>Projects, Locations, Clients, and Directors</strong> are your content libraries.
         Each item is maintained in one place and reused where needed. Clients is ready for names and
         logos; Directors is ready for profiles and showreels; Locations is ready for photographs,
-        descriptions, and categories. Projects is coming next.
+        descriptions, and categories. Projects holds campaign details, photographs, and film links.
       </Text>
       <Text as="p" size={2}>
         <strong>Contact details and Website settings</strong> hold information shared across the
@@ -110,8 +119,10 @@ function EditingGuide() {
         <Stack gap={3}>
           <Text weight="semibold">Drafts and publishing</Text>
           <Text as="p" size={1}>
-            Changes save as drafts while you work. Publishing marks them as ready for the website.
-            Website updates will be enabled in a later setup step.
+            Changes save as drafts while you work. Publish when you are ready to update the live
+            website. Publishing automatically starts a website update; changes appear when it
+            finishes. Portfolio ordering saves immediately and also starts a website update, without
+            publishing your other draft changes.
           </Text>
         </Stack>
       </Card>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import Contact from "../../components/Contact.astro";
+import { getIncentivesPageData, renderIncentivesBody } from "../../lib/incentives";
+
+const { content, home, settings, contact } = await getIncentivesPageData();
+---
+
+<BaseLayout
+    title={content.searchTitle?.trim() || settings.defaultTitle}
+    tabTitle={content.title}
+    description={content.searchDescription?.trim() || settings.defaultDescription}
+    sharingImage={content.sharingImage?.asset ? content.sharingImage : settings.sharingImage}
+    siteName={settings.siteName}
+>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader settings={settings} />
+    <main id="main" tabindex="-1">
+        <div class="incentives-page">
+            <header class="page-opening wrapper">
+                <h1 class="page-heading">{content.title}</h1>
+            </header>
+            <div class="incentives-content wrapper">
+                <section class="incentives-details" aria-labelledby="incentives-heading">
+                    <h2 id="incentives-heading">{content.heading}</h2>
+                    <div class="incentives-copy flow" set:html={renderIncentivesBody(content.body)} />
+                </section>
+            </div>
+        </div>
+        <Contact content={home.contact} enquiryLink={home.enquiryLink} />
+    </main>
+    <SiteFooter settings={settings} contact={contact} />
+</BaseLayout>
+
+<style>
+    .incentives-page {
+        --color-accent: var(--color-surface-accent);
+
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    h1, h2 { text-transform: uppercase; }
+    .incentives-content { padding-block-end: var(--space-section); }
+
+    .incentives-details {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-content) var(--space-section);
+        padding-block: var(--space-xl-2xl);
+        border-block-start: 1px solid var(--color-surface-border);
+    }
+
+    .incentives-copy { max-inline-size: 60ch; }
+
+    @media (width >= 60rem) {
+        .incentives-details { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    }
+</style>

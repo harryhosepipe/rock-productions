@@ -1,185 +1,188 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { getClients } from "../lib/clients";
 
-const logos = import.meta.glob<ImageMetadata>("../assets/images/clients/*.jpg", { eager: true, import: "default" });
-const clients = [
-    { name: "Coca-Cola", image: "coca-cola.jpg" },
-    { name: "Emilio Pucci", image: "emilio-pucci.jpg" },
-    { name: "Ralph Lauren", image: "ralph-lauren.jpg" },
-    { name: "H&M", image: "hm.jpg" },
-    { name: "Lufthansa Systems", image: "lufthansa-systems.jpg" },
-    { name: "Emirates", image: "emirates.jpg", fit: "contain" },
-    { name: "Next", image: "next.jpg" },
-    { name: "Sports Illustrated", image: "sports-illustrated.jpg", fit: "contain" },
-    { name: "J.Crew", image: "jcrew.jpg" },
-    { name: "Unilever", image: "unilever.jpg", fit: "contain" },
-    { name: "Madewell", image: "madewell.jpg" },
-    { name: "Pizza Hut", image: "pizza-hut.jpg", fit: "contain" },
-    { name: "Education First", image: "education-first.jpg", fit: "contain" },
-    { name: "Long Tall Sally", image: "long-tall-sally.jpg" },
-    { name: "TBWA", image: "tbwa.jpg", fit: "contain" },
-    { name: "Time Inc.", image: "time-inc.jpg" },
-    { name: "Wrap London", image: "wrap-london.jpg" },
-];
+const clients = await getClients();
 ---
 
-<section class="client-brands" aria-label="Some of our clients" data-client-marquee>
-    <div class="logo-viewport wrapper" role="group" aria-label="Client logos: drag or use arrow keys to browse">
-        <div class="client-track">
-            {
-                [false, true].map((duplicate) => (
-                    <ul class="client-list" role="list" aria-hidden={duplicate ? "true" : undefined}>
-                        {clients.map(({ name, image, fit }) => (
-                            <li>
-                                <Image
-                                    src={logos[`../assets/images/clients/${image}`]!}
-                                    alt={duplicate ? "" : name}
-                                    data-fit={fit}
-                                    width={380}
-                                    loading="eager"
-                                    decoding="async"
-                                    draggable="false"
-                                />
-                            </li>
-                        ))}
-                    </ul>
-                ))
-            }
+{clients.length > 0 && (
+    <section class="client-brands" aria-label="Some of our clients" data-client-marquee>
+        <div class="logo-viewport wrapper" role="group" aria-label="Client logos: drag or use arrow keys to browse">
+            <div class="client-track">
+                {
+                    [false, true].map((duplicate) => (
+                        <ul class="client-list" role="list" aria-hidden={duplicate ? "true" : undefined}>
+                            {clients.map(({ name, logo }) => (
+                                <li>
+                                    <Image
+                                        src={logo.url}
+                                        alt={duplicate ? "" : logo.alt?.trim() || name}
+                                        width={logo.width}
+                                        height={logo.height}
+                                        widths={[120, 180, 240, 360]}
+                                        sizes="11.25rem"
+                                        loading="eager"
+                                        decoding="async"
+                                        draggable="false"
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+                    ))
+                }
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+)}
 
 <script>
-    for (const marquee of document.querySelectorAll<HTMLElement>("[data-client-marquee]")) {
-        const viewport = marquee.querySelector<HTMLElement>(".logo-viewport");
-        const track = marquee.querySelector<HTMLElement>(".client-track");
-        const list = marquee.querySelector<HTMLElement>(".client-list");
-        if (!viewport || !track || !list) continue;
+    let cleanup = () => {};
 
-        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-        const speed = 32;
-        let offset = 0;
-        let groupWidth = 0;
-        let velocity = speed;
-        let pointer: number | null = null;
-        let lastX = 0;
-        let lastMove = 0;
-        let lastFrame = 0;
-        let frame = 0;
-        let visible = false;
+    function initializeMarquees() {
+        cleanup();
+        const disposers: (() => void)[] = [];
+        for (const marquee of document.querySelectorAll<HTMLElement>("[data-client-marquee]")) {
+            const viewport = marquee.querySelector<HTMLElement>(".logo-viewport");
+            const track = marquee.querySelector<HTMLElement>(".client-track");
+            const list = marquee.querySelector<HTMLElement>(".client-list");
+            if (!viewport || !track || !list) continue;
+            const controller = new AbortController();
+            const { signal } = controller;
 
-        const render = () => {
-            if (!groupWidth) return;
-            offset = ((offset % groupWidth) + groupWidth) % groupWidth;
-            track.style.transform = `translate3d(${-offset}px, 0, 0)`;
-        };
+            const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+            const speed = 32;
+            let offset = 0;
+            let groupWidth = 0;
+            let velocity = speed;
+            let pointer: number | null = null;
+            let lastX = 0;
+            let lastMove = 0;
+            let lastFrame = 0;
+            let frame = 0;
+            let visible = false;
 
-        const measure = () => {
-            if (reducedMotion.matches) return;
-            const width = list.getBoundingClientRect().width;
-            if (groupWidth) offset *= width / groupWidth;
-            groupWidth = width;
-            render();
-        };
+            const render = () => {
+                if (!groupWidth) return;
+                offset = ((offset % groupWidth) + groupWidth) % groupWidth;
+                track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+            };
 
-        const tick = (time: number) => {
-            const elapsed = Math.min((time - lastFrame) / 1000, 0.064);
-            lastFrame = time;
-            if (pointer === null) {
-                // Ease release momentum back into the automatic scroll speed.
-                velocity += (speed - velocity) * (1 - Math.exp(-elapsed / 0.35));
-                offset += velocity * elapsed;
+            const measure = () => {
+                if (reducedMotion.matches) return;
+                const width = list.getBoundingClientRect().width;
+                if (groupWidth) offset *= width / groupWidth;
+                groupWidth = width;
                 render();
-            }
-            frame = requestAnimationFrame(tick);
-        };
+            };
 
-        const updatePlayback = () => {
-            cancelAnimationFrame(frame);
-            frame = 0;
-            if (!visible || document.hidden || reducedMotion.matches) return;
-            lastFrame = performance.now();
-            frame = requestAnimationFrame(tick);
-        };
+            const tick = (time: number) => {
+                const elapsed = Math.min((time - lastFrame) / 1000, 0.064);
+                lastFrame = time;
+                if (pointer === null) {
+                    // Ease release momentum back into the automatic scroll speed.
+                    velocity += (speed - velocity) * (1 - Math.exp(-elapsed / 0.35));
+                    offset += velocity * elapsed;
+                    render();
+                }
+                frame = requestAnimationFrame(tick);
+            };
 
-        const release = (cancelled = false) => {
-            if (pointer === null) return;
-            const id = pointer;
-            pointer = null;
-            delete marquee.dataset.dragging;
-            if (cancelled || performance.now() - lastMove > 100) velocity = 0;
-            if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
-        };
+            const updatePlayback = () => {
+                cancelAnimationFrame(frame);
+                frame = 0;
+                if (signal.aborted || !visible || document.hidden || reducedMotion.matches) return;
+                lastFrame = performance.now();
+                frame = requestAnimationFrame(tick);
+            };
 
-        viewport.addEventListener("pointerdown", (event) => {
-            if (reducedMotion.matches || !event.isPrimary || event.button !== 0) return;
-            pointer = event.pointerId;
-            lastX = event.clientX;
-            lastMove = performance.now();
-            velocity = 0;
-            marquee.dataset.dragging = "true";
-            viewport.setPointerCapture(pointer);
-        });
+            const release = (cancelled = false) => {
+                if (pointer === null) return;
+                const id = pointer;
+                pointer = null;
+                delete marquee.dataset.dragging;
+                if (cancelled || performance.now() - lastMove > 100) velocity = 0;
+                if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+            };
 
-        viewport.addEventListener("pointermove", (event) => {
-            if (event.pointerId !== pointer) return;
-            const now = performance.now();
-            const delta = event.clientX - lastX;
-            const elapsed = Math.max(now - lastMove, 8) / 1000;
-            velocity = velocity * 0.35 + Math.max(-1800, Math.min(1800, -delta / elapsed)) * 0.65;
-            offset -= delta;
-            lastX = event.clientX;
-            lastMove = now;
-            render();
-        });
+            viewport.addEventListener("pointerdown", (event) => {
+                if (reducedMotion.matches || !event.isPrimary || event.button !== 0) return;
+                pointer = event.pointerId;
+                lastX = event.clientX;
+                lastMove = performance.now();
+                velocity = 0;
+                marquee.dataset.dragging = "true";
+                viewport.setPointerCapture(pointer);
+            }, { signal });
 
-        viewport.addEventListener("pointerup", (event) => {
-            if (event.pointerId === pointer) release();
-        });
-        viewport.addEventListener("pointercancel", () => release(true));
-        viewport.addEventListener("lostpointercapture", () => release(true));
-        window.addEventListener("blur", () => release(true));
+            viewport.addEventListener("pointermove", (event) => {
+                if (event.pointerId !== pointer) return;
+                const now = performance.now();
+                const delta = event.clientX - lastX;
+                const elapsed = Math.max(now - lastMove, 8) / 1000;
+                velocity = velocity * 0.35 + Math.max(-1800, Math.min(1800, -delta / elapsed)) * 0.65;
+                offset -= delta;
+                lastX = event.clientX;
+                lastMove = now;
+                render();
+            }, { signal });
 
-        viewport.addEventListener("keydown", (event) => {
-            if (reducedMotion.matches || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-            event.preventDefault();
-            velocity = event.key === "ArrowRight" ? 500 : -500;
-        });
+            viewport.addEventListener("pointerup", (event) => {
+                if (event.pointerId === pointer) release();
+            }, { signal });
+            viewport.addEventListener("pointercancel", () => release(true), { signal });
+            viewport.addEventListener("lostpointercapture", () => release(true), { signal });
+            window.addEventListener("blur", () => release(true), { signal });
 
-        const syncMotion = () => {
-            release(true);
-            if (reducedMotion.matches) {
-                delete marquee.dataset.motion;
-                viewport.removeAttribute("tabindex");
-                track.style.removeProperty("transform");
-            } else {
-                marquee.dataset.motion = "running";
-                viewport.tabIndex = 0;
-                measure();
-            }
-            updatePlayback();
-        };
+            viewport.addEventListener("keydown", (event) => {
+                if (reducedMotion.matches || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+                event.preventDefault();
+                velocity = event.key === "ArrowRight" ? 500 : -500;
+            }, { signal });
 
-        new ResizeObserver(measure).observe(list);
-        new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            updatePlayback();
-        }).observe(marquee);
-        reducedMotion.addEventListener("change", syncMotion);
-        document.addEventListener("visibilitychange", () => {
-            if (document.hidden) release(true);
-            updatePlayback();
-        });
-        syncMotion();
+            const syncMotion = () => {
+                release(true);
+                if (reducedMotion.matches) {
+                    delete marquee.dataset.motion;
+                    viewport.removeAttribute("tabindex");
+                    track.style.removeProperty("transform");
+                } else {
+                    marquee.dataset.motion = "running";
+                    viewport.tabIndex = 0;
+                    measure();
+                }
+                updatePlayback();
+            };
+
+            const resizeObserver = new ResizeObserver(measure);
+            resizeObserver.observe(list);
+            const intersectionObserver = new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting;
+                updatePlayback();
+            });
+            intersectionObserver.observe(marquee);
+            reducedMotion.addEventListener("change", syncMotion, { signal });
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) release(true);
+                updatePlayback();
+            }, { signal });
+            disposers.push(() => {
+                controller.abort();
+                cancelAnimationFrame(frame);
+                resizeObserver.disconnect();
+                intersectionObserver.disconnect();
+                release(true);
+            });
+            syncMotion();
+        }
+        cleanup = () => disposers.forEach(dispose => dispose());
     }
+
+    document.addEventListener("astro:page-load", initializeMarquees);
+    document.addEventListener("astro:before-swap", () => cleanup());
 </script>
 
 <style>
     .client-brands {
-        --logo-width: 7.5rem;
-        --logo-gap: var(--space-l);
-
         padding-block: var(--space-content);
         color: var(--color-on-surface);
         background: var(--color-surface);
@@ -187,7 +190,7 @@ const clients = [
 
     .client-list {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--logo-width)), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-client-logo)), 1fr));
         align-items: center;
         gap: var(--space-content);
         padding: 0;
@@ -195,27 +198,16 @@ const clients = [
     }
 
     .client-list img {
-        inline-size: var(--logo-width);
+        inline-size: var(--size-client-logo);
         max-inline-size: 100%;
         aspect-ratio: 9 / 5;
         margin-inline: auto;
-        object-fit: cover;
-        mix-blend-mode: multiply;
-    }
-
-    .client-list img[data-fit="contain"] {
         object-fit: contain;
+        mix-blend-mode: multiply;
     }
 
     .client-list[aria-hidden="true"] {
         display: none;
-    }
-
-    @media (width >= 48rem) {
-        .client-brands {
-            --logo-width: 11.25rem;
-            --logo-gap: var(--space-xl);
-        }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -236,13 +228,13 @@ const clients = [
         [data-motion] .client-list {
             display: flex;
             flex: none;
-            gap: var(--logo-gap);
-            padding-inline-end: var(--logo-gap);
+            gap: var(--space-l-xl);
+            padding-inline-end: var(--space-l-xl);
         }
 
         [data-motion] .client-list li {
             flex: none;
-            inline-size: var(--logo-width);
+            inline-size: var(--size-client-logo);
         }
 
         [data-dragging] .logo-viewport {

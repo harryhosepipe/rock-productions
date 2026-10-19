@@ -1,38 +1,35 @@
 ---
 import { Image } from "astro:assets";
-import road from "../assets/images/malta/winding-road.jpg";
-import streets from "../assets/images/malta/limestone-streets.jpg";
-const locations = [
-    { title: "COASTLINES", detail: "OPEN WATER. ENDLESS HORIZONS." },
-    { title: "CITY STREETS", detail: "HISTORY AROUND EVERY CORNER." },
-    { title: "COUNTRYSIDE", detail: "ROOM FOR A DIFFERENT STORY." },
-];
+import TextLines from "./TextLines.astro";
+import type { HomePage } from "../lib/homepage";
+import { siteHref } from "../lib/homepage";
+import { imageProps } from "../lib/images";
+interface Props { content: HomePage["locations"] }
+const { content } = Astro.props;
 ---
 
 <section id="locations" class="locations" aria-labelledby="locations-title">
     <div class="wrapper flow">
         <div class="location-intro">
             <div class="location-heading flow">
-                <p class="eyebrow label">04 / AMAZING LOCATIONS</p>
-                <h2 id="locations-title" class="section-title">SMALL ISLAND.<br />ENDLESS POSSIBILITIES.</h2>
+                <p class="eyebrow label">{content.eyebrow}</p>
+                <h2 id="locations-title" class="section-title"><TextLines text={content.heading} /></h2>
             </div>
             <div class="location-description flow">
-                <p class="section-copy">Wild coastlines. Cinematic streets. A different world around every corner. All with the ease of short distances and a crew that knows the way.</p>
-                <a class="text-link label" href="https://rockproductionsmalta.com/locationsrock.html">FIND YOUR LOCATION <span aria-hidden="true">↗</span></a>
+                <p class="section-copy"><TextLines text={content.introduction} /></p>
+                <a class="text-link label" href={siteHref(content.link.url)}>{content.link.label} <span aria-hidden="true">↗</span></a>
             </div>
         </div>
         <div class="location-images">
-            <figure class="flow">
-                <Image src={road} alt="A winding road through the Maltese countryside, seen from above." width={792} widths={[400, 800, 1200, 1600]} sizes="(min-width: 1024px) 55vw, 100vw" />
-                <figcaption class="label">01 / THE ROAD LESS TRAVELLED</figcaption>
-            </figure>
-            <figure class="flow" data-variant="architecture">
-                <Image src={streets} alt="A limestone courtyard shaded by a tree, with blue doors and shutters." width={496} widths={[400, 800, 1200]} sizes="(min-width: 1024px) 35vw, 100vw" />
-                <figcaption class="label">02 / CENTURIES OF CHARACTER</figcaption>
-            </figure>
+            {content.featuredLocations.map(({ location, caption }, index) => (
+                <figure class="flow" data-variant={index === 1 ? "architecture" : undefined}>
+                    <Image {...imageProps(location.image, 1600, (index === 1 ? 496 : 792) / 384)} alt={location.image.alt || location.name} widths={[400, 800, 1200, 1600]} sizes={index === 1 ? "(min-width: 1024px) 35vw, 100vw" : "(min-width: 1024px) 55vw, 100vw"} loading="lazy" />
+                    <figcaption class="label">{caption}</figcaption>
+                </figure>
+            ))}
         </div>
         <ul class="location-types" role="list">
-            {locations.map(({ title, detail }) => (
+            {content.categoryHighlights.map(({ title, detail }) => (
                 <li class="flow"><h3>{title}</h3><p class="label">{detail}</p></li>
             ))}
         </ul>

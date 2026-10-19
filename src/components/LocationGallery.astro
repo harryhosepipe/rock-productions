@@ -1,0 +1,296 @@
+---
+import { Image } from "astro:assets";
+import ImageLightbox from "./ImageLightbox.astro";
+import { imageProps } from "../lib/images";
+import { locationCategories, locationTypeLabels } from "../lib/locationCategories";
+import type { ScoutLocation } from "../lib/locations";
+
+interface Props { locations: ScoutLocation[]; email: string }
+const { locations, email } = Astro.props;
+const searchData = locations.map(({ image, ...location }) => ({
+    ...location, image: { alt: image.alt, caption: image.caption, credit: image.credit },
+}));
+---
+
+<location-browser data-email={email}>
+    <script is:inline type="application/json" data-location-data set:html={JSON.stringify(searchData).replace(/</g, "\\u003c")} />
+    <form class="location-filters flow" role="search" aria-label="Find a filming location" hidden>
+        <div class="location-search-row">
+            <div class="location-search flow">
+                <label for="location-query" class="label">WHAT DOES YOUR SCENE NEED?</label>
+                <input id="location-query" type="search" name="q" maxlength="200" placeholder="Try limestone, rooftop, Comino…" autocomplete="off" aria-controls="location-results" />
+            </div>
+            <button type="reset" class="filter-reset label">CLEAR FILTERS <span aria-hidden="true">↗</span></button>
+        </div>
+        <fieldset class="flow">
+            <legend class="label">LOCATION TYPE <span class="filter-hint">Choose one or more</span></legend>
+            <div class="location-types cluster">
+                {locationCategories.map(category => <label class="type-filter label">
+                    <input type="checkbox" name="type" value={category.value} aria-controls="location-results" />
+                    <span>{category.title}</span>
+                    <span data-type-count={category.value}>{locations.filter(location => location.categories.includes(category.value)).length}</span>
+                </label>)}
+            </div>
+        </fieldset>
+    </form>
+    <div class="location-results-heading cluster">
+        <h2 class="label">THE LOCATION LIBRARY</h2>
+        <p role="status" aria-live="polite" aria-atomic="true" data-result-status>{locations.length} views to explore</p>
+    </div>
+    <p class="location-empty flow" data-location-empty hidden>
+        <strong>No views match this combination.</strong>
+        <span>Try a broader search or clear a location type. Our team can also scout to your brief.</span>
+        <button type="button" class="filter-reset label" data-clear-filters>CLEAR FILTERS</button>
+    </p>
+    <ImageLightbox label="Filming locations in Malta">
+        <ul id="location-results" class="locations-grid" role="list" data-visible-count={locations.length}>
+            {locations.map((location, index) => <li class="location-tile" data-location-id={location._id}>
+                <a class="location-card" href={location.image.asset.url} data-location-open data-lightbox-open data-lightbox-caption={location.image.caption || undefined} aria-label={`View ${location.name}`}>
+                    <figure class="flow">
+                        <div class="location-photo">
+                            <Image
+                                {...imageProps(location.image, 1600)}
+                                widths={[400, 800, 1200, 1600]}
+                                sizes="(min-width: 1120px) 33vw, (min-width: 700px) 50vw, 100vw"
+                                alt={location.image.alt || location.name}
+                                loading={index < 3 ? "eager" : "lazy"}
+                                fetchpriority={index === 0 ? "high" : undefined}
+                                decoding="async"
+                            />
+                        </div>
+                        <figcaption class="flow">
+                            <h3>{location.name}</h3>
+                            <p class="label">{locationTypeLabels(location.categories).join(" / ") || "Malta location"}</p>
+                        </figcaption>
+                    </figure>
+                </a>
+            </li>)}
+        </ul>
+            <div slot="details" class="viewer-details flow">
+                <p class="label" data-viewer-types></p>
+                <h2 id="location-viewer-title"></h2>
+                <p data-viewer-description></p>
+                <p class="label" data-viewer-credit></p>
+                <div class="viewer-actions flow">
+                    <a class="text-link label" data-viewer-enquire>ENQUIRE ABOUT THIS LOCATION <span aria-hidden="true">↗</span></a>
+                    <button type="button" class="viewer-button label" data-viewer-copy>COPY LOCATION LINK</button>
+                    <p role="status" class="label" data-copy-status></p>
+                </div>
+                <p class="viewer-note">Tell us your dates and what the scene needs. We’ll help with access, permits, and a tailored recce.</p>
+            </div>
+    </ImageLightbox>
+</location-browser>
+
+<script>
+    import { LocationBrowser } from "../scripts/locationBrowser";
+    if (!customElements.get("location-browser")) customElements.define("location-browser", LocationBrowser);
+</script>
+
+<style>
+    location-browser { display: block; }
+
+    .location-filters {
+        --flow-space: var(--space-content);
+
+        padding-block-end: var(--space-caption);
+        border-block-end: 1px solid var(--color-surface-border);
+    }
+
+    .location-search-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: var(--space-content) var(--space-actions);
+    }
+
+    .location-search {
+        --flow-space: var(--space-xs);
+
+        flex: 1 1 22rem;
+        min-inline-size: 0;
+    }
+
+    input[type="search"] {
+        inline-size: 100%;
+        min-block-size: 3.5rem;
+        padding: var(--space-s);
+        border: 1px solid var(--color-surface-border);
+        border-radius: 0;
+        color: inherit;
+        background: transparent;
+        font-size: var(--step-1);
+    }
+
+    input[type="search"]::placeholder { color: var(--color-surface-accent); }
+
+    fieldset {
+        --flow-space: 0;
+
+        padding: 0;
+        border: 0;
+        min-inline-size: 0;
+    }
+
+    .location-filters > fieldset { margin-block-start: var(--space-content); }
+    legend { margin-block-end: var(--space-xs); }
+
+    .filter-hint {
+        margin-inline-start: var(--space-xs);
+        font-weight: 400;
+    }
+    .location-types { --cluster-space: var(--space-2xs); }
+
+    .type-filter {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2xs);
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        min-block-size: 2.75rem;
+        padding: var(--space-xs) var(--space-s);
+        border: 1px solid var(--color-surface-border);
+        border-radius: 100vmax;
+        cursor: pointer;
+    }
+
+    .type-filter input {
+        flex: none;
+        accent-color: var(--color-on-surface);
+    }
+
+    .type-filter > span:first-of-type {
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .type-filter:focus-within {
+        outline: 2px solid var(--color-surface-accent);
+        outline-offset: 3px;
+    }
+
+    .type-filter:has(input:checked) {
+        background: var(--color-accent);
+        border-color: var(--color-accent);
+    }
+
+    .type-filter:has(input:disabled) {
+        opacity: 0.5;
+        cursor: default;
+    }
+    .type-filter > span:last-child { font-weight: 400; }
+
+    .filter-reset,
+    .viewer-button {
+        min-block-size: 2.75rem;
+        padding: var(--space-xs) 0;
+        border: 0;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .filter-reset { color: var(--color-surface-accent); }
+
+    button:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+    button:not(:disabled):hover {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+    }
+    :is(input, button, a):focus-visible { outline-color: var(--color-surface-accent); }
+
+    .location-results-heading {
+        justify-content: space-between;
+        padding-block: var(--space-content);
+    }
+
+    .location-results-heading h2 {
+        font-family: inherit;
+        line-height: inherit;
+    }
+    .location-results-heading p { font-size: var(--step--1); }
+
+    .locations-grid {
+        --location-column-min: 18rem;
+
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--location-column-min)), 1fr));
+        align-items: start;
+        gap: var(--space-caption) var(--space-content);
+        padding: 0;
+        list-style: none;
+        overflow-anchor: none;
+    }
+
+    [data-enhanced] .locations-grid {
+        grid-auto-rows: 1px;
+        row-gap: 0;
+    }
+    .location-tile { min-inline-size: 0; }
+
+    .location-card {
+        display: block;
+        text-decoration: none;
+    }
+    .location-card figure { --flow-space: var(--space-s); }
+    .location-photo { background: var(--color-background); }
+    .location-photo img { inline-size: 100%; }
+
+    :where([data-visible-count="1"]) .location-photo img {
+        max-block-size: 75vh;
+        object-fit: contain;
+    }
+
+    figcaption {
+        --flow-space: var(--space-2xs);
+
+        padding-block-end: var(--space-3xs);
+    }
+
+    figcaption h3 {
+        font: inherit;
+        font-weight: 500;
+    }
+    .location-card p { color: var(--color-surface-accent); }
+
+    .location-card:hover h3 {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .location-empty {
+        padding-block: var(--space-section);
+        max-inline-size: 50ch;
+    }
+    .location-empty > * { display: block; }
+
+    .viewer-details {
+        --flow-space: var(--space-content);
+        --color-surface-accent: var(--color-text-muted);
+
+        min-inline-size: 0;
+    }
+
+    .viewer-details h2 {
+        font-size: var(--step-3);
+        line-height: 1.1;
+    }
+    .viewer-details > .label { color: var(--color-surface-accent); }
+
+    .viewer-actions {
+        --flow-space: var(--space-2xs);
+
+        display: grid;
+        justify-items: start;
+    }
+    .viewer-actions .text-link { color: var(--color-surface-accent); }
+    .viewer-note { font-size: var(--step--1); }
+    [data-copy-status]:empty { display: none; }
+
+    @media (width >= 80rem) {
+        .locations-grid { --location-column-min: 20rem; }
+    }
+</style>

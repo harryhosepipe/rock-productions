@@ -14,6 +14,8 @@ import { websiteSettingsInitialValue } from "./schemaTypes/websiteSettings";
 import { servicesPageInitialValue } from "./schemaTypes/servicesPage";
 import { aboutPageInitialValue } from "./schemaTypes/aboutPage";
 import { incentivesPageInitialValue } from "./schemaTypes/incentivesPage";
+import { homePageInitialValue } from "./homePageDefaults";
+import { workPageInitialValue } from "./workPageDefaults";
 
 export default defineConfig({
   name: "default",
@@ -37,6 +39,18 @@ export default defineConfig({
 
   document: {
     singletons: [
+      defineSingleton({
+        documentId: "workPage",
+        schemaType: "workPage",
+        title: "Work page",
+        initialValue: workPageInitialValue,
+      }),
+      defineSingleton({
+        documentId: "homePage",
+        schemaType: "homePage",
+        title: "Home page",
+        initialValue: homePageInitialValue,
+      }),
       defineSingleton({
         documentId: "aboutPage",
         schemaType: "aboutPage",

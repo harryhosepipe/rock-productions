@@ -10,23 +10,29 @@ import Locations from "../components/Locations.astro";
 import ProductionServices from "../components/ProductionServices.astro";
 import Contact from "../components/Contact.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import { getHomepageData } from "../lib/homepage";
+
+const { home, settings, contact } = await getHomepageData();
 ---
 
 <BaseLayout
-    title="Rock Productions — Your vision. Our island."
-    description="Your vision. Our island. Full-service film, photo and TV production on the islands of Malta."
+    title={settings.defaultTitle}
+    tabTitle="Home"
+    description={settings.defaultDescription}
+    sharingImage={settings.sharingImage}
+    siteName={settings.siteName}
 >
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
+    <SiteHeader settings={settings} />
     <main id="main" tabindex="-1">
-        <Hero />
+        <Hero content={home.hero} enquiryLink={home.enquiryLink} />
         <ClientBrands />
-        <SelectedWork />
-        <WhyMalta />
-        <MaltaMap />
-        <Locations />
-        <ProductionServices />
-        <Contact />
+        <SelectedWork content={home.work} />
+        <WhyMalta content={home.whyMalta} />
+        <MaltaMap content={home.map} />
+        <Locations content={home.locations} />
+        <ProductionServices content={home.services} />
+        <Contact content={home.contact} enquiryLink={home.enquiryLink} />
     </main>
-    <SiteFooter />
+    <SiteFooter settings={settings} contact={contact} />
 </BaseLayout>

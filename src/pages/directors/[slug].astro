@@ -1,0 +1,20 @@
+---
+import DirectorPage from "../../components/DirectorPage.astro";
+import { getDirectors } from "../../lib/directors";
+import { getHomepageData } from "../../lib/homepage";
+
+export async function getStaticPaths() {
+    const [directors, site] = await Promise.all([getDirectors(), getHomepageData()]);
+    return directors.map(director => ({ params: { slug: director.slug }, props: { ...site, director } }));
+}
+
+let page = Astro.props;
+if (import.meta.env.DEV) {
+    const [directors, site] = await Promise.all([getDirectors(), getHomepageData()]);
+    const director = directors.find(director => director.slug === Astro.params.slug);
+    if (!director) return new Response("Director not found", { status: 404 });
+    page = { ...site, director };
+}
+---
+
+<DirectorPage {...page} />

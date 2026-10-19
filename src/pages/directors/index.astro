@@ -1,0 +1,95 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import Contact from "../../components/Contact.astro";
+import { getDirectors } from "../../lib/directors";
+import { directorHref } from "../../lib/directorPaths";
+import { getHomepageData } from "../../lib/homepage";
+import { imageProps } from "../../lib/images";
+
+const [directors, { settings, home, contact }] = await Promise.all([getDirectors(), getHomepageData()]);
+---
+
+<BaseLayout title={`Directors — ${settings.siteName}`} tabTitle="Directors" description="Meet the directors working with Rock Productions in Malta. Explore their biographies, films, commercials, and showreels." sharingImage={settings.sharingImage} siteName={settings.siteName}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader settings={settings} />
+    <main id="main" tabindex="-1">
+        <div class="directors-page">
+            <header class="page-opening wrapper">
+                <h1 class="page-heading">Directors</h1>
+            </header>
+            <ul class="director-grid wrapper" role="list">
+                {directors.map((director, index) => <li>
+                    <a class="director-card flow" href={directorHref(director.slug)}>
+                        <Image
+                            {...imageProps(director.portrait, 1000, 5 / 4)}
+                            widths={[320, 480, 720, 1000]}
+                            sizes="(min-width: 1600px) 456px, (min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw"
+                            alt={director.portrait.alt || `Portrait of ${director.name}`}
+                            loading={index === 0 ? "eager" : "lazy"}
+                            fetchpriority={index === 0 ? "high" : undefined}
+                        />
+                        <div class="director-caption">
+                            <h2>{director.name}</h2>
+                            <span class="director-arrow" aria-hidden="true">↗</span>
+                            <p class="label">{director.nationality} · {director.role}</p>
+                        </div>
+                    </a>
+                </li>)}
+            </ul>
+        </div>
+        <Contact content={home.contact} enquiryLink={home.enquiryLink} />
+    </main>
+    <SiteFooter settings={settings} contact={contact} />
+</BaseLayout>
+
+<style>
+    .directors-page {
+        --color-accent: var(--color-surface-accent);
+
+        padding-block-end: var(--space-section);
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    h1 { text-transform: uppercase; }
+
+    .director-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl-2xl) var(--space-content);
+        padding: 0;
+        list-style: none;
+    }
+
+    .director-card {
+        --flow-space: var(--space-s);
+
+        display: block;
+        text-decoration: none;
+    }
+
+    .director-card img { inline-size: 100%; }
+
+    .director-caption {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: var(--space-xs) var(--space-s);
+    }
+
+    .director-caption h2 { font-size: var(--step-3); }
+    .director-caption p { grid-column: 1 / -1; }
+    .director-arrow { color: var(--color-accent); }
+    .director-card:hover h2 { text-decoration: underline; }
+
+    @media (width >= 40rem) {
+        .director-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (width >= 68rem) {
+        .director-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+</style>

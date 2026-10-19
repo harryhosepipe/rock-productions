@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import Contact from "./Contact.astro";
+import TextLines from "./TextLines.astro";
+import DirectorFilm from "./DirectorFilm.astro";
+import type { Director } from "../lib/directors";
+import type { getHomepageData } from "../lib/homepage";
+import { imageProps } from "../lib/images";
+
+interface Props extends Awaited<ReturnType<typeof getHomepageData>> { director: Director }
+const { director, settings, home, contact } = Astro.props;
+const description = `Meet ${director.name}, ${director.nationality} ${director.role.toLowerCase()}, with Rock Productions Malta. Explore their biography, films, and showreels.`;
+---
+
+<BaseLayout title={`${director.name} — ${settings.siteName}`} tabTitle={director.name} description={description} sharingImage={director.portrait} siteName={settings.siteName}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader settings={settings} />
+    <main id="main" tabindex="-1">
+        <article class="director-profile">
+            <header class="page-opening wrapper flow">
+                <a class="text-link label" href="/directors/"><span aria-hidden="true">←</span> ALL DIRECTORS</a>
+                <h1 class="page-heading">{director.name}</h1>
+                <p class="label">{director.nationality} · {director.role}</p>
+            </header>
+            <div class="profile-details wrapper">
+                <Image
+                    {...imageProps(director.portrait, 1200)}
+                    widths={[320, 480, 800, 1200]}
+                    sizes="(min-width: 1600px) 450px, (min-width: 768px) 30vw, 100vw"
+                    alt={director.portrait.alt || `Portrait of ${director.name}`}
+                    loading="eager"
+                    fetchpriority="high"
+                />
+                {director.biography && <div class="biography flow">
+                    {director.biography.split(/\r?\n\s*\r?\n/).filter(text => text.trim()).map(text => <p><TextLines text={text} /></p>)}
+                </div>}
+            </div>
+            {director.reels.length > 0 && <section class="director-work wrapper flow" aria-labelledby="director-films-title">
+                <h2 class="section-title" id="director-films-title">FILMS & SHOWREELS</h2>
+                <div class="director-films">
+                    {director.reels.map(reel => <DirectorFilm reel={reel} />)}
+                </div>
+            </section>}
+        </article>
+        <Contact content={home.contact} enquiryLink={home.enquiryLink} />
+    </main>
+    <SiteFooter settings={settings} contact={contact} />
+</BaseLayout>
+
+<style>
+    .director-profile {
+        --color-accent: var(--color-surface-accent);
+
+        padding-block-end: var(--space-section);
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    h1 { text-transform: uppercase; }
+    header { --flow-space: var(--space-content); }
+    header a { color: var(--color-accent); }
+
+    .profile-details {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: var(--space-content) var(--space-section);
+        padding-block: var(--space-caption);
+        border-block-start: 1px solid var(--color-surface-border);
+    }
+
+    .profile-details img { inline-size: 100%; }
+    .biography { max-inline-size: 60ch; }
+
+    .director-work {
+        --flow-space: var(--space-caption);
+
+        padding-block-start: var(--space-section);
+    }
+
+    .director-films {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+        gap: var(--space-caption) var(--space-content);
+        align-items: start;
+    }
+
+    @media (width >= 48rem) {
+        .profile-details { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    }
+</style>

@@ -1,0 +1,216 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import Contact from "./Contact.astro";
+import WorkProjectCard from "./WorkProjectCard.astro";
+import TextLines from "./TextLines.astro";
+import { filterProjects, type WorkCategory, type getWorkPageData } from "../lib/work";
+
+type Props = Awaited<ReturnType<typeof getWorkPageData>> & { category: WorkCategory };
+const { content, home, settings, contact, projects, category } = Astro.props;
+const visibleProjects = filterProjects(projects, category);
+const categories = [
+    { value: "all", label: "All work", href: "/work/" },
+    { value: "motion", label: "Motion", href: "/work/motion/" },
+    { value: "photo", label: "Photo", href: "/work/photo/" },
+] as const;
+const categoryLabel = categories.find(item => item.value === category)!.label;
+const title = category === "all"
+    ? content.searchTitle || `${content.title} — ${settings.siteName}`
+    : `${categoryLabel} — ${content.title} — ${settings.siteName}`;
+---
+
+<BaseLayout title={title} tabTitle={category === "all" ? "Work" : categoryLabel} description={content.searchDescription || content.introduction} sharingImage={settings.sharingImage} siteName={settings.siteName}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader settings={settings} />
+    <main id="main" tabindex="-1">
+        <section class="work-opening page-opening" aria-labelledby="work-page-title">
+            <div class="wrapper">
+                <h1 id="work-page-title" class="page-heading"><TextLines text={content.heading} /></h1>
+            </div>
+        </section>
+        <section id="projects" class="portfolio" aria-labelledby="portfolio-title">
+            <work-browser class="wrapper" data-view="gallery">
+                <h2 id="portfolio-title" class="visually-hidden">The portfolio</h2>
+                <div class="portfolio-tools" data-enhanced hidden>
+                    <button class="view-toggle" type="button" aria-pressed="false" aria-controls="portfolio-projects">
+                        <span class="view-icon" aria-hidden="true">☷</span>
+                        <span data-view-label>View list</span>
+                    </button>
+                    <label class="portfolio-search">
+                        <span aria-hidden="true">⌕</span>
+                        <span class="visually-hidden">Search projects</span>
+                        <input type="search" placeholder="Search projects" autocomplete="off" aria-controls="portfolio-projects" />
+                    </label>
+                    {visibleProjects.some(project => project.coverVideo?.url) && <button class="view-toggle" type="button" data-video-toggle aria-controls="portfolio-projects">Pause previews</button>}
+                </div>
+                <nav class="portfolio-filters cluster" aria-label="Filter projects by category">
+                    {categories.map(({ value, label, href }) => (
+                        <a href={href} aria-current={category === value ? "page" : undefined}>{label}</a>
+                    ))}
+                </nav>
+                <p class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-count>{visibleProjects.length} {visibleProjects.length === 1 ? "PRODUCTION" : "PRODUCTIONS"}</p>
+                {visibleProjects.length > 0 ? (
+                    <ul id="portfolio-projects" class="portfolio-grid" role="list">
+                        {visibleProjects.map((project, index) => (
+                            <li data-project data-position={index % 8} data-search={`${project.title} ${project.format || ""} ${project.categories?.join(" ") || ""}`}>
+                                <WorkProjectCard project={project} index={index} />
+                            </li>
+                        ))}
+                    </ul>
+                ) : <p class="portfolio-empty">There are no published projects in this category yet. <a href="/work/">Explore all work.</a></p>}
+                <div class="portfolio-empty flow" data-empty hidden>
+                    <p>No projects match your search.</p>
+                    <button type="button" class="clear-search text-link" data-clear>Clear search <span aria-hidden="true">↗</span></button>
+                </div>
+            </work-browser>
+        </section>
+        <Contact content={home.contact} enquiryLink={home.enquiryLink} />
+    </main>
+    <SiteFooter settings={settings} contact={contact} />
+</BaseLayout>
+
+<script>
+    import "../scripts/workBrowser";
+</script>
+
+<style>
+    .work-opening,
+    .portfolio {
+        --color-text: var(--color-on-surface);
+        --color-text-muted: var(--color-surface-accent);
+        --color-border: var(--color-surface-border);
+        --color-accent: var(--color-surface-accent);
+
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    .portfolio {
+        padding-block: var(--space-s) var(--space-section);
+    }
+
+    work-browser { display: block; }
+
+    .portfolio-tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-s);
+        margin-block-end: var(--space-s);
+    }
+
+    .view-toggle,
+    .portfolio-search {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        min-block-size: 3rem;
+        padding: var(--space-2xs) var(--space-s);
+        border: 1px solid var(--color-border);
+        border-radius: var(--space-2xs);
+        font-size: var(--text-navigation);
+    }
+
+    .view-toggle {
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .view-toggle:hover,
+    .view-toggle[aria-pressed="true"] { border-color: var(--color-accent); }
+    .view-icon { color: var(--color-accent); }
+
+    .portfolio-search {
+        flex: 0 1 22rem;
+        min-inline-size: 0;
+        color: var(--color-text-muted);
+    }
+
+    .portfolio-search:focus-within { border-color: var(--color-accent); }
+
+    .portfolio-search input {
+        inline-size: 100%;
+        min-inline-size: 0;
+        padding: 0;
+        border: 0;
+        color: var(--color-text);
+        background: transparent;
+    }
+
+    .portfolio-search input::placeholder { color: var(--color-text-muted); }
+
+    .portfolio-filters {
+        --cluster-space: var(--space-content);
+
+        margin-block-end: var(--space-section);
+    }
+
+    .portfolio-filters a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+        font-size: var(--text-navigation);
+        font-weight: 500;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .portfolio-filters a[aria-current="page"],
+    .portfolio-filters a:hover { color: var(--color-accent); }
+
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: var(--space-section) var(--space-content);
+        padding: 0;
+        list-style: none;
+    }
+
+    .portfolio-empty { padding-block: var(--space-section); }
+
+    .clear-search {
+        padding: 0;
+        border: 0;
+        color: var(--color-accent);
+        background: transparent;
+        cursor: pointer;
+    }
+
+    [data-view="list"] .portfolio-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    [data-view="list"] [data-project] {
+        grid-column: 1 / -1;
+        padding-block: var(--space-s);
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .visually-hidden {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    [hidden] { display: none; }
+
+    @media (width >= 48rem) {
+        .portfolio-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+        [data-position="0"] { grid-column: 1 / -1; }
+        [data-position="1"] { grid-column: 4 / -1; }
+        [data-position="2"] { grid-column: 1 / span 7; }
+        [data-position="3"] { grid-column: 8 / -1; }
+        [data-position="4"] { grid-column: 1 / span 9; }
+        [data-position="5"] { grid-column: 3 / span 5; }
+        [data-position="6"] { grid-column: 8 / -1; }
+        [data-position="7"] { grid-column: 6 / -1; }
+    }
+</style>
