@@ -38,9 +38,8 @@ function StudioProgressNotice() {
           Contact details, and Website settings are ready to edit
         </Text>
         <Text size={1}>
-          Published homepage content, projects, client logos, contact details, and website settings
-          are read when the website is built. Publish your edits, then rebuild and deploy the
-          website to make them public.
+          Publish your edits to update the live website automatically. Changes appear after the
+          website finishes building, so allow a little time before checking the live page.
         </Text>
         <WebsiteLink path="home-page">Open home page</WebsiteLink>
         <WebsiteLink path="projects">Open projects</WebsiteLink>
@@ -120,9 +119,10 @@ function EditingGuide() {
         <Stack gap={3}>
           <Text weight="semibold">Drafts and publishing</Text>
           <Text as="p" size={1}>
-            Changes save as drafts while you work. Publishing marks them as ready for the website.
-            Published changes appear after the website is rebuilt and deployed. Portfolio ordering
-            saves immediately; it also appears after the next website build.
+            Changes save as drafts while you work. Publish when you are ready to update the live
+            website. Publishing automatically starts a website update; changes appear when it
+            finishes. Portfolio ordering saves immediately and also starts a website update, without
+            publishing your other draft changes.
           </Text>
         </Stack>
       </Card>

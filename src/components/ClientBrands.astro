@@ -20,7 +20,7 @@ const clients = await getClients();
                                         width={logo.width}
                                         height={logo.height}
                                         widths={[120, 180, 240, 360]}
-                                        sizes="(min-width: 48rem) 11.25rem, 7.5rem"
+                                        sizes="11.25rem"
                                         loading="eager"
                                         decoding="async"
                                         draggable="false"
@@ -183,9 +183,6 @@ const clients = await getClients();
 
 <style>
     .client-brands {
-        --logo-width: 7.5rem;
-        --logo-gap: var(--space-l);
-
         padding-block: var(--space-content);
         color: var(--color-on-surface);
         background: var(--color-surface);
@@ -193,7 +190,7 @@ const clients = await getClients();
 
     .client-list {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--logo-width)), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-client-logo)), 1fr));
         align-items: center;
         gap: var(--space-content);
         padding: 0;
@@ -201,7 +198,7 @@ const clients = await getClients();
     }
 
     .client-list img {
-        inline-size: var(--logo-width);
+        inline-size: var(--size-client-logo);
         max-inline-size: 100%;
         aspect-ratio: 9 / 5;
         margin-inline: auto;
@@ -211,13 +208,6 @@ const clients = await getClients();
 
     .client-list[aria-hidden="true"] {
         display: none;
-    }
-
-    @media (width >= 48rem) {
-        .client-brands {
-            --logo-width: 11.25rem;
-            --logo-gap: var(--space-xl);
-        }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -238,13 +228,13 @@ const clients = await getClients();
         [data-motion] .client-list {
             display: flex;
             flex: none;
-            gap: var(--logo-gap);
-            padding-inline-end: var(--logo-gap);
+            gap: var(--space-l-xl);
+            padding-inline-end: var(--space-l-xl);
         }
 
         [data-motion] .client-list li {
             flex: none;
-            inline-size: var(--logo-width);
+            inline-size: var(--size-client-logo);
         }
 
         [data-dragging] .logo-viewport {

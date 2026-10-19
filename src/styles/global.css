@@ -119,6 +119,7 @@
   --leading-heading: 0.9063;
 
   /* Layout */
+  --size-client-logo: utopia.clamp(120, 180);
   --gutter: var(--space-page);
   --wrapper-max-width: 90rem;
   --flow-space: 1em;
