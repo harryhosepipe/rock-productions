@@ -23,7 +23,7 @@ const title = category === "all"
 
 <BaseLayout title={title} tabTitle={category === "all" ? "Work" : categoryLabel} description={content.searchDescription || content.introduction} sharingImage={settings.sharingImage} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader settings={settings} />
+    <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
         <section class="work-opening page-opening" aria-labelledby="work-page-title">
             <div class="wrapper">

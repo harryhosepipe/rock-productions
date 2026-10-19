@@ -1,11 +1,22 @@
 ---
+import { Image } from "astro:assets";
+import type { ContactDetails } from "../lib/homepage";
+import instagramIcon from "../assets/images/social/instagram.svg";
+import facebookIcon from "../assets/images/social/facebook.svg";
+import xIcon from "../assets/images/social/x.svg";
+
 interface Props {
     links: { label: string; href: string; current: boolean }[];
-    location: string | null;
+    contact: Pick<ContactDetails, "instagramUrl" | "facebookUrl" | "xUrl">;
 }
 
-const { links, location } = Astro.props;
+const { links, contact } = Astro.props;
 const menuLinks = [...links, { label: "Let’s talk", href: "#contact", current: false }];
+const socialLinks = [
+    { label: "Instagram", href: contact.instagramUrl, icon: instagramIcon },
+    { label: "Facebook", href: contact.facebookUrl, icon: facebookIcon },
+    { label: "X", href: contact.xUrl, icon: xIcon },
+].filter(link => Boolean(link.href));
 ---
 
 <div class="mobile-menu">
@@ -30,7 +41,11 @@ const menuLinks = [...links, { label: "Let’s talk", href: "#contact", current:
                 {menuLinks.map(({ label, href, current }) => <li><a href={href} aria-current={current ? "page" : undefined}>{label}</a></li>)}
             </ul>
         </nav>
-        {location && <p class="menu-location">{location}</p>}
+        {socialLinks.length > 0 && <nav class="menu-socials cluster" aria-label="Social media">
+            {socialLinks.map(({ label, href, icon }) => <a href={href!} aria-label={label} title={label}>
+                <Image src={icon} width={24} height={24} alt="" loading="eager" />
+            </a>)}
+        </nav>}
     </dialog>
 </div>
 
@@ -197,6 +212,21 @@ const menuLinks = [...links, { label: "Let’s talk", href: "#contact", current:
         text-decoration: none;
     }
 
+    .menu-socials {
+        --cluster-space: var(--space-s);
+
+        justify-content: center;
+    }
+
+    .menu-socials a {
+        display: grid;
+        place-items: center;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+    }
+
     .menu-topline a:hover,
     .menu-close:hover { text-decoration: underline; }
 
@@ -205,10 +235,10 @@ const menuLinks = [...links, { label: "Let’s talk", href: "#contact", current:
     .menu-links a[aria-current="page"],
     .fallback-links a[aria-current="page"] { color: var(--color-accent); }
 
-    .menu-location {
-        color: var(--color-text-muted);
-        font-size: var(--text-label);
-        text-transform: uppercase;
+    .menu-socials a:hover,
+    .menu-socials a:focus-visible {
+        border-color: var(--color-accent);
+        background: var(--color-border);
     }
 
     @media (prefers-reduced-motion: no-preference) {

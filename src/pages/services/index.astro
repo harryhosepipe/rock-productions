@@ -17,7 +17,7 @@ const { content, home, settings, contact } = await getServicesPageData();
     siteName={settings.siteName}
 >
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader settings={settings} />
+    <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
         <div class="services-page">
             <header class="page-opening wrapper">

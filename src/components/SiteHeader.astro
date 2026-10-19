@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import MobileMenu from "./MobileMenu.astro";
-import { navigationHref, type WebsiteSettings } from "../lib/homepage";
+import { navigationHref, type ContactDetails, type WebsiteSettings } from "../lib/homepage";
 
-interface Props { settings: WebsiteSettings }
-const { settings } = Astro.props;
+interface Props { settings: WebsiteSettings; contact: ContactDetails }
+const { settings, contact } = Astro.props;
 const links = settings.mainNavigation.map(link => ({ label: link.label, href: navigationHref(link) }));
 const isCurrentPage = (href: string) => ["/work/", "/locations/", "/services/", "/incentives/", "/directors/", "/about/"].includes(href) && (Astro.url.pathname === href.slice(0, -1) || Astro.url.pathname.startsWith(href));
 ---
@@ -29,7 +29,7 @@ const isCurrentPage = (href: string) => ["/work/", "/locations/", "/services/", 
             </ul>
             <span class="navigation-underline" aria-hidden="true"></span>
         </nav>
-        <MobileMenu links={links.map(link => ({ ...link, current: isCurrentPage(link.href) }))} location={settings.locationLabel} />
+        <MobileMenu links={links.map(link => ({ ...link, current: isCurrentPage(link.href) }))} contact={contact} />
     </div>
 </header>
 

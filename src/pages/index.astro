@@ -23,7 +23,7 @@ const { home, settings, contact } = await getHomepageData();
     siteName={settings.siteName}
 >
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader settings={settings} />
+    <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
         <Hero content={home.hero} enquiryLink={home.enquiryLink} />
         <ClientBrands />

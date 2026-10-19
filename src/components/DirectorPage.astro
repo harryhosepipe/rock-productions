@@ -17,7 +17,7 @@ const description = `Meet ${director.name}, ${director.nationality} ${director.r
 
 <BaseLayout title={`${director.name} — ${settings.siteName}`} tabTitle={director.name} description={description} sharingImage={director.portrait} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader settings={settings} />
+    <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
         <article class="director-profile">
             <header class="page-opening wrapper flow">

@@ -18,7 +18,7 @@ const description = content.searchDescription || content.sections[0]?.text || se
 
 <BaseLayout title={content.searchTitle || `${content.title} — ${settings.siteName}`} tabTitle={content.title} description={description} sharingImage={content.sharingImage?.asset ? content.sharingImage : settings.sharingImage} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader settings={settings} />
+    <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
         <div class="about-story">
             <header class="about-opening page-opening wrapper">

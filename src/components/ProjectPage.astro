@@ -25,7 +25,7 @@ const categories = (project.categories ?? []).filter(category => ["motion", "pho
 
 <BaseLayout title={`${project.title} — ${settings.siteName}`} tabTitle={project.title} description={description} sharingImage={project.coverImage} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader settings={settings} />
+    <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
         <article>
             <header class="project-opening wrapper flow">

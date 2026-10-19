@@ -16,7 +16,7 @@ const { content, home, settings, contact } = await getIncentivesPageData();
     siteName={settings.siteName}
 >
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader settings={settings} />
+    <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
         <div class="incentives-page">
             <header class="page-opening wrapper">

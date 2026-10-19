@@ -1,3 +1,5 @@
+import { decodeImage } from "./decodeImage";
+
 export interface LightboxChange {
   link: HTMLAnchorElement;
   index: number;
@@ -205,7 +207,7 @@ export class ImageLightbox extends HTMLElement {
     const error = this.querySelector<HTMLElement>("[data-lightbox-error]")!;
     error.hidden = true;
     try {
-      await image.decode();
+      await decodeImage(image);
     } catch {
       if (revision !== this.revision || !this.isOpen || !this.isConnected) return;
       stage.replaceChildren();

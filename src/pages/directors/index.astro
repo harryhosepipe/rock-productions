@@ -14,7 +14,7 @@ const [directors, { settings, home, contact }] = await Promise.all([getDirectors
 
 <BaseLayout title={`Directors — ${settings.siteName}`} tabTitle="Directors" description="Meet the directors working with Rock Productions in Malta. Explore their biographies, films, commercials, and showreels." sharingImage={settings.sharingImage} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader settings={settings} />
+    <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
         <div class="directors-page">
             <header class="page-opening wrapper">

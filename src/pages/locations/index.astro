@@ -11,7 +11,7 @@ const { locations, home, settings, contact } = await getLocationsPageData();
 
 <BaseLayout title={`Filming locations in Malta — ${settings.siteName}`} tabTitle="Locations" description="Find your next filming location in Malta. Explore coastlines, streets, historic architecture, interiors, and more. Search and filter our photographic location library." sharingImage={settings.sharingImage} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader settings={settings} />
+    <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
         <header class="locations-opening page-opening">
             <div class="wrapper">
