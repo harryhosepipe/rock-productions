@@ -1,10 +1,10 @@
 ---
-interface Props { label: string }
-const { label } = Astro.props;
+interface Props { label: string; showCaptions?: boolean }
+const { label, showCaptions = true } = Astro.props;
 const hasDetails = Astro.slots.has("details");
 ---
 
-<image-lightbox>
+<image-lightbox data-hide-captions={!showCaptions || undefined}>
     <slot />
     <dialog class="lightbox-dialog" aria-label={label} data-has-details={hasDetails || undefined}>
         <div class="lightbox-toolbar cluster">

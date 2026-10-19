@@ -1,4 +1,5 @@
 import { UsersIcon } from "@sanity/icons/Users";
+import { orderRankField } from "@sanity/orderable-document-list";
 import { defineField, defineType } from "sanity";
 
 export const client = defineType({
@@ -7,6 +8,7 @@ export const client = defineType({
   type: "document",
   icon: UsersIcon,
   fields: [
+    orderRankField({ type: "client" }),
     defineField({
       name: "name",
       title: "Client name",
@@ -47,6 +49,14 @@ export const client = defineType({
     }),
   ],
   orderings: [
+    {
+      title: "Ticker order",
+      name: "tickerOrder",
+      by: [
+        { field: "orderRank", direction: "asc" },
+        { field: "name", direction: "asc" },
+      ],
+    },
     { title: "Client name (A–Z)", name: "nameAsc", by: [{ field: "name", direction: "asc" }] },
     { title: "Client name (Z–A)", name: "nameDesc", by: [{ field: "name", direction: "desc" }] },
   ],

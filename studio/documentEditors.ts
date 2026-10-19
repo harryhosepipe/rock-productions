@@ -79,6 +79,10 @@ export const documentEditors: DocumentEditor[] = [
     title: "Clients",
     schemaType: "client",
     icon: UsersIcon,
+    defaultOrdering: [
+      { field: "orderRank", direction: "asc" },
+      { field: "name", direction: "asc" },
+    ],
   },
   {
     name: "contact-details",

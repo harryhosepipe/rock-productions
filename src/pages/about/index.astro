@@ -55,7 +55,7 @@ const description = content.searchDescription || content.sections[0]?.text || se
                     <h2 id="behind-scenes-title" class="section-title">{content.galleryHeading}</h2>
                     {content.galleryIntroduction && <p><TextLines text={content.galleryIntroduction} /></p>}
                 </header>
-                <ImageLightbox label={content.galleryHeading}>
+                <ImageLightbox label={content.galleryHeading} showCaptions={false}>
                     <div class="about-gallery">
                         {content.gallery.map(image => <figure class="flow">
                             <a href={image.asset.url} data-lightbox-open data-lightbox-caption={image.caption || undefined} aria-label={`View full-size photograph: ${image.alt || "Rock Productions behind the scenes"}`}>

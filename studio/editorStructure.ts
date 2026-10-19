@@ -52,6 +52,15 @@ function navigationItem(S: StructureBuilder, section: StudioSection) {
 
 export const editorStructure: StructureResolver = (S, context) => {
   const item = (section: StudioSection) => {
+    if (section.id === "clients")
+      return orderableDocumentListDeskItem({
+        type: "client",
+        id: "clients",
+        title: "Clients · drag to reorder",
+        icon: section.icon,
+        S,
+        context,
+      });
     if (section.id !== "projects") return navigationItem(S, section);
     return S.listItem()
       .id("projects")

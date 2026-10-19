@@ -17,7 +17,7 @@ const CLIENTS_QUERY = `*[
   defined(logo.asset->url) &&
   logo.asset->metadata.dimensions.width > 0 &&
   logo.asset->metadata.dimensions.height > 0
-] | order(lower(name) asc, _id asc) {
+] | order(orderRank asc, lower(name) asc, _id asc) {
   _id,
   name,
   "logo": {

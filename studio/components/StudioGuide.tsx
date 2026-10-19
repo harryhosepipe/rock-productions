@@ -90,8 +90,8 @@ function EditingGuide() {
       </Text>
       <Text as="p" size={2}>
         <strong>Home page</strong> follows your website from top to bottom. Choose the section you
-        want to update in its editing tabs. Client logos come from all published Clients, in
-        alphabetical order.
+        want to update in its editing tabs. Client logos come from all published Clients. Open
+        Clients and drag the logos into the order you want them to appear.
       </Text>
       <Text as="p" size={2}>
         <strong>About</strong> holds your company story, information about Malta and sustainability,

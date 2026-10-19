@@ -127,11 +127,15 @@ The Astro `/locations/` page reads published photographs from this library at bu
 
 ## Clients
 
-The Clients library uses ordinary `client` documents with Sanity-generated IDs. Open **Clients** from the sidebar, the Start here shortcut, or `/clients`. The list starts in alphabetical order, supports search and sorting, and shows client names with logo thumbnails. Create a client with the native create action; edit, draft, publish, duplicate, and delete use Sanity's standard document controls. Shared settings retain their separate delete protection.
+The Clients library uses ordinary `client` documents with Sanity-generated IDs. Open **Clients** from the sidebar, the Start here shortcut, or `/clients`. Drag clients into ticker order using the same ordering plugin as Projects. The list shows client names with logo thumbnails. Create a client with the native create action; edit, draft, publish, duplicate, and delete use Sanity's standard document controls. Shared settings retain their separate delete protection.
 
 Each client requires a public **Client name**, a **Client logo** asset, and an **Image description** within the logo field. Names and descriptions cannot contain only whitespace. The logo accepts SVG, PNG, JPEG, and WebP; use complete artwork with its original proportions. The image description should identify the client for someone who cannot see the logo.
 
-Client records are reusable content. The Home page's future Client logos editor will select and order references to these records; selection and ordering do not belong on the client itself. Publishing a client does not update the Astro website. The existing `/website/clients` link redirects to the library.
+The homepage ticker reads all published clients with valid logos, ordered by `orderRank`, then name and document ID. New clients start at the end. Dragging changes the shared ticker order immediately in Sanity; rebuild the website to show that order publicly. Client content edits still use drafts and publishing. The existing `/website/clients` link redirects to the library.
+
+`imports/clientOrder.json` records the initial editorial sequence: globally familiar consumer brands first, followed by other consumer brands, publishers and TV titles, then specialist agencies and production companies. This is an approximate recognition order rather than a financial ranking. It leads with Coca-Cola, Visa, H&M, Emirates, Pizza Hut, and Ralph Lauren. Interbrand's [Best Global Brands](https://interbrand.com/best-global-brands/global/) and Emirates' [YouGov recognition](https://www.emirates.com/media-centre/emirates-recognised-as-2025s-most-recommended-global-brand-by-yougov/) informed the leading brands; the complete sequence is an editorial judgment.
+
+Preview this sequence with `vp exec --filter @rock-productions/studio sanity exec scripts/seedClientOrder.ts --with-user-token`; append `-- --apply` to save it. The script checks the dataset, requires an exact match to the listed client identities, handles published records and drafts, backs up affected documents in a unique temporary directory, and patches only `orderRank` in one revision-guarded transaction. It verifies every changed rank and that all other client content is unchanged. Rerunning after manual reordering restores this initial sequence, so use Studio for subsequent editorial adjustments.
 
 ### Importing the existing clients
 

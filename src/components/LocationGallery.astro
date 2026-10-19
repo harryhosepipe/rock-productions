@@ -35,7 +35,7 @@ const searchData = locations.map(({ image, ...location }) => ({
     </form>
     <div class="location-results-heading cluster">
         <h2 class="label">THE LOCATION LIBRARY</h2>
-        <p role="status" aria-live="polite" aria-atomic="true" data-result-status>{locations.length} views to explore</p>
+        <p role="status" aria-live="polite" aria-atomic="true" data-result-status>{locations.length} of {locations.length} views</p>
     </div>
     <p class="location-empty flow" data-location-empty hidden>
         <strong>No views match this combination.</strong>
@@ -94,6 +94,14 @@ const searchData = locations.map(({ image, ...location }) => ({
 
         padding-block-end: var(--space-caption);
         border-block-end: 1px solid var(--color-surface-border);
+    }
+
+    @media (scripting: enabled) {
+        /* Reserve the responsive form's space before its controls are ready. */
+        .location-filters[hidden] {
+            display: block;
+            visibility: hidden;
+        }
     }
 
     .location-search-row {

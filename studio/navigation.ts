@@ -62,7 +62,7 @@ export const homePage: StudioSection = {
       icon: UsersIcon,
       includes: [
         "All published clients with logos",
-        "Alphabetical order from your Clients library",
+        "Drag to reorder logos in your Clients library",
       ],
     },
     {

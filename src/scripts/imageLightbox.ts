@@ -144,7 +144,10 @@ export class ImageLightbox extends HTMLElement {
     );
     const caption = this.dialog.querySelector<HTMLElement>("[data-lightbox-caption-output]")!;
     caption.textContent = link.dataset.lightboxCaption || image.alt;
-    caption.hidden = this.dialog.hasAttribute("data-has-details") || !caption.textContent;
+    caption.hidden =
+      this.hasAttribute("data-hide-captions") ||
+      this.dialog.hasAttribute("data-has-details") ||
+      !caption.textContent;
     this.querySelector("[data-lightbox-position]")!.textContent =
       `${this.index + 1} / ${this.links.length}`;
     this.querySelector<HTMLButtonElement>("[data-lightbox-previous]")!.disabled =
