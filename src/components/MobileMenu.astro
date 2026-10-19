@@ -1,0 +1,239 @@
+---
+interface Props {
+    links: { label: string; href: string; current: boolean }[];
+    location: string | null;
+}
+
+const { links, location } = Astro.props;
+const menuLinks = [...links, { label: "Let’s talk", href: "#contact", current: false }];
+---
+
+<div class="mobile-menu">
+    <details class="mobile-menu-fallback">
+        <summary>Menu</summary>
+        <nav class="fallback-navigation" aria-label="Mobile navigation">
+            <ul class="fallback-links" role="list">
+                {menuLinks.map(({ label, href, current }) => <li><a href={href} aria-current={current ? "page" : undefined}>{label}</a></li>)}
+            </ul>
+        </nav>
+    </details>
+    <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded="false" hidden>Menu</button>
+    <dialog id="mobile-navigation" class="mobile-menu-dialog" aria-label="Main menu">
+        <div class="menu-topline cluster">
+            <a href="/">Home</a>
+            <form method="dialog">
+                <button class="menu-close" autofocus>Close</button>
+            </form>
+        </div>
+        <nav class="menu-navigation" aria-label="Mobile navigation">
+            <ul class="menu-links" role="list">
+                {menuLinks.map(({ label, href, current }) => <li><a href={href} aria-current={current ? "page" : undefined}>{label}</a></li>)}
+            </ul>
+        </nav>
+        {location && <p class="menu-location">{location}</p>}
+    </dialog>
+</div>
+
+<script>
+    let cleanupMobileMenu: (() => void) | undefined;
+
+    function setupMobileMenu() {
+        cleanupMobileMenu?.();
+        const menu = document.querySelector<HTMLElement>(".mobile-menu");
+        if (!menu) return;
+
+        const dialog = menu.querySelector<HTMLDialogElement>("dialog");
+        const trigger = menu.querySelector<HTMLButtonElement>(".menu-toggle");
+        const fallback = menu.querySelector<HTMLDetailsElement>("details");
+        if (!dialog || !trigger || !fallback || typeof dialog.showModal !== "function") return;
+
+        const controller = new AbortController();
+        const { signal } = controller;
+        const desktop = window.matchMedia("(min-width: 60rem)");
+        const close = () => {
+            dialog.close();
+            trigger.setAttribute("aria-expanded", "false");
+        };
+
+        trigger.addEventListener("click", () => {
+            dialog.showModal();
+            trigger.setAttribute("aria-expanded", "true");
+        }, { signal });
+        dialog.addEventListener("close", () => trigger.setAttribute("aria-expanded", "false"), { signal });
+        dialog.addEventListener("click", event => {
+            if (event.target instanceof Element && event.target.closest("a")) close();
+        }, { signal });
+        desktop.addEventListener("change", () => {
+            if (desktop.matches) close();
+        }, { signal });
+
+        fallback.hidden = true;
+        trigger.hidden = false;
+        cleanupMobileMenu = () => {
+            close();
+            controller.abort();
+        };
+    }
+
+    document.addEventListener("astro:page-load", setupMobileMenu);
+    document.addEventListener("astro:before-swap", () => cleanupMobileMenu?.());
+</script>
+
+<style>
+    .mobile-menu {
+        display: none;
+        font-size: var(--text-navigation);
+        font-weight: 500;
+        line-height: 1.4286;
+    }
+
+    .menu-toggle,
+    .menu-close {
+        min-block-size: 2.75rem;
+        padding: 0;
+        border: 0;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .mobile-menu-fallback summary {
+        display: flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .mobile-menu-fallback summary::-webkit-details-marker { display: none; }
+
+    .fallback-navigation {
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline: 0;
+        padding: var(--space-content) var(--gutter);
+        border-block-end: 1px solid var(--color-border);
+        background: var(--color-background);
+    }
+
+    .fallback-links,
+    .menu-links {
+        padding: 0;
+        list-style: none;
+    }
+
+    .fallback-links a {
+        display: inline-flex;
+        padding-block: var(--space-xs);
+    }
+
+    .mobile-menu-dialog {
+        position: fixed;
+        inset: 0;
+        inline-size: 100%;
+        max-inline-size: none;
+        block-size: 100%;
+        block-size: 100dvb;
+        max-block-size: none;
+        margin: 0;
+        padding: var(--space-content) var(--gutter);
+        padding-block: max(var(--space-content), env(safe-area-inset-top)) max(var(--space-content), env(safe-area-inset-bottom));
+        border: 0;
+        color: var(--color-text);
+        background: transparent;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        opacity: 0;
+    }
+
+    .mobile-menu-dialog[open] {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: var(--space-l);
+        opacity: 1;
+    }
+
+    .mobile-menu-dialog::backdrop {
+        background: var(--color-background);
+    }
+
+    @supports (backdrop-filter: blur(1px)) {
+        .mobile-menu-dialog::backdrop {
+            background: color-mix(in srgb, var(--color-background) 75%, transparent);
+            backdrop-filter: blur(18px);
+        }
+    }
+
+    .menu-topline { justify-content: space-between; }
+
+    .menu-topline a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+        text-decoration: none;
+    }
+
+    .menu-navigation {
+        place-self: center;
+        max-inline-size: 100%;
+        padding-block: var(--space-s);
+    }
+
+    .menu-links {
+        display: grid;
+        gap: var(--space-xs);
+        font-family: var(--font-heading);
+        font-size: var(--text-section);
+        font-weight: 700;
+        line-height: 1.1;
+        text-transform: uppercase;
+    }
+
+    .menu-links a {
+        display: block;
+        inline-size: fit-content;
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
+        text-decoration: none;
+    }
+
+    .menu-topline a:hover,
+    .menu-close:hover { text-decoration: underline; }
+
+    .menu-links a:hover,
+    .menu-links a:focus-visible,
+    .menu-links a[aria-current="page"],
+    .fallback-links a[aria-current="page"] { color: var(--color-accent); }
+
+    .menu-location {
+        color: var(--color-text-muted);
+        font-size: var(--text-label);
+        text-transform: uppercase;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .mobile-menu-dialog {
+            transition: opacity 250ms ease, display 250ms allow-discrete, overlay 250ms allow-discrete;
+        }
+
+        .mobile-menu-dialog::backdrop {
+            opacity: 0;
+            transition: opacity 250ms ease, display 250ms allow-discrete, overlay 250ms allow-discrete;
+        }
+
+        .mobile-menu-dialog[open]::backdrop { opacity: 1; }
+
+        @starting-style {
+            .mobile-menu-dialog[open],
+            .mobile-menu-dialog[open]::backdrop { opacity: 0; }
+        }
+    }
+
+    @media (width < 60rem) {
+        .mobile-menu { display: block; }
+    }
+</style>
+
+<style is:global>
+    html:has(.mobile-menu-dialog[open]) { overflow: hidden; }
+</style>

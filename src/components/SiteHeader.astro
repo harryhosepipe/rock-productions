@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import EnquiryLink from "./EnquiryLink.astro";
+import MobileMenu from "./MobileMenu.astro";
 import { navigationHref, type WebsiteSettings } from "../lib/homepage";
 
 interface Props { settings: WebsiteSettings }
@@ -22,31 +22,137 @@ const isCurrentPage = (href: string) => ["/work/", "/locations/", "/services/", 
         <nav class="desktop-nav" aria-label="Main navigation">
             <ul class="navigation-links cluster" role="list">
                 {links.map(({ label, href }) => <li><a href={href} aria-current={isCurrentPage(href) ? "page" : undefined}>{label}</a></li>)}
+                <li class="navigation-contact">
+                    <span aria-hidden="true">|</span>
+                    <a href="#contact">Let’s talk</a>
+                </li>
             </ul>
+            <span class="navigation-underline" aria-hidden="true"></span>
         </nav>
-        <div class="desktop-enquiry"><EnquiryLink variant="navigation" /></div>
-        <details class="mobile-menu">
-            <summary>Menu <span aria-hidden="true">+</span></summary>
-            <nav aria-label="Mobile navigation">
-                <ul class="mobile-links" role="list">
-                    {links.map(({ label, href }) => <li><a href={href} aria-current={isCurrentPage(href) ? "page" : undefined}>{label}</a></li>)}
-                    <li><EnquiryLink variant="navigation" /></li>
-                </ul>
-            </nav>
-        </details>
+        <MobileMenu links={links.map(link => ({ ...link, current: isCurrentPage(link.href) }))} location={settings.locationLabel} />
     </div>
 </header>
 
 <script>
-    // Delegate to the document so the handler survives ClientRouter DOM swaps.
-    document.addEventListener("click", (event) => {
-        if (!(event.target instanceof Element)) return;
-        const link = event.target.closest(".mobile-menu a");
-        const menu = link?.closest<HTMLDetailsElement>(".mobile-menu");
-        if (menu) {
-            menu.open = false;
-        }
-    });
+    function setupNavigationUnderline(nav: HTMLElement, signal: AbortSignal) {
+        const underline = nav.querySelector<HTMLElement>(".navigation-underline")!;
+        const links = nav.querySelectorAll<HTMLAnchorElement>("a");
+        const current = nav.querySelector<HTMLAnchorElement>('[aria-current="page"]');
+        let hovered: HTMLAnchorElement | null = null;
+
+        const focused = () => Array.from(links).find(link => link === document.activeElement);
+        const moveTo = (link?: HTMLAnchorElement | null) => {
+            if (!link || !nav.getClientRects().length) {
+                underline.dataset.visible = "false";
+                return;
+            }
+
+            const navRect = nav.getBoundingClientRect();
+            const text = document.createRange();
+            text.selectNodeContents(link);
+            const rect = text.getBoundingClientRect();
+            // Start a fresh hover beneath its link; only glide between visible links.
+            const entering = underline.dataset.visible !== "true";
+            if (entering) underline.style.transition = "none";
+            underline.style.width = `${rect.width}px`;
+            underline.style.transform = `translate(${rect.left - navRect.left}px, ${rect.bottom - navRect.top}px)`;
+            if (entering) {
+                underline.getBoundingClientRect();
+                underline.style.removeProperty("transition");
+            }
+            underline.dataset.visible = "true";
+        };
+
+        const restore = () => moveTo(focused() ?? current);
+        links.forEach(link => {
+            link.addEventListener("pointerenter", event => {
+                if (event.pointerType === "touch") return;
+                hovered = link;
+                moveTo(link);
+            }, { signal });
+            link.addEventListener("focus", () => moveTo(link), { signal });
+        });
+        nav.addEventListener("pointerleave", () => {
+            hovered = null;
+            restore();
+        }, { signal });
+        nav.addEventListener("focusout", event => {
+            if (!(event.relatedTarget instanceof Node) || !nav.contains(event.relatedTarget)) {
+                moveTo(hovered ?? current);
+            }
+        }, { signal });
+
+        // Re-measure after font loading, resizing, or a responsive layout change.
+        const observer = new ResizeObserver(() => moveTo(hovered ?? focused() ?? current));
+        observer.observe(nav);
+        links.forEach(link => observer.observe(link));
+        signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+        nav.dataset.underline = "enhanced";
+        restore();
+    }
+
+    let cleanupScrollHeader: (() => void) | undefined;
+
+    function setupScrollHeader() {
+        cleanupScrollHeader?.();
+        const header = document.querySelector<HTMLElement>(".site-header");
+        if (!header) return;
+
+        const menu = header.querySelector<HTMLDialogElement>(".mobile-menu-dialog");
+        const fallbackMenu = header.querySelector<HTMLDetailsElement>(".mobile-menu-fallback");
+        const controller = new AbortController();
+        const { signal } = controller;
+        // Clamp elastic overscroll so bouncing at either edge cannot reverse direction.
+        const scrollPosition = () => Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+        let previousY = scrollPosition();
+        let travel = 0;
+        let frame = 0;
+
+        const reveal = () => {
+            header.dataset.scrollState = scrollPosition() === 0 ? "top" : "visible";
+            travel = 0;
+        };
+        reveal();
+
+        const update = () => {
+            frame = 0;
+            const currentY = scrollPosition();
+            const delta = currentY - previousY;
+            previousY = currentY;
+
+            // Keep the opening calm, including when text scaling changes the header height.
+            if (currentY <= header.offsetHeight * 2 || menu?.open || fallbackMenu?.open || header.contains(document.activeElement)) {
+                reveal();
+                return;
+            }
+
+            // Ignore small reversals so a trackpad cannot repeatedly interrupt the glide.
+            if (delta === 0) return;
+            travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+            if (Math.abs(travel) < 12) return;
+            header.dataset.scrollState = travel > 0 ? "hidden" : "visible";
+            travel = 0;
+        };
+
+        window.addEventListener("scroll", () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        }, { passive: true, signal });
+        header.addEventListener("focusin", reveal, { signal });
+        menu?.addEventListener("toggle", reveal, { signal });
+        fallbackMenu?.addEventListener("toggle", reveal, { signal });
+
+        const nav = header.querySelector<HTMLElement>(".desktop-nav");
+        if (nav) setupNavigationUnderline(nav, signal);
+
+        cleanupScrollHeader = () => {
+            controller.abort();
+            cancelAnimationFrame(frame);
+        };
+    }
+
+    document.addEventListener("astro:page-load", setupScrollHeader);
+    document.addEventListener("astro:before-swap", () => cleanupScrollHeader?.());
+
 </script>
 
 <style>
@@ -56,10 +162,33 @@ const isCurrentPage = (href: string) => ["/work/", "/locations/", "/services/", 
         background: var(--color-background);
     }
 
+    .site-header[data-scroll-state] {
+        position: sticky;
+        inset-block-start: 0;
+        transform: translateY(0);
+    }
+
+    .site-header[data-scroll-state="hidden"] {
+        transform: translateY(-100%);
+    }
+
+    .site-header:focus-within {
+        transform: translateY(0);
+        transition: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .site-header[data-scroll-state] {
+            transition: transform 400ms ease;
+        }
+
+        .site-header[data-scroll-state="top"],
+        .site-header:focus-within { transition: none; }
+    }
+
     .masthead {
         justify-content: space-between;
         padding-block: var(--space-content);
-        border-block-end: 1px solid var(--color-border);
     }
 
     .brand {
@@ -86,6 +215,30 @@ const isCurrentPage = (href: string) => ["/work/", "/locations/", "/services/", 
         letter-spacing: 0.039em;
     }
 
+    .desktop-nav { position: relative; }
+
+    .navigation-underline {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        block-size: 0.08em;
+        font-size: var(--text-navigation);
+        background: var(--color-accent);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .navigation-underline[data-visible="true"] { opacity: 1; }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .navigation-underline {
+            transition:
+                transform 200ms ease,
+                width 200ms ease,
+                opacity 150ms ease;
+        }
+    }
+
     .navigation-links {
         justify-content: space-between;
         column-gap: var(--space-actions);
@@ -93,62 +246,38 @@ const isCurrentPage = (href: string) => ["/work/", "/locations/", "/services/", 
         list-style: none;
     }
 
-    .navigation-links a,
-    .mobile-menu {
+    .navigation-contact {
+        display: flex;
+        align-items: center;
+        gap: var(--space-actions);
+    }
+
+    .navigation-contact > span { color: var(--color-text-muted); }
+
+    .navigation-links a {
         font-size: var(--text-navigation);
         font-weight: 500;
         line-height: 1.4286;
-    }
-
-    .navigation-links a {
         display: block;
         padding-block: var(--space-xs);
         text-decoration: none;
     }
 
-    .mobile-links a {
-        display: inline-flex;
-        padding-block: var(--space-xs);
-    }
-
     .navigation-links a:hover,
+    .navigation-links a:focus-visible,
     .navigation-links a[aria-current="page"] {
-        color: var(--color-accent);
         text-decoration: underline;
     }
-    .mobile-menu { display: none; }
 
-    .mobile-menu summary {
-        display: flex;
-        align-items: center;
-        gap: var(--space-xs);
-        min-block-size: 2.75rem;
-        cursor: pointer;
-        list-style: none;
-    }
-    .mobile-menu summary::-webkit-details-marker { display: none; }
-    .mobile-menu[open] summary span { transform: rotate(45deg); }
+    .navigation-links a[aria-current="page"] { color: var(--color-accent); }
 
-    .mobile-menu nav {
-        position: absolute;
-        inset-block-start: 100%;
-        inset-inline: 0;
-        padding: var(--space-content) var(--gutter);
-        border-block-end: 1px solid var(--color-border);
-        background: var(--color-background);
-    }
-
-    .mobile-links {
-        padding: 0;
-        list-style: none;
-    }
+    .desktop-nav[data-underline="enhanced"] a { text-decoration: none; }
 
     @media (width < 78rem) {
         .brand-description { display: none; }
     }
 
     @media (width < 60rem) {
-        .desktop-nav, .desktop-enquiry { display: none; }
-        .mobile-menu { display: block; }
+        .desktop-nav { display: none; }
     }
 </style>
