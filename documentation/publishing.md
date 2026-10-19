@@ -1,44 +1,62 @@
-# Automatic publishing
+# Website updates
 
-Sanity sends a webhook to Vercel when published website content changes. Vercel builds the latest code on `main`, reads published Sanity content during the Astro build, and updates the production website after a successful deployment. Editors only need to publish and wait for that build to finish. Draft edits stay private.
+Clients publish documents normally, then open **Website updates** in the Studio’s left navigation and choose **Rebuild website**. Publishing, unpublishing, deleting published documents, and changing published portfolio ordering do not automatically rebuild the website. Drafts and release versions never appear in the updates list.
 
-## Production rollout
+The panel shows one row per changed document, including its name, content type, and latest publication time. Repeated publications of the same item become one row. Unpublished/deleted items retain their previous name. The button is disabled when there are no pending changes or a rebuild is already running. It shows progress, the last successful update time, a live website link, and retry guidance after failures.
 
-The hooks were configured and tested on 2026-10-19. At setup time, production `main` was commit `6e82df89be0ab9cd4f664ebcd603488658f6e675`; its pages did not yet fetch Sanity content. The integration is on `feat/sanity-fetching`. Release that integration to `main` before expecting published content to change the live website. A successful webhook rebuilds the configured Git branch; it does not deploy local files or merge branches.
+## How tracking works
 
-The updated client guidance in `studio/components/StudioGuide.tsx` is ready for that rollout. Deploy the Studio with `vp run studio:deploy` after releasing the frontend integration, so its publishing instructions match the live website. The hosted Studio was not redeployed during webhook setup.
+`publishing/model.ts` compares current published document revisions with the snapshot from the last successful manual rebuild. Its allowlist covers Home, Work, About, Services, Incentives, Projects, Clients, Directors, Locations, Contact details, and Website settings. Add new frontend document types there when introducing them.
 
-## Configuration
+Clicking Rebuild creates a `websiteBuildRequest` document through the signed-in Studio client. Sanity therefore enforces dataset write permissions; no deployment credential is sent to the browser. The service only accepts a signed Sanity webhook for these request documents. It reads the request back from Sanity, acquires a shared revision-guarded lock, captures the published metadata snapshot, and requests a deployment of `main` through a dedicated Vercel Deploy Hook.
 
-- Sanity project: **Rock Productions**, `youin7wv`.
-- Dataset: `production`.
-- Sanity webhook: **Update live website**, ID `2BJ37TfhVjFf2GSn`.
-- Vercel team: `pablos-projects-f1fc251e`.
-- Vercel project: **rock-productions**, `prj_8SSlyixFVmJH1wHCAtIgXeiPsjWr`.
-- Vercel Deploy Hook: **Sanity content published**, branch `main`.
-- Production URL: <https://rock-productions.vercel.app>.
+Signed Vercel callbacks associate the deployment with that lock. Only a matching `deployment.promoted` event clears the captured changes and marks the website updated. Errors and cancellations preserve the prior successful snapshot. Duplicate requests/callbacks and callbacks from other projects, hooks, deployments, or earlier builds cannot clear the queue. Out-of-order completion events retry until the matching creation event is received.
 
-Manage the webhook in [Sanity project settings → API → Webhooks](https://www.sanity.io/manage/project/youin7wv). Manage the receiving hook in [Vercel project settings → Git](https://vercel.com/pablos-projects-f1fc251e/rock-productions/settings/git).
+Anything published after the build snapshot stays queued for the next rebuild. This is deliberately conservative: Astro reads current published content during its build, so a late publication might already be picked up, but the panel never silently clears it. This workflow does not freeze content or publish private drafts.
 
-The Sanity webhook is enabled, uses `POST`, has API version `v2025-02-19`, and triggers on `create`, `update`, and `delete`. Both draft and version events are disabled. Its projection is `{}` because Vercel does not need document contents. The filter is:
+A build lock can be retried after 30 minutes if its callbacks never arrive. A request that has not reached the service after two minutes also offers retry guidance. Investigate callback delivery before retrying a genuinely long-running build.
 
-```groq
-_type in [
-  "homePage", "workPage", "aboutPage", "servicesPage", "incentivesPage",
-  "project", "client", "director", "location", "contactDetails", "websiteSettings"
-]
+## Hosted services
+
+- Sanity project: **Rock Productions**, `youin7wv`, dataset `production`.
+- Studio: <https://rock-productions.sanity.studio/>, panel `/website/updates`.
+- Public website: <https://rock-productions.vercel.app>.
+- Vercel website project: `rock-productions`, `prj_8SSlyixFVmJH1wHCAtIgXeiPsjWr`, production branch `main`.
+- Separate Vercel service: `rock-productions-publishing`, `prj_0SOIcOtcccZqSg2SAdWd25HiPSvS`.
+- Service URL: <https://rock-productions-publishing.vercel.app>.
+- Manual Deploy Hook on the website project: **Studio manual rebuild**.
+- Sanity build-request webhook: **Studio manual rebuild request**, POST to `/api/rebuild`, create events only, filter `_type == "websiteBuildRequest"`, projection `{ "requestId": _id }`, draft/version events disabled.
+- Vercel account webhook: project-scoped events `deployment.created`, `deployment.promoted`, `deployment.error`, and `deployment.canceled`, POST to `/api/deployment`.
+- The previous Sanity **Update live website** webhook is disabled. Keep it disabled while using this workflow.
+
+The service is deployed separately so rebuilding `main` cannot replace its endpoints with an older website release. Git pushes can still trigger ordinary Vercel code deployments; manual control applies to content-driven rebuilds. A separate code deployment may include pending published content, so the panel can conservatively list it until the next successful manual rebuild.
+
+## Credentials and operational records
+
+The publishing service’s production environment contains `SANITY_WRITE_TOKEN`, `SANITY_WEBHOOK_SECRET`, `VERCEL_DEPLOY_HOOK`, `VERCEL_DEPLOY_HOOK_ID`, and `VERCEL_WEBHOOK_SECRET`. Store these only in Vercel’s sensitive environment variables and the corresponding webhook settings. No personal Vercel API token is needed at runtime. The dedicated Sanity token is project-scoped with the Editor role and is labelled **Rock Productions website publishing service**. Revoke it when retiring the service.
+
+The fixed operational document `websiteDeploymentState` holds active/completed snapshots; request documents have generated IDs. They contain only published document metadata and build status, never secrets or draft contents. They are intentionally outside the editable content lists. The public dataset makes this metadata readable; writes require Sanity authentication. Do not delete or hand-edit the state during a build.
+
+## Development and deployment
+
+Run `vp run validate` for website/Studio checks, service type checking, tests, and both builds. Run `vp run publishing:check` for the service alone. No extra server runs inside Studio.
+
+Deploy service changes from this directory with:
+
+```sh
+vercel deploy --prod --yes --cwd publishing --scope pablos-projects-f1fc251e
 ```
 
-Create covers first publication; update covers subsequent publications and direct changes to published records; delete covers unpublishing and removal. Published portfolio ordering saves immediately and therefore also starts a build, without publishing other draft changes. Standalone image/file asset uploads do not match the filter. Add new frontend document types to the filter when introducing them.
+Deploy Studio changes with `vp run studio:deploy --yes --schema-required`. Repository changes stay uncommitted unless a commit is explicitly requested. Deploying the service or Studio does not commit source files.
 
-The Deploy Hook URL is a credential. It lives in Sanity's webhook settings and Vercel's project settings, not in this repository or a Studio/browser environment variable. No Vercel API token is needed for delivery. Revoke and replace the hook if its URL is exposed, then update the Sanity webhook's destination.
+After rotating a secret, update both ends and redeploy the service. The production service endpoints must remain publicly reachable for signed webhook delivery; their signatures provide authentication. Never expose the deploy-hook URL in Studio, public environment variables, logs, or documentation.
 
-## Verification and troubleshooting
+## Verification and recovery
 
-Setup was verified by writing the existing published `websiteSettings.siteName` value back unchanged with an `ifRevisionID` guard. A readback confirmed that only revision/update metadata changed; all published content remained identical and drafts were untouched. Sanity recorded a successful HTTP `201` delivery. The corresponding production deployment, `dpl_BR7jYuCr4d7uNAh6Dkf2Rhyiojck`, reached `READY` and was assigned the production alias.
+Publish an intended edit and confirm it appears in Website updates without creating a Vercel deployment. Click Rebuild website once, confirm the button becomes unavailable, and inspect the Sanity request delivery and Vercel callbacks. Confirm production is serving the completed build before treating the queue as cleared. Test publications made while a build is running remain in the next-build list.
 
-For future checks, publish an intended content change, inspect the webhook delivery log in Sanity, then inspect the matching **Sanity content published** deployment in Vercel. Delivery success means Vercel accepted the job; confirm that the build also succeeds and the live page reflects the change. If a build fails, inspect its logs and retry after correcting the build issue. If a successful deployment still shows old content, verify the production branch contains the relevant Sanity query and page integration.
+For a failure, inspect Vercel’s website build log and the delivery logs for both webhooks. The panel retains pending changes and offers retry. If creation callbacks arrive after promotion callbacks, Vercel retries the promotion delivery automatically. If a callback is missing entirely, repair delivery before attempting to change operational state. A stale lock does not mark any changes successful.
 
-For bulk publishing or migration scripts, account for one webhook per changed document. Vercel currently limits deploy-hook requests to 60 per hour per project. Disable the Sanity webhook during a large import, re-enable it afterward, and trigger one deployment from Vercel. The direct connection has no custom debounce or build-status display inside Studio.
+To roll back to automatic publishing, disable the build-request webhook and restore the previous **Update live website** webhook in Sanity. Coordinate the Studio guidance with that change. Do not enable both content automation and the manual workflow at once.
 
-References: [Sanity webhooks](https://www.sanity.io/docs/content-lake/webhooks), [Vercel Deploy Hooks](https://vercel.com/docs/deploy-hooks).
+References: [Sanity webhooks](https://www.sanity.io/docs/content-lake/webhooks), [Vercel Deploy Hooks](https://vercel.com/docs/deploy-hooks), [Vercel webhook signatures and events](https://vercel.com/docs/webhooks/webhooks-api).

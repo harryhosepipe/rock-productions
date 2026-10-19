@@ -38,8 +38,8 @@ function StudioProgressNotice() {
           Contact details, and Website settings are ready to edit
         </Text>
         <Text size={1}>
-          Publish your edits to update the live website automatically. Changes appear after the
-          website finishes building, so allow a little time before checking the live page.
+          Publish your edits, then open Website updates to review them. Choose Rebuild website when
+          you are ready to put all your published changes on the live website.
         </Text>
         <WebsiteLink path="home-page">Open home page</WebsiteLink>
         <WebsiteLink path="projects">Open projects</WebsiteLink>
@@ -51,6 +51,7 @@ function StudioProgressNotice() {
         <WebsiteLink path="directors">Open directors</WebsiteLink>
         <WebsiteLink path="contact-details">Open contact details</WebsiteLink>
         <WebsiteLink path="website-settings">Open website settings</WebsiteLink>
+        <WebsiteLink path="updates">Open website updates</WebsiteLink>
       </Stack>
     </Card>
   );
@@ -119,9 +120,9 @@ function EditingGuide() {
         <Stack gap={3}>
           <Text weight="semibold">Drafts and publishing</Text>
           <Text as="p" size={1}>
-            Changes save as drafts while you work. Publish when you are ready to update the live
-            website. Publishing automatically starts a website update; changes appear when it
-            finishes. Portfolio ordering saves immediately and also starts a website update, without
+            Changes save as drafts while you work. Publish the edits you want to include, then open
+            Website updates and choose Rebuild website. Publishing does not start a rebuild.
+            Portfolio ordering saves immediately and joins the list for your next rebuild, without
             publishing your other draft changes.
           </Text>
         </Stack>

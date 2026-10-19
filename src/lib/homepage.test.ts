@@ -106,6 +106,9 @@ test("keeps existing About menu and service links on the new site", () => {
   ).toBe("/about/?from=home#behind-the-scenes");
   expect(siteHref("https://example.com/aboutus.html")).toBe("https://example.com/aboutus.html");
   expect(siteHref("https://rockproductionsmalta.com/contactrock.html")).toBe("/#contact");
+  expect(siteHref("https://rockproductionsmalta.com/contactrock.html#budgetform")).toBe(
+    "/#contact",
+  );
 });
 
 test("keeps Services page and legacy links on the new site", () => {

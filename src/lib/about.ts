@@ -17,13 +17,14 @@ export interface AboutPageContent {
   gallery: (SanityImage & { _key: string; caption: string | null })[];
   searchTitle: string | null;
   searchDescription: string | null;
+  sharingImage: SanityImage | null;
 }
 
 export const ABOUT_QUERY = defineQuery(`*[_id == "aboutPage" && _type == "aboutPage"][0]{
   title, sections[]{_key, heading, text, image{${imageFields}, linkUrl}, link{label, url}},
   galleryHeading, galleryIntroduction,
   "gallery": gallery[defined(asset->url)]{${imageFields}, _key, caption},
-  searchTitle, searchDescription
+  searchTitle, searchDescription, sharingImage{${imageFields}}
 }`);
 
 export async function getAboutPageData() {

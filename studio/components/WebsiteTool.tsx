@@ -4,6 +4,7 @@ import { HelpGuide, MissingSectionGuide, SectionGuide, StartHereGuide } from "./
 import { StudioSidebar } from "./StudioSidebar";
 import { DocumentEditorRedirect } from "./DocumentEditorRedirect";
 import { isDocumentEditor } from "../documentEditors";
+import { WebsiteUpdates } from "./WebsiteUpdates";
 
 export function WebsiteTool() {
   const state = useRouterState();
@@ -25,6 +26,8 @@ export function WebsiteTool() {
     content = <StartHereGuide />;
   } else if (sectionId === helpSection.id) {
     content = <HelpGuide />;
+  } else if (sectionId === "updates") {
+    content = <WebsiteUpdates />;
   } else if (sectionId === homePage.id) {
     content = <DocumentEditorRedirect sectionId="home-page" />;
   } else if (isDocumentEditor(sectionId)) {

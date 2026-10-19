@@ -32,6 +32,14 @@ export const startSection: StudioSection = {
   includes: [],
 };
 
+export const updatesSection: StudioSection = {
+  id: "updates",
+  title: "Website updates",
+  description: "Review published changes and rebuild the live website when you are ready.",
+  icon: EarthGlobeIcon,
+  includes: [],
+};
+
 // Stable IDs are also Studio URL segments. Keep them when adding editors later.
 export const homePage: StudioSection = {
   id: "home-page",

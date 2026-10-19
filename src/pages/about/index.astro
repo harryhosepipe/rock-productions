@@ -16,7 +16,7 @@ const openingImage = content.gallery[0];
 const description = content.searchDescription || content.sections[0]?.text || settings.defaultDescription;
 ---
 
-<BaseLayout title={content.searchTitle || `${content.title} — ${settings.siteName}`} tabTitle={content.title} description={description} sharingImage={openingImage || settings.sharingImage} siteName={settings.siteName}>
+<BaseLayout title={content.searchTitle || `${content.title} — ${settings.siteName}`} tabTitle={content.title} description={description} sharingImage={content.sharingImage?.asset ? content.sharingImage : settings.sharingImage} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader settings={settings} />
     <main id="main" tabindex="-1">
