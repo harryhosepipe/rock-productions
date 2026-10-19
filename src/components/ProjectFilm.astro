@@ -1,0 +1,41 @@
+---
+import { videoEmbedUrl } from "../lib/video";
+
+interface Props { title: string; url: string }
+const { title, url } = Astro.props;
+const embedUrl = videoEmbedUrl(url);
+const watchUrl = URL.canParse(url) && new URL(url).protocol === "https:" ? url : null;
+---
+
+<figure class="project-film flow">
+    {embedUrl && <iframe
+        src={embedUrl}
+        title={title}
+        width="1600"
+        height="900"
+        loading="lazy"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+    />}
+    <figcaption class="cluster">
+        <span>{title}</span>
+        {watchUrl && <a href={watchUrl} class="text-link label">WATCH ON {new URL(watchUrl).hostname.includes("vimeo") ? "VIMEO" : "YOUTUBE"} <span aria-hidden="true">↗</span></a>}
+    </figcaption>
+</figure>
+
+<style>
+    .project-film { --flow-space: var(--space-s); }
+
+    iframe {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        background: var(--color-background);
+    }
+
+    figcaption { justify-content: space-between; }
+    figcaption a { color: var(--color-surface-accent); }
+</style>

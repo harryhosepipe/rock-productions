@@ -10,6 +10,20 @@ export const homePageDestinations = [
   { title: "Contact", value: "contact" },
 ];
 
+export const sitePages = [
+  { title: "Home", value: "home" },
+  { title: "Work", value: "work" },
+  { title: "Locations", value: "locations" },
+  { title: "Services", value: "services" },
+  { title: "Incentives", value: "incentives" },
+  { title: "Directors", value: "directors" },
+  { title: "About", value: "about" },
+];
+
+export function validateSitePage(value: string | undefined) {
+  return sitePages.some((page) => page.value === value) || "Choose a page on this website.";
+}
+
 export function validateHomePageDestination(value: string | undefined) {
   return (
     homePageDestinations.some((item) => item.value === value) ||
@@ -52,6 +66,7 @@ export const navigationLink = defineType({
       options: {
         layout: "radio",
         list: [
+          { title: "A page on this website", value: "page" },
           { title: "A section on the home page", value: "section" },
           { title: "Another web page", value: "external" },
         ],
@@ -61,8 +76,24 @@ export const navigationLink = defineType({
           .required()
           .custom(
             (value) =>
-              value === "section" || value === "external" || "Choose where the link should go.",
+              value === "section" ||
+              value === "page" ||
+              value === "external" ||
+              "Choose where the link should go.",
           ),
+    }),
+    defineField({
+      name: "page",
+      title: "Website page",
+      type: "string",
+      options: { list: sitePages },
+      hidden: ({ parent }) => parent?.destinationType !== "page",
+      validation: (rule) =>
+        rule.custom((value, context) =>
+          (context.parent as { destinationType?: string } | undefined)?.destinationType === "page"
+            ? validateSitePage(value)
+            : true,
+        ),
     }),
     defineField({
       name: "section",
@@ -98,15 +129,18 @@ export const navigationLink = defineType({
     select: {
       title: "label",
       destinationType: "destinationType",
+      page: "page",
       section: "section",
       externalUrl: "externalUrl",
     },
-    prepare: ({ title, destinationType, section, externalUrl }) => ({
+    prepare: ({ title, destinationType, page, section, externalUrl }) => ({
       title: title || "New menu link",
       subtitle:
-        destinationType === "section"
-          ? `Home page · ${homePageDestinations.find((item) => item.value === section)?.title ?? "Choose a section"}`
-          : externalUrl || "Add a web page link",
+        destinationType === "page"
+          ? sitePages.find((item) => item.value === page)?.title || "Choose a website page"
+          : destinationType === "section"
+            ? `Home page · ${homePageDestinations.find((item) => item.value === section)?.title ?? "Choose a section"}`
+            : externalUrl || "Add a web page link",
     }),
   },
 });

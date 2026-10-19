@@ -1,0 +1,204 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+const hasDetails = Astro.slots.has("details");
+---
+
+<image-lightbox>
+    <slot />
+    <dialog class="lightbox-dialog" aria-label={label} data-has-details={hasDetails || undefined}>
+        <div class="lightbox-toolbar cluster">
+            <p class="label" data-lightbox-position role="status" aria-live="polite" aria-atomic="true"></p>
+            <button type="button" class="lightbox-button" data-lightbox-close aria-label="Close image viewer" autofocus><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="lightbox-layout">
+            <figure class="lightbox-figure">
+                <div class="lightbox-image" data-lightbox-image></div>
+                <figcaption class="label" data-lightbox-caption-output hidden></figcaption>
+                <p class="label" data-lightbox-error role="status" hidden>This image could not load. Try another photograph or close and reopen the viewer.</p>
+            </figure>
+            {hasDetails && <details class="lightbox-details" data-lightbox-details>
+                <summary class="label">DETAILS <span aria-hidden="true">+</span></summary>
+                <div class="lightbox-details-panel"><slot name="details" /></div>
+            </details>}
+        </div>
+        <nav class="lightbox-navigation" aria-label="Browse photographs">
+            <button type="button" class="lightbox-button" data-lightbox-previous aria-label="Previous photograph"><span class="lightbox-chevron" aria-hidden="true">‹</span></button>
+            <button type="button" class="lightbox-button" data-lightbox-next aria-label="Next photograph"><span class="lightbox-chevron" aria-hidden="true">›</span></button>
+        </nav>
+    </dialog>
+</image-lightbox>
+
+<script>
+    import "../scripts/imageLightbox";
+</script>
+
+<style>
+    image-lightbox { display: block; }
+
+    .lightbox-dialog {
+        --lightbox-image-height: calc(100vh - var(--space-s) * 2);
+
+        position: fixed;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100vh;
+        block-size: 100dvh;
+        max-inline-size: none;
+        max-block-size: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        color: var(--color-text);
+        background: transparent;
+    }
+
+    .lightbox-dialog::backdrop {
+        background: rgb(6 19 23 / 76%);
+        backdrop-filter: blur(12px);
+    }
+
+    .lightbox-toolbar {
+        position: absolute;
+        z-index: 3;
+        inset-block-start: var(--space-s);
+        inset-inline: var(--space-s);
+        justify-content: space-between;
+        pointer-events: none;
+    }
+
+    .lightbox-toolbar > * { pointer-events: auto; }
+
+    [data-lightbox-position],
+    .lightbox-details summary {
+        color: var(--color-text);
+        background: rgb(6 19 23 / 60%);
+        border-radius: 100vmax;
+    }
+
+    [data-lightbox-position] { padding: var(--space-xs) var(--space-s); }
+
+    .lightbox-button {
+        display: grid;
+        place-items: center;
+        flex: none;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        color: var(--color-text);
+        background: transparent;
+        font-size: var(--step-2);
+        line-height: 1;
+        text-shadow: 0 2px 8px rgb(6 19 23 / 90%);
+        cursor: pointer;
+    }
+
+    .lightbox-chevron { font-size: var(--step-5); }
+
+    .lightbox-button:disabled {
+        opacity: 0.25;
+        cursor: default;
+    }
+
+    .lightbox-layout {
+        block-size: 100%;
+        padding: var(--space-s);
+    }
+
+    .lightbox-figure,
+    .lightbox-image {
+        block-size: 100%;
+        min-block-size: 0;
+    }
+
+    .lightbox-image {
+        display: grid;
+        place-items: center;
+    }
+
+    [data-lightbox-caption-output],
+    [data-lightbox-error] {
+        position: absolute;
+        inset-block-end: var(--space-s);
+        inset-inline-start: 50%;
+        inline-size: max-content;
+        max-inline-size: min(65ch, calc(100% - var(--space-section) * 2));
+        max-block-size: 25%;
+        padding: var(--space-xs) var(--space-s);
+        overflow: auto;
+        border-radius: var(--space-2xs);
+        background: rgb(6 19 23 / 70%);
+        text-align: center;
+        transform: translateX(-50%);
+    }
+
+    .lightbox-navigation {
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline: var(--space-s);
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+        transform: translateY(-50%);
+    }
+
+    .lightbox-navigation button { pointer-events: auto; }
+
+    .lightbox-details {
+        position: absolute;
+        z-index: 2;
+        inset-block-end: var(--space-s);
+        inset-inline-start: var(--space-s);
+        max-inline-size: min(28rem, calc(100% - var(--space-s) * 2));
+    }
+
+    .lightbox-details summary {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        min-block-size: 2.75rem;
+        padding: var(--space-xs) var(--space-s);
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .lightbox-details summary::-webkit-details-marker { display: none; }
+    .lightbox-details[open] summary span { transform: rotate(45deg); }
+
+    .lightbox-button:not(:disabled):hover { color: var(--color-accent); }
+
+    .lightbox-details summary:hover { background: var(--color-background); }
+
+    .lightbox-details-panel {
+        max-block-size: 65vh;
+        max-block-size: 65dvh;
+        margin-block-start: var(--space-xs);
+        padding: var(--space-content);
+        overflow: auto;
+        border-radius: var(--space-2xs);
+        background: rgb(6 19 23 / 94%);
+        overscroll-behavior: contain;
+    }
+
+    [hidden] { display: none; }
+
+    @supports (height: 100dvh) {
+        .lightbox-dialog { --lightbox-image-height: calc(100dvh - var(--space-s) * 2); }
+    }
+</style>
+
+<style is:global>
+    html:has(.lightbox-dialog[open]) { overflow: hidden; }
+
+    /* The aspect ratio keeps each cloned Astro image at its largest uncropped size. */
+    .lightbox-image img {
+        grid-area: 1 / 1;
+        inline-size: min(100%, calc(var(--lightbox-image-height) * var(--lightbox-image-ratio)));
+        block-size: auto;
+        max-block-size: 100%;
+        object-fit: contain;
+    }
+</style>

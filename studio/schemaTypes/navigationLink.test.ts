@@ -3,8 +3,21 @@ import {
   homePageDestinations,
   validateHomePageDestination,
   validateWebPageUrl,
+  sitePages,
+  validateSitePage,
 } from "./navigationLink";
 import { websiteSettingsInitialValue } from "./websiteSettings";
+
+test.each(sitePages)("accepts the internal website page $title", ({ value }) => {
+  expect(validateSitePage(value)).toBe(true);
+});
+
+test.each([undefined, "", "/work/", "unknown"])(
+  "rejects an unknown internal website page: %s",
+  (value) => {
+    expect(validateSitePage(value)).toContain("Choose a page");
+  },
+);
 
 test.each(homePageDestinations)("accepts the home page destination $title", ({ value }) => {
   expect(validateHomePageDestination(value)).toBe(true);
@@ -44,9 +57,13 @@ test.each([
 test("starter menu destinations are valid", () => {
   for (const link of websiteSettingsInitialValue.mainNavigation) {
     const result =
-      link.destinationType === "section"
-        ? validateHomePageDestination(link.section)
-        : validateWebPageUrl(link.externalUrl);
+      link.destinationType === "page"
+        ? validateSitePage(link.page)
+        : link.destinationType === "section"
+          ? validateHomePageDestination(
+              "section" in link && typeof link.section === "string" ? link.section : undefined,
+            )
+          : validateWebPageUrl(link.externalUrl);
     expect(result).toBe(true);
   }
 });

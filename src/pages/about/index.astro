@@ -1,0 +1,196 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import Contact from "../../components/Contact.astro";
+import TextLines from "../../components/TextLines.astro";
+import ImageLightbox from "../../components/ImageLightbox.astro";
+import LightboxSource from "../../components/LightboxSource.astro";
+import { getAboutPageData } from "../../lib/about";
+import { siteHref } from "../../lib/homepage";
+import { imageProps } from "../../lib/images";
+
+const { content, home, settings, contact } = await getAboutPageData();
+const openingImage = content.gallery[0];
+const description = content.searchDescription || content.sections[0]?.text || settings.defaultDescription;
+---
+
+<BaseLayout title={content.searchTitle || `${content.title} — ${settings.siteName}`} tabTitle={content.title} description={description} sharingImage={openingImage || settings.sharingImage} siteName={settings.siteName}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader settings={settings} />
+    <main id="main" tabindex="-1">
+        <div class="about-story">
+            <header class="about-opening page-opening wrapper">
+                <h1 class="page-heading">{content.title}</h1>
+                {content.gallery.length > 0 && <a href="#behind-the-scenes" class="text-link label">BEHIND THE SCENES <span aria-hidden="true">↓</span></a>}
+            </header>
+            {openingImage && <figure class="about-cover wrapper">
+                <Image
+                    {...imageProps(openingImage, 2400)}
+                    widths={[400, 800, 1200, 1600, 2400]}
+                    sizes="(min-width: 1440px) 1312px, 100vw"
+                    alt={openingImage.alt || "Rock Productions behind the scenes in Malta"}
+                    loading="eager"
+                    fetchpriority="high"
+                />
+                {openingImage.caption && <figcaption class="label">{openingImage.caption}</figcaption>}
+            </figure>}
+            <div class="about-sections wrapper">
+                {content.sections.map((section, index) => <section class="about-section" aria-labelledby={`about-section-${index}`}>
+                    <h2 id={`about-section-${index}`}>{section.heading}</h2>
+                    <div class="about-copy flow">
+                        {section.text.split(/\r?\n\s*\r?\n/).filter(text => text.trim()).map(text => <p><TextLines text={text} /></p>)}
+                        {section.image?.asset && (section.image.linkUrl ? <a class="about-artwork" href={section.image.linkUrl}>
+                            <Image {...imageProps(section.image, 1000)} alt={section.image.alt || section.heading} loading="lazy" />
+                        </a> : <Image class="about-artwork" {...imageProps(section.image, 1000)} alt={section.image.alt || section.heading} loading="lazy" />)}
+                        {section.link && <a class="text-link label" href={siteHref(section.link.url)}>{section.link.label} <span aria-hidden="true">↗</span></a>}
+                    </div>
+                </section>)}
+            </div>
+        </div>
+        {content.gallery.length > 0 && <section id="behind-the-scenes" class="behind-scenes" aria-labelledby="behind-scenes-title" tabindex="-1">
+            <div class="wrapper flow">
+                <header class="gallery-heading flow">
+                    <h2 id="behind-scenes-title" class="section-title">{content.galleryHeading}</h2>
+                    {content.galleryIntroduction && <p><TextLines text={content.galleryIntroduction} /></p>}
+                </header>
+                <ImageLightbox label={content.galleryHeading}>
+                    <div class="about-gallery">
+                        {content.gallery.map(image => <figure class="flow">
+                            <a href={image.asset.url} data-lightbox-open data-lightbox-caption={image.caption || undefined} aria-label={`View full-size photograph: ${image.alt || "Rock Productions behind the scenes"}`}>
+                                <Image
+                                    {...imageProps(image, 1000, 3 / 2)}
+                                    widths={[320, 480, 720, 1000]}
+                                    sizes="(min-width: 1440px) 420px, (min-width: 960px) 33vw, (min-width: 640px) 50vw, 100vw"
+                                    alt={image.alt || "Rock Productions behind the scenes"}
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                                <LightboxSource image={image} fallbackAlt="Rock Productions behind the scenes" />
+                            </a>
+                            {image.caption && <figcaption class="label">{image.caption}</figcaption>}
+                        </figure>)}
+                    </div>
+                </ImageLightbox>
+            </div>
+        </section>}
+        <Contact content={home.contact} enquiryLink={home.enquiryLink} />
+    </main>
+    <SiteFooter settings={settings} contact={contact} />
+</BaseLayout>
+
+<script>
+    let cancelScroll = () => {};
+
+    // Delegate so this also works after Astro navigates back to the About page.
+    document.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!(event.target instanceof Element) || !event.target.closest('.about-opening a[href="#behind-the-scenes"]')) return;
+        const section = document.getElementById("behind-the-scenes");
+        if (!section || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        event.preventDefault();
+        cancelScroll();
+        if (location.hash !== "#behind-the-scenes") {
+            history.pushState({ ...history.state }, "", "#behind-the-scenes");
+        }
+
+        const start = scrollY;
+        const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+        const destination = Math.max(0, Math.min(
+            start + section.getBoundingClientRect().top - margin,
+            document.documentElement.scrollHeight - innerHeight,
+        ));
+        const startedAt = performance.now();
+        const controller = new AbortController();
+        let frame = 0;
+        cancelScroll = () => {
+            cancelAnimationFrame(frame);
+            controller.abort();
+        };
+
+        // Give control back immediately if the visitor starts scrolling themselves.
+        for (const type of ["wheel", "touchstart", "pointerdown"]) {
+            window.addEventListener(type, cancelScroll, { passive: true, signal: controller.signal });
+        }
+        window.addEventListener("keydown", (keyEvent) => {
+            if (["Escape", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Tab"].includes(keyEvent.key)) cancelScroll();
+        }, { signal: controller.signal });
+
+        const step = (now: number) => {
+            const progress = Math.min((now - startedAt) / 1100, 1);
+            const eased = 1 - (1 - progress) ** 3;
+            window.scrollTo({ top: start + (destination - start) * eased, behavior: "instant" });
+            if (progress < 1) frame = requestAnimationFrame(step);
+            else {
+                cancelScroll();
+                section.focus({ preventScroll: true });
+            }
+        };
+        frame = requestAnimationFrame(step);
+    }, { capture: true });
+
+    document.addEventListener("astro:before-swap", () => cancelScroll());
+</script>
+
+<style>
+    .about-story {
+        --color-accent: var(--color-surface-accent);
+
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    .about-opening {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: var(--space-content);
+    }
+
+    .about-opening h1 { text-transform: uppercase; }
+    .about-opening a, .about-copy .text-link { color: var(--color-accent); }
+    .about-cover img, .about-gallery img { inline-size: 100%; }
+    .about-cover figcaption { margin-block-start: var(--space-s); }
+    .about-sections { padding-block: var(--space-section); }
+
+    .about-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-content) var(--space-section);
+        padding-block: var(--space-caption);
+        border-block-start: 1px solid var(--color-surface-border);
+    }
+
+    .about-section h2 {
+        max-inline-size: 18ch;
+        text-transform: uppercase;
+    }
+
+    .about-copy { max-inline-size: 60ch; }
+
+    .about-artwork {
+        display: block;
+        max-inline-size: min(100%, 28rem);
+    }
+
+    .behind-scenes { padding-block: var(--space-section); }
+    .behind-scenes > .flow { --flow-space: var(--space-caption); }
+    .gallery-heading { max-inline-size: 40ch; }
+
+    .about-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        align-items: start;
+        gap: var(--space-content);
+    }
+
+    .about-gallery figure { --flow-space: var(--space-s); }
+    .about-gallery a { display: block; }
+
+    @media (width >= 48rem) {
+        .about-section { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    }
+</style>

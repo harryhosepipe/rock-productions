@@ -52,7 +52,10 @@ export const homePage: StudioSection = {
       title: "Client logos",
       description: "The clients featured in the moving logo strip.",
       icon: UsersIcon,
-      includes: ["A selection from your Clients library", "The order of the logos"],
+      includes: [
+        "All published clients with logos",
+        "Alphabetical order from your Clients library",
+      ],
     },
     {
       id: "featured-work",
@@ -98,6 +101,18 @@ export const homePage: StudioSection = {
 
 export const pages: StudioSection[] = [
   homePage,
+  {
+    id: "work-page",
+    title: "Work",
+    description:
+      "The portfolio introduction and search information. Projects are managed in the Projects library.",
+    icon: CaseIcon,
+    includes: [
+      "Opening heading and introduction",
+      "Page search information",
+      "All published projects in listing order",
+    ],
+  },
   {
     id: "about-page",
     title: "About",
@@ -145,7 +160,7 @@ export const libraries: StudioSection[] = [
     includes: [
       "Project titles, production types, categories, and clients",
       "Cover images, photo galleries, descriptions, and credits",
-      "Film links and listing order",
+      "Film links, Motion and Photo views, and drag-to-reorder portfolio ordering",
     ],
   },
   {

@@ -5,10 +5,12 @@ import { contactDetails } from "./contactDetails";
 import { director } from "./director";
 import { incentivesPage } from "./incentivesPage";
 import { location } from "./location";
+import { homePage } from "./homePage";
 import { navigationLink } from "./navigationLink";
 import { project } from "./project";
 import { servicesPage } from "./servicesPage";
 import { websiteSettings } from "./websiteSettings";
+import { workPage } from "./workPage";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   aboutPage,
@@ -17,8 +19,10 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   director,
   incentivesPage,
   location,
+  homePage,
   navigationLink,
   project,
   servicesPage,
   websiteSettings,
+  workPage,
 ];

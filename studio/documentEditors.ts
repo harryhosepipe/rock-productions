@@ -7,6 +7,7 @@ import { EnvelopeIcon } from "@sanity/icons/Envelope";
 import { MarkerIcon } from "@sanity/icons/Marker";
 import { UsersIcon } from "@sanity/icons/Users";
 import { UserIcon } from "@sanity/icons/User";
+import { HomeIcon } from "@sanity/icons/Home";
 import type { ComponentType } from "react";
 
 type DocumentEditor = {
@@ -17,12 +18,20 @@ type DocumentEditor = {
 } & ({ singletonId: string; schemaType?: never } | { schemaType: string; singletonId?: never });
 
 export const documentEditors: DocumentEditor[] = [
+  { name: "work-page", title: "Work page", singletonId: "workPage", icon: CaseIcon },
+  {
+    name: "home-page",
+    title: "Home page",
+    singletonId: "homePage",
+    icon: HomeIcon,
+  },
   {
     name: "projects",
     title: "Projects",
     schemaType: "project",
     icon: CaseIcon,
     defaultOrdering: [
+      { field: "orderRank", direction: "asc" },
       { field: "sortOrder", direction: "asc" },
       { field: "title", direction: "asc" },
     ],

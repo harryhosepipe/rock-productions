@@ -1,0 +1,18 @@
+---
+import { Image } from "astro:assets";
+import { imageProps, type SanityImage } from "../lib/images";
+
+interface Props { image: SanityImage; fallbackAlt: string }
+const { image, fallbackAlt } = Astro.props;
+---
+
+<template data-lightbox-source>
+    <Image
+        {...imageProps(image, 2400)}
+        widths={[800, 1600, 2400]}
+        sizes="(min-width: 1440px) 1312px, 100vw"
+        alt={image.alt || fallbackAlt}
+        loading="lazy"
+        decoding="async"
+    />
+</template>

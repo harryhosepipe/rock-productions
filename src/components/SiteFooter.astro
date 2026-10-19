@@ -1,31 +1,48 @@
 ---
 import { Image } from "astro:assets";
+import { navigationHref, type ContactDetails, type WebsiteSettings } from "../lib/homepage";
+import TextLines from "./TextLines.astro";
+
+interface Props { settings: WebsiteSettings; contact: ContactDetails }
+const { settings, contact } = Astro.props;
+const phones = [contact.primaryPhone, contact.secondaryPhone].filter((phone): phone is string => Boolean(phone));
+const socialLinks = [
+    { label: "INSTAGRAM", url: contact.instagramUrl },
+    { label: "FACEBOOK", url: contact.facebookUrl },
+    { label: "X", url: contact.xUrl },
+    { label: "PINTEREST", url: contact.pinterestUrl },
+    { label: "TIKTOK", url: contact.tiktokUrl },
+].filter((link): link is { label: string; url: string } => Boolean(link.url));
+const addressLines = contact.address ? [
+    [contact.address.streetAddress, contact.address.locality].filter(Boolean).join(", "),
+    [contact.address.postalCode, contact.address.country].filter(Boolean).join(", "),
+].filter(Boolean) : [];
 ---
 
 <footer class="site-footer">
     <div class="wrapper flow">
         <div class="footer-details">
-            <a class="footer-brand" href="#top" aria-label="Rock Productions, back to top">
-                <Image src="/images/rock-productions-logo.svg" width={776.248} height={310.7} alt="Rock Productions" />
+            <a class="footer-brand" href="/" aria-label={`${settings.siteName} home`}>
+                <Image src="/images/rock-productions-logo.svg" width={776.248} height={310.7} alt={settings.siteName} />
             </a>
             <div class="footer-contact flow">
                 <p class="label">SAY HELLO</p>
-                <a class="email" href="mailto:info@rockproductionsmalta.com">info@rockproductionsmalta.com</a>
-                <p class="phone-numbers"><a href="tel:+35627359999">+356 2735 9999</a><span aria-hidden="true"> / </span><a href="tel:+35699613344">+356 9961 3344</a></p>
+                <a class="email" href={`mailto:${contact.email}`}>{contact.email}</a>
+                <p class="phone-numbers">{phones.map((phone, index) => <Fragment>{index > 0 && <span aria-hidden="true"> / </span>}<a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a></Fragment>)}</p>
             </div>
-            <div class="footer-address flow">
+            {addressLines.length > 0 && <div class="footer-address flow">
                 <p class="label">OUR ISLAND HOME</p>
-                <address>67 Marina Street, Pieta<br />PTA 9045, Malta</address>
-            </div>
+                <address><TextLines text={addressLines.join("\n")} /></address>
+            </div>}
         </div>
         <div class="footer-bottom cluster label">
-            <p>© ROCK PRODUCTIONS MALTA LTD.</p>
-            <nav class="social-links cluster" aria-label="Social media">
-                <a href="https://www.instagram.com/rockprodmalta/">INSTAGRAM <span aria-hidden="true">↗</span></a>
-                <a href="https://www.facebook.com/RockProductionsMalta/">FACEBOOK <span aria-hidden="true">↗</span></a>
-                <a href="https://x.com/rockprodmalta">X <span aria-hidden="true">↗</span></a>
-                <a href="https://www.pinterest.com/rockprodmalta/rock-productions-malta/">PINTEREST <span aria-hidden="true">↗</span></a>
-            </nav>
+            <p>© {settings.copyrightHolder}</p>
+            {socialLinks.length > 0 && <nav class="social-links cluster" aria-label="Social media">
+                {socialLinks.map(({ label, url }) => <a href={url}>{label} <span aria-hidden="true">↗</span></a>)}
+            </nav>}
+            {!!settings.footerNavigation?.length && <nav class="cluster" aria-label="Footer navigation">
+                {settings.footerNavigation.map(link => <a href={navigationHref(link)}>{link.label}</a>)}
+            </nav>}
             <a href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
         </div>
     </div>
@@ -82,6 +99,7 @@ import { Image } from "astro:assets";
         color: var(--color-text);
     }
     .social-links { --cluster-space: var(--space-s); }
+    .footer-bottom > p { text-transform: uppercase; }
 
     @media (width >= 64rem) {
         .footer-details {

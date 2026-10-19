@@ -1,28 +1,27 @@
 ---
 import { Image } from "astro:assets";
 import EnquiryLink from "./EnquiryLink.astro";
+import { navigationHref, type WebsiteSettings } from "../lib/homepage";
 
-const links = [
-    { label: "Work", href: "#work" },
-    { label: "Why Malta", href: "#why-malta" },
-    { label: "Services", href: "#services" },
-    { label: "About", href: "https://rockproductionsmalta.com/aboutus.html" },
-];
+interface Props { settings: WebsiteSettings }
+const { settings } = Astro.props;
+const links = settings.mainNavigation.map(link => ({ label: link.label, href: navigationHref(link) }));
+const isCurrentPage = (href: string) => ["/work/", "/locations/", "/services/", "/incentives/", "/directors/", "/about/"].includes(href) && (Astro.url.pathname === href.slice(0, -1) || Astro.url.pathname.startsWith(href));
 ---
 
-<header id="top" class="site-header">
+<header id="top" class="site-header" transition:name="site-header" transition:animate="none">
     <div class="masthead wrapper cluster">
-        <a class="brand cluster" href="#top" aria-label="Rock Productions home">
+        <a class="brand cluster" href="/" aria-label={`${settings.siteName} home`}>
             <span class="brand-logo">
-                <Image src="/images/rock-productions-logo.svg" width={776.248} height={310.7} alt="Rock Productions" loading="eager" />
+                <Image src="/images/rock-productions-logo.svg" width={776.248} height={310.7} alt={settings.siteName} loading="eager" />
             </span>
             <span class="brand-description">
-                FILM &amp; STILL PRODUCTION<br />MALTA · MEDITERRANEAN
+                {settings.tagline}<br />{settings.locationLabel}
             </span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
             <ul class="navigation-links cluster" role="list">
-                {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+                {links.map(({ label, href }) => <li><a href={href} aria-current={isCurrentPage(href) ? "page" : undefined}>{label}</a></li>)}
             </ul>
         </nav>
         <div class="desktop-enquiry"><EnquiryLink variant="navigation" /></div>
@@ -30,7 +29,7 @@ const links = [
             <summary>Menu <span aria-hidden="true">+</span></summary>
             <nav aria-label="Mobile navigation">
                 <ul class="mobile-links" role="list">
-                    {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+                    {links.map(({ label, href }) => <li><a href={href} aria-current={isCurrentPage(href) ? "page" : undefined}>{label}</a></li>)}
                     <li><EnquiryLink variant="navigation" /></li>
                 </ul>
             </nav>
@@ -39,9 +38,12 @@ const links = [
 </header>
 
 <script>
-    const menu = document.querySelector<HTMLDetailsElement>(".mobile-menu");
-    menu?.addEventListener("click", (event) => {
-        if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
+    // Delegate to the document so the handler survives ClientRouter DOM swaps.
+    document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const link = event.target.closest(".mobile-menu a");
+        const menu = link?.closest<HTMLDetailsElement>(".mobile-menu");
+        if (menu) {
             menu.open = false;
         }
     });
@@ -63,15 +65,18 @@ const links = [
 
     .brand {
         flex-wrap: nowrap;
+        max-inline-size: 100%;
         text-decoration: none;
     }
 
     .brand-logo {
         flex: none;
         inline-size: 9.75rem;
+        max-inline-size: 100%;
     }
 
     .brand-description {
+        text-transform: uppercase;
         inline-size: 11.75rem;
         padding-inline-start: var(--space-content);
         border-inline-start: 1px solid var(--color-border);
@@ -84,7 +89,7 @@ const links = [
 
     .navigation-links {
         justify-content: space-between;
-        inline-size: 22.125rem;
+        column-gap: var(--space-actions);
         padding: 0;
         list-style: none;
     }
@@ -107,7 +112,8 @@ const links = [
         padding-block: var(--space-xs);
     }
 
-    .navigation-links a:hover {
+    .navigation-links a:hover,
+    .navigation-links a[aria-current="page"] {
         color: var(--color-accent);
         text-decoration: underline;
     }
@@ -138,11 +144,11 @@ const links = [
         list-style: none;
     }
 
-    @media (width < 70rem) {
+    @media (width < 78rem) {
         .brand-description { display: none; }
     }
 
-    @media (width < 54rem) {
+    @media (width < 60rem) {
         .desktop-nav, .desktop-enquiry { display: none; }
         .mobile-menu { display: block; }
     }

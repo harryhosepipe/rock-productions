@@ -1,41 +1,22 @@
 ---
-const benefits = [
-    {
-        title: ["Great weather", "all year"],
-        detail: ["Summer highs 24–32°C", "Winter lows 12–14°C"],
-    },
-    {
-        title: ["World-class", "crew"],
-        detail: ["Experienced, professional", "and ready to roll."],
-    },
-    {
-        title: ["English", "& Maltese"],
-        detail: ["Two official languages.", "Easy communication on set."],
-    },
-    {
-        title: ["Filming", "incentives"],
-        detail: ["Production incentives", "& competitive prices."],
-    },
-];
+import TextLines from "./TextLines.astro";
+import type { HomePage } from "../lib/homepage";
+interface Props { content: HomePage["whyMalta"] }
+const { content } = Astro.props;
 ---
 
 <section id="why-malta" class="why-malta" aria-labelledby="why-malta-title">
     <div class="wrapper flow">
         <div class="malta-intro">
-            <div class="malta-heading flow">
-                <p class="label">02 / WHY MALTA?</p>
-                <h2 id="why-malta-title">GOOD REASONS.<br />GREAT PRODUCTIONS.</h2>
-            </div>
-            <p class="malta-description">
-                300 days of sunshine, an extraordinary filming track record and incredible locations.
-                The islands make production feel full of possibility.
-            </p>
+            <p class="label">{content.eyebrow}</p>
+            <h2 id="why-malta-title"><TextLines text={content.heading} /></h2>
+            <p class="malta-description"><TextLines text={content.introduction} /></p>
         </div>
         <ul class="benefits" role="list">
-            {benefits.map(({ title, detail }) => (
+            {content.benefits.map(({ title, detail }) => (
                 <li class="benefit flow">
-                    <h3>{title[0]}<br />{title[1]}</h3>
-                    <p>{detail[0]}<br />{detail[1]}</p>
+                    <h3><TextLines text={title} /></h3>
+                    <p><TextLines text={detail} /></p>
                 </li>
             ))}
         </ul>
@@ -56,11 +37,11 @@ const benefits = [
     .malta-intro {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-actions);
+        gap: var(--space-heading);
     }
 
-    .malta-heading {
-        --flow-space: var(--space-heading);
+    .malta-description {
+        margin-block-start: calc(var(--space-actions) - var(--space-heading));
     }
 
     .label {
@@ -102,9 +83,17 @@ const benefits = [
 
     @media (width >= 64rem) {
         .malta-intro {
-            grid-template-columns: minmax(0, 700fr) minmax(0, 548fr);
-            gap: var(--space-page);
+            grid-template-columns: fit-content(65%) minmax(0, 1fr);
+            column-gap: var(--space-page);
             min-block-size: 14rem;
+        }
+
+        .malta-intro > .label { grid-column: 1 / -1; }
+
+        .malta-description {
+            grid-column: 2;
+            grid-row: 2;
+            margin-block-start: 0;
         }
 
         .benefits {

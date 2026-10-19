@@ -1,24 +1,27 @@
 ---
 import { Image } from "astro:assets";
+import type { ContentLink } from "../lib/homepage";
 interface Props {
     variant?: "navigation" | "primary" | "on-gold";
+    link?: ContentLink;
 }
 
-const { variant = "primary" } = Astro.props;
+const { variant = "primary", link } = Astro.props;
 const isNavigation = variant === "navigation";
+if (!isNavigation && !link) throw new Error("Supply the published project enquiry link.");
 ---
 
 <a
     class="enquiry-link"
     data-variant={variant}
-    href={isNavigation ? "#contact" : "https://rockproductionsmalta.com/contactrock.html#budgetform"}
+    href={isNavigation ? "#contact" : link!.url}
 >
-    <span>{isNavigation ? "Let’s talk" : "START A PROJECT"}</span>
+    <span>{isNavigation ? "Let’s talk" : link!.label}</span>
     <span class="enquiry-arrow" aria-hidden="true">
         <Image
             src={isNavigation ? "/images/nav-arrow-up-right.svg" : variant === "on-gold" ? "/images/arrow-up-right-white.svg" : "/images/arrow-up-right.svg"}
-            width={isNavigation ? 18 : 20}
-            height={isNavigation ? 18 : 20}
+            width={isNavigation ? 16 : 20}
+            height={isNavigation ? 16 : 20}
             alt=""
         />
     </span>
@@ -61,7 +64,9 @@ const isNavigation = variant === "navigation";
     }
 
     .enquiry-link[data-variant="navigation"] {
-        inline-size: 9.75rem;
+        justify-content: flex-start;
+        gap: var(--space-2xs);
+        inline-size: auto;
         min-block-size: 2.75rem;
         padding: 0;
         color: var(--color-text);
@@ -73,8 +78,8 @@ const isNavigation = variant === "navigation";
     [data-variant="navigation"] .enquiry-arrow {
         display: grid;
         place-items: center;
-        inline-size: 2.75rem;
-        block-size: 2.75rem;
+        inline-size: 1.75rem;
+        block-size: 1.75rem;
         border-radius: 50%;
         background: var(--color-accent);
     }

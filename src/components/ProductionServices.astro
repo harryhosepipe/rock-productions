@@ -1,22 +1,20 @@
 ---
-const services = [
-    { title: "Plan & prepare", detail: "Pre-production, budgeting, locations & permits." },
-    { title: "Bring the right people", detail: "Experienced crew, casting & local production support." },
-    { title: "Make it happen", detail: "Equipment rental, art department & on-set coordination." },
-    { title: "Take care of the details", detail: "Travel, accommodation & post-production support." },
-];
+import TextLines from "./TextLines.astro";
+import type { HomePage } from "../lib/homepage";
+interface Props { content: HomePage["services"] }
+const { content } = Astro.props;
 ---
 
 <section id="services" class="services" aria-labelledby="services-title">
     <div class="services-layout wrapper">
         <div class="services-intro flow">
-            <p class="eyebrow label">05 / YOUR PEOPLE ON THE GROUND</p>
-            <h2 id="services-title" class="section-title">BIG ON IDEAS.<br />SOLID ON<br />DETAILS.</h2>
-            <p class="section-copy">20+ years of international production experience. One well-connected local team, with you from first brief to final wrap.</p>
-            <a class="text-link label" href="https://rockproductionsmalta.com/aboutus.html">MEET ROCK PRODUCTIONS <span aria-hidden="true">↗</span></a>
+            <p class="eyebrow label">{content.eyebrow}</p>
+            <h2 id="services-title" class="section-title"><TextLines text={content.heading} /></h2>
+            <p class="section-copy"><TextLines text={content.introduction} /></p>
+            <a class="text-link label" href={content.link.url}>{content.link.label} <span aria-hidden="true">↗</span></a>
         </div>
         <ol class="service-list">
-            {services.map(({ title, detail }, index) => (
+            {content.items.map(({ title, detail }, index) => (
                 <li>
                     <div class="service-heading"><span class="label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3></div>
                     <p class="section-copy">{detail}</p>

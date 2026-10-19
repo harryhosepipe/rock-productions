@@ -5,7 +5,13 @@ import { isDocumentEditor } from "../documentEditors";
 
 export function useWebsiteLink(path: string) {
   const { basePath } = useWorkspace();
-  const destination = isDocumentEditor(path) ? `/${path}/${path}` : `/website/${path}`;
+  const editorPath = path.startsWith("home-page/") ? "home-page" : path;
+  const destination =
+    path === "home-page/client-logos"
+      ? "/clients/clients"
+      : isDocumentEditor(editorPath)
+        ? `/${editorPath}/${editorPath}`
+        : `/website/${path}`;
   const href = `${basePath.replace(/\/$/, "")}${destination}`;
   return { href, ...useLink({ href }) };
 }

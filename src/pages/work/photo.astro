@@ -1,0 +1,8 @@
+---
+import WorkPage from "../../components/WorkPage.astro";
+import { getWorkPageData } from "../../lib/work";
+
+const data = await getWorkPageData();
+---
+
+<WorkPage {...data} category="photo" />

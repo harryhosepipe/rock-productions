@@ -68,6 +68,47 @@ The Astro read client is exported as `sanityClient` from `src/lib/sanity.ts`. It
 
 Studio is hosted separately at the owner's request to isolate the editing application from the public website. Editing requires Sanity authentication and project permissions. Published documents in the public dataset are readable through the Content API.
 
-No content has been migrated. The schema list in `studio/schemaTypes/index.ts` is intentionally empty until content modeling begins. The website still renders its existing local content; publishing in Studio will affect it only after queries are connected and the static site is rebuilt. `vp run validate` checks and builds both applications.
+The homepage, Work listing, individual project pages, Locations library, client logo strip, contact details, and shared website settings read published Sanity content when Astro builds. Other page editors are available in Studio but still need their frontend routes. `vp run validate` checks and builds both applications.
 
 See [the Studio README](studio/README.md) for editing and deployment details and [Sanity's deployment documentation](https://www.sanity.io/docs/studio/deployment) for hosted Studio behavior.
+
+## Managing projects
+
+Maintain campaigns in **Studio → Projects**. Each campaign has one document, reused by its detail page, portfolio cards, and homepage highlights.
+
+- **All projects · drag to reorder** controls the portfolio sequence. Use Space to pick up a focused drag handle, arrow keys to move it, Space to drop, or Escape to cancel. Ordering saves immediately, including on the published record; it appears on the website after the next build.
+- **Motion** and **Photo** are filtered editing views. A campaign can appear in both categories. Reorder the full portfolio in All projects.
+- Edit titles, stable URL names, production types, client references, descriptions, and credits under **Project details**. Add the cover, gallery, image descriptions, captions, credits, and Vimeo/YouTube links under **Images & films**. Gallery and film arrays retain their editorial order. Use distinct URL names for campaigns with the same title; `motion`, `photo`, and `index` are reserved.
+- Add an optional **Cover video** under Images & films for a muted, looping Work-page preview. Use a short MP4 (H.264 recommended) or WebM, up to 10 MB. Keep the cover image as the fallback. Preview playback pauses in list view, for hidden results, and outside the viewport; visitors can pause previews, and reduced motion uses still images. Publish, rebuild, and deploy to apply content changes.
+- Select and reorder homepage highlights separately under **Home page → Selected work**. This references project documents and does not change the full portfolio order.
+- Content edits save as drafts. Publish the campaign, then rebuild and deploy the website. No webhook or automatic deployment is configured. The local development server reads published content on navigation/reload; this is not a draft preview.
+
+The website generates `/work/<slug>/` for every published project with a title, URL name, and cover. One template handles photography, films, and mixed campaigns; adding a campaign requires no new source file. Original `.html` project paths emit static redirect documents pointing to the current slug. A production host can later replace those documents with HTTP redirects.
+
+Project code is organized around these files:
+
+- `studio/schemaTypes/project.ts`: editor fields, validation, and list previews.
+- `studio/editorStructure.ts`: project views and drag ordering.
+- `src/lib/projects.ts`: shared card projections, portfolio ordering, and full project query.
+- `src/lib/projectPaths.ts`: URL rules shared with Studio.
+- `src/pages/work/[slug].astro`: generates project routes and previous/next links.
+- `src/components/ProjectPage.astro` and `ProjectFilm.astro`: shared presentation.
+- `src/pages/work/[legacy].html.ts`: legacy project redirects.
+
+`studio/imports/projects.json` is the original migration snapshot, not an ongoing editing source. Imported photographs are stored in Sanity and rendered through Astro's `Image`; videos remain on Vimeo/YouTube. Existing `sourceUrl` and numeric `sortOrder` fields remain as hidden migration metadata.
+
+Ordering ranks were initialized from the existing portfolio sequence. For another dataset/import, preview missing ranks with `vp exec --filter @rock-productions/studio sanity exec scripts/seedProjectOrder.ts --with-user-token`; append `-- --apply` to fill them. The script preserves existing ranks and synchronizes missing ranks across published/draft counterparts, guarded by document revisions. It does not publish drafts or overwrite campaign content. New Studio projects receive a rank automatically at the end of the list.
+
+## Finding and managing locations
+
+`/locations/` renders all published location photographs from Sanity. The main menu and the homepage's Find your location link open this library. Page layout and introduction copy live in `src/pages/locations/index.astro`; photographs and searchable metadata are edited in **Studio → Locations**.
+
+- Use the eight location type filters individually or together. Selected types are alternatives (Coast **or** Towns); the search narrows that selection. Every search word must match a photograph's name, description, image description/caption, type label, or optional scouting keywords. Search ignores case, punctuation, accents, and the stroke in Maltese Ħ.
+- Search and type selection are stored in `q` and repeated `type` URL parameters, so a filtered view can be bookmarked or shared. Counts on the type filters reflect the current text search; photographs can belong to multiple types.
+- Open a photograph for a larger view, caption/description, credit, previous/next matching image, a copyable location link, and an enquiry email prefilled with that reference. Shared photograph links use the Sanity document ID in `location`, so renaming or reordering a record does not break its reference. Images are visual references; access, permits, and production arrangements are confirmed with the location team.
+- Non-matching photographs fade out before the remaining masonry cards move and resize. Animations use the browser's Web Animations API, cancel stale updates when filters change quickly, and respect reduced motion. Without JavaScript the full image library remains available as an ordinary responsive grid with full-size image links.
+- Add **Scouting keywords** in Studio for confirmed visual details that are useful in a brief, such as rooftop, limestone, modern, or period. Shared type labels live in `src/lib/locationCategories.ts` and are re-exported for Studio; they are not duplicated in a separate frontend taxonomy.
+
+The implementation is split into `src/lib/locations.ts` (published data query), `locationSearch.ts` (search and URL rules), `src/components/LocationGallery.astro` (semantic markup and styles), and `src/scripts/locationBrowser.ts` (masonry, animation, and viewer lifecycle). The custom element reconnects when navigating through Astro's ClientRouter and disconnects observers, listeners, timers, and animations when leaving the page.
+
+`studio/scripts/seedLocationsNavigation.ts` added the Locations page destination after Work in the existing Website settings menu. Its dry run is `vp exec --filter @rock-productions/studio sanity exec scripts/seedLocationsNavigation.ts --with-user-token`; add `-- --apply` only to apply missing changes. It is idempotent, preserves menu labels/keys and unrelated entries, updates existing published/draft settings independently, and guards writes with document revisions. No webhook or automatic deployment is configured.

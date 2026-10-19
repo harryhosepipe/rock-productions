@@ -1,31 +1,31 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import type { FeaturedProject } from "../lib/homepage";
+import { imageProps } from "../lib/images";
 
 interface Props {
-    title: string;
-    discipline: string;
-    image: ImageMetadata;
-    href: string;
+    project: FeaturedProject;
     featured?: boolean;
+    wide?: boolean;
+    loading?: "eager" | "lazy";
 }
 
-const { title, discipline, image, href, featured = false } = Astro.props;
+const { project, featured = false, wide = false, loading = "lazy" } = Astro.props;
 ---
 
-<a class="project-card" data-variant={featured ? "featured" : undefined} href={href}>
+<a class="project-card" data-variant={featured ? "featured" : wide ? "wide" : undefined} href={project.url}>
     <Image
-        src={image}
-        width={featured ? 776 : 504}
-        widths={[400, 800, 1200, 1600]}
-        sizes={featured ? "(min-width: 1024px) 54vw, 100vw" : "(min-width: 1024px) 35vw, 100vw"}
-        alt=""
-        loading="lazy"
+        {...imageProps(project.coverImage, wide ? 2400 : 1600, featured ? 776 / 668 : wide ? 16 / 9 : 504 / 280)}
+        widths={wide ? [400, 800, 1200, 1600, 2400] : [400, 800, 1200, 1600]}
+        sizes={wide ? "(min-width: 1440px) 1312px, 100vw" : featured ? "(min-width: 1024px) 54vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+        alt={project.coverImage.alt || project.title}
+        loading={loading}
+        fetchpriority={loading === "eager" ? "high" : undefined}
         decoding="async"
     />
     <div class="project-caption">
-        <h3>{title}</h3>
-        <span class="label">{discipline} <span aria-hidden="true">↗</span></span>
+        <h3>{project.title}</h3>
+        <span class="label">{project.format} <span aria-hidden="true">↗</span></span>
     </div>
 </a>
 
@@ -61,6 +61,7 @@ const { title, discipline, image, href, featured = false } = Astro.props;
     }
 
     .label {
+        text-transform: uppercase;
         flex: none;
         min-inline-size: 6.25rem;
     }
@@ -81,5 +82,7 @@ const { title, discipline, image, href, featured = false } = Astro.props;
     .project-card[data-variant="featured"] img {
         aspect-ratio: 776 / 668;
     }
+
+    .project-card[data-variant="wide"] img { aspect-ratio: 16 / 9; }
 
 </style>

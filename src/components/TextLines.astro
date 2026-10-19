@@ -1,0 +1,7 @@
+---
+interface Props {
+    text: string;
+}
+const { text } = Astro.props;
+---
+{text.split(/\r?\n/).map((line, index) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}

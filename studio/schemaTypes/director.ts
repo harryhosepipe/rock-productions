@@ -1,6 +1,7 @@
 import { PlayIcon } from "@sanity/icons/Play";
 import { UserIcon } from "@sanity/icons/User";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { isDirectorSlug } from "../../src/lib/directorPaths";
 
 export function validateVideoUrl(value: string | undefined) {
   if (!value) return true;
@@ -39,6 +40,24 @@ export const director = defineType({
       group: "profile",
       validation: (rule) =>
         rule.required().custom((value) => Boolean(value?.trim()) || "Add the director's name."),
+    }),
+    defineField({
+      name: "slug",
+      title: "URL name",
+      type: "slug",
+      group: "profile",
+      description:
+        "The last part of this director's website address. Keep it stable after publishing.",
+      options: { source: "name", maxLength: 96 },
+      validation: (rule) =>
+        rule
+          .required()
+          .custom(
+            (value) =>
+              !value?.current ||
+              isDirectorSlug(value.current) ||
+              "Use lowercase letters, numbers, and single hyphens.",
+          ),
     }),
     defineField({
       name: "nationality",

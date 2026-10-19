@@ -31,7 +31,8 @@ function EditorContent({
     <Flex direction="column" height="fill">
       <Card padding={3} tone="primary" borderBottom flex="none">
         <Text size={1}>
-          Studio only: changes save here. Publishing does not update the website yet.
+          Changes save as drafts. Published content appears on the website after its next build and
+          deployment.
         </Text>
       </Card>
       <Flex as="main" aria-label={`${editor?.title ?? "Website"} editor`} flex={1} overflow="auto">

@@ -1,46 +1,32 @@
 ---
 import ProjectCard from "./ProjectCard.astro";
-import emilioPucci from "../assets/images/work/emilio-pucci.jpg";
-import cocaCola from "../assets/images/work/coca-cola.jpg";
-import mossBros from "../assets/images/work/moss-bros.jpg";
+import TextLines from "./TextLines.astro";
+import { siteHref, type HomePage } from "../lib/homepage";
+
+interface Props { content: HomePage["work"] }
+const { content } = Astro.props;
+const [featured, ...moreProjects] = content.projects;
 ---
 
 <section id="work" class="selected-work" aria-labelledby="work-title">
     <div class="wrapper flow">
         <div class="work-intro">
             <div class="work-heading flow">
-                <p class="label">01 / SELECTED WORK</p>
-                <h2 id="work-title">MADE HERE.<br />SEEN EVERYWHERE.</h2>
+                <p class="label">{content.eyebrow}</p>
+                <h2 id="work-title"><TextLines text={content.heading} /></h2>
             </div>
             <div class="work-description flow">
-                <p>From global campaigns to great stories.<br />A few productions we helped bring to life.</p>
-                <a class="all-work label" href="https://rockproductionsmalta.com/work.html">
-                    EXPLORE ALL WORK <span aria-hidden="true">↗</span>
+                <p><TextLines text={content.introduction} /></p>
+                <a class="all-work label" href={siteHref(content.link.url)}>
+                    {content.link.label} <span aria-hidden="true">↗</span>
                 </a>
             </div>
         </div>
         <div class="work-grid">
-            <ProjectCard
-                title="Emilio Pucci — SS20"
-                discipline="STILLS & FILM"
-                image={emilioPucci}
-                href="https://rockproductionsmalta.com/work/emilio-pucci-ss20-campaign.html"
-                featured
-            />
-            <div class="more-work">
-                <ProjectCard
-                    title="Coca-Cola"
-                    discipline="STILLS"
-                    image={cocaCola}
-                    href="https://rockproductionsmalta.com/work/coca-cola-2.html"
-                />
-                <ProjectCard
-                    title="Moss Bros"
-                    discipline="STILLS"
-                    image={mossBros}
-                    href="https://rockproductionsmalta.com/work/moss-bros.html"
-                />
-            </div>
+            {featured && <ProjectCard project={featured} featured />}
+            {moreProjects.length > 0 && <div class="more-work">
+                {moreProjects.map(project => <ProjectCard project={project} />)}
+            </div>}
         </div>
     </div>
 </section>

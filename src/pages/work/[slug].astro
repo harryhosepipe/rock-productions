@@ -1,0 +1,36 @@
+---
+import ProjectPage from "../../components/ProjectPage.astro";
+import { getHomepageData } from "../../lib/homepage";
+import { getProjects } from "../../lib/projects";
+
+export async function getStaticPaths() {
+    const projects = await getProjects();
+    const site = await getHomepageData();
+    return projects.map((project, index) => ({
+        params: { slug: project.slug },
+        props: {
+            ...site,
+            project,
+            previous: projects[index - 1] ?? null,
+            next: projects[index + 1] ?? null,
+        },
+    }));
+}
+
+// Astro caches getStaticPaths() props between dev requests. Read published
+// content again here so Studio edits appear on reload without restarting dev.
+let page = Astro.props;
+if (import.meta.env.DEV) {
+    const [projects, site] = await Promise.all([getProjects(), getHomepageData()]);
+    const index = projects.findIndex(project => project.slug === Astro.params.slug);
+    if (index === -1) return new Response("Project not found", { status: 404 });
+    page = {
+        ...site,
+        project: projects[index]!,
+        previous: projects[index - 1] ?? null,
+        next: projects[index + 1] ?? null,
+    };
+}
+---
+
+<ProjectPage {...page} />

@@ -1,14 +1,18 @@
 ---
 import EnquiryLink from "./EnquiryLink.astro";
+import TextLines from "./TextLines.astro";
+import type { ContentLink, HomePage } from "../lib/homepage";
+interface Props { content: HomePage["contact"]; enquiryLink: ContentLink }
+const { content, enquiryLink } = Astro.props;
 ---
 
 <section id="contact" class="contact" aria-labelledby="contact-title">
     <div class="wrapper flow">
-        <p class="label">HAVE A SCRIPT, A SHOT LIST, OR JUST A BIG IDEA?</p>
-        <h2 id="contact-title">LET’S ROLL.</h2>
+        <p class="label">{content.eyebrow}</p>
+        <h2 id="contact-title"><TextLines text={content.heading} /></h2>
         <div class="contact-actions cluster">
-            <p>Tell us what you have in mind.<br />We’ll take it from here.</p>
-            <EnquiryLink variant="on-gold" />
+            <p><TextLines text={content.introduction} /></p>
+            <EnquiryLink variant="on-gold" link={enquiryLink} />
         </div>
     </div>
 </section>
