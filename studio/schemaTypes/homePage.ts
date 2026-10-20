@@ -1,5 +1,6 @@
 import { HomeIcon } from "@sanity/icons/Home";
 import { ALL_FIELDS_GROUP, defineArrayMember, defineField, defineType } from "sanity";
+import { locationCategoryImages } from "./locationCategoryImages";
 
 const textField = (name: string, title: string) =>
   defineField({
@@ -158,12 +159,16 @@ export const homePage = defineType({
       fields: [
         ...sectionFields(),
         linkField("link", "Locations link"),
+        locationCategoryImages,
         defineField({
           name: "featuredLocations",
-          title: "Featured photographs",
+          title: "Previous featured photographs",
           type: "array",
-          description:
-            "Choose up to two photographs from Locations. Edit the original photograph and image description in the Locations library.",
+          hidden: true,
+          readOnly: true,
+          deprecated: {
+            reason: "Replaced by Photograph for each category in the homepage carousel.",
+          },
           of: [
             defineArrayMember({
               name: "featuredLocation",
@@ -184,9 +189,11 @@ export const homePage = defineType({
               },
             }),
           ],
-          validation: (rule) => rule.required().min(1).max(2),
         }),
-        summaryList("categoryHighlights", "Location highlights", 3),
+        defineField({
+          ...summaryList("categoryHighlights", "Text highlights below the carousel", 3),
+          description: "The short headings and descriptions displayed beneath the photographs.",
+        }),
       ],
     }),
     defineField({

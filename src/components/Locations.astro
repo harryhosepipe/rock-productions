@@ -4,8 +4,12 @@ import TextLines from "./TextLines.astro";
 import type { HomePage } from "../lib/homepage";
 import { siteHref } from "../lib/homepage";
 import { imageProps } from "../lib/images";
-interface Props { content: HomePage["locations"] }
-const { content } = Astro.props;
+import type { LocationHighlight } from "../lib/locations";
+interface Props {
+    content: HomePage["locations"];
+    highlights: LocationHighlight[];
+}
+const { content, highlights } = Astro.props;
 ---
 
 <section id="locations" class="locations" aria-labelledby="locations-title">
@@ -20,14 +24,41 @@ const { content } = Astro.props;
                 <a class="text-link label" href={siteHref(content.link.url)}>{content.link.label} <span aria-hidden="true">↗</span></a>
             </div>
         </div>
-        <div class="location-images">
-            {content.featuredLocations.map(({ location, caption }, index) => (
-                <figure class="flow" data-variant={index === 1 ? "architecture" : undefined}>
-                    <Image {...imageProps(location.image, 1600, (index === 1 ? 496 : 792) / 384)} alt={location.image.alt || location.name} widths={[400, 800, 1200, 1600]} sizes={index === 1 ? "(min-width: 1024px) 35vw, 100vw" : "(min-width: 1024px) 55vw, 100vw"} loading="lazy" />
-                    <figcaption class="label">{caption}</figcaption>
-                </figure>
-            ))}
-        </div>
+        {highlights.length > 0 && <location-carousel role="region" aria-roledescription="carousel" aria-label="Explore location categories">
+            <div id="location-slides" class="location-viewport" tabindex="0" aria-label="Location photographs. Use left and right arrow keys to browse.">
+                <ul class="location-track" role="list">
+                    {highlights.map(({ title, value, location }) => (
+                        <li class="location-slide" data-category={title}>
+                            <a class="location-card" href={`/locations/?type=${value}#location-library`} aria-label={`Explore ${title.toLowerCase()}`} draggable="false">
+                                <figure class="flow">
+                                    <Image
+                                        {...imageProps(location.image, 1600, 3 / 2)}
+                                        alt={location.image.alt || location.name}
+                                        widths={[400, 800, 1200, 1600]}
+                                        sizes="(min-width: 1440px) 740px, (min-width: 960px) 55vw, 80vw"
+                                        loading="lazy"
+                                        decoding="async"
+                                        draggable="false"
+                                    />
+                                    <figcaption class="cluster">
+                                        <span>{title}</span>
+                                        <span aria-hidden="true">↗</span>
+                                    </figcaption>
+                                </figure>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <div class="carousel-controls cluster" hidden>
+                <p class="carousel-hint label"><span class="drag-hint">Drag</span><span class="swipe-hint">Swipe</span> to explore</p>
+                <div class="carousel-navigation cluster">
+                    <p class="carousel-count label" role="status" aria-atomic="true" data-carousel-count>1 / {highlights.length}</p>
+                    <button class="carousel-button" type="button" aria-label="Previous location category" aria-controls="location-slides" data-carousel-prev><span aria-hidden="true">←</span></button>
+                    <button class="carousel-button" type="button" aria-label="Next location category" aria-controls="location-slides" data-carousel-next><span aria-hidden="true">→</span></button>
+                </div>
+            </div>
+        </location-carousel>}
         <ul class="location-types" role="list">
             {content.categoryHighlights.map(({ title, detail }) => (
                 <li class="flow"><h3>{title}</h3><p class="label">{detail}</p></li>
@@ -35,6 +66,11 @@ const { content } = Astro.props;
         </ul>
     </div>
 </section>
+
+<script>
+    import { LocationCarousel } from "../scripts/locationCarousel";
+    if (!customElements.get("location-carousel")) customElements.define("location-carousel", LocationCarousel);
+</script>
 
 <style>
     .locations {
@@ -46,7 +82,6 @@ const { content } = Astro.props;
     }
 
     .location-intro,
-    .location-images,
     .location-types {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -55,17 +90,116 @@ const { content } = Astro.props;
 
     .location-heading { --flow-space: var(--space-heading); }
     .location-description { --flow-space: var(--space-content); }
-    .eyebrow, .text-link, h3 { color: var(--color-accent); }
+    .eyebrow, .text-link, .location-types h3 { color: var(--color-accent); }
     figure { --flow-space: var(--space-xs); }
-    figcaption { color: var(--color-text-muted); }
 
-    .location-images img {
+    location-carousel {
+        --location-slide-size: 85%;
+
+        display: block;
+    }
+
+    .location-viewport {
+        overflow-x: auto;
+        overscroll-behavior-x: none;
+        scroll-snap-type: x mandatory;
+    }
+
+    .location-track {
+        display: flex;
+        gap: var(--space-content);
+        padding: 0;
+        list-style: none;
+    }
+
+    .location-slide {
+        flex: 0 0 var(--location-slide-size);
+        min-inline-size: 0;
+        scroll-snap-align: start;
+    }
+
+    .location-card {
+        display: block;
+        text-decoration: none;
+    }
+
+    .location-card:focus-visible { outline-offset: -2px; }
+    .location-card:hover { text-decoration: none; }
+
+    .location-card img {
         inline-size: 100%;
-        aspect-ratio: 792 / 384;
+        aspect-ratio: 3 / 2;
         object-fit: cover;
     }
 
-    [data-variant="architecture"] img { aspect-ratio: 496 / 384; }
+    figcaption {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: var(--space-xs);
+        font-size: var(--step-1);
+        font-weight: 500;
+    }
+
+    .location-card:is(:hover, :focus-visible) figcaption { text-decoration: underline; }
+
+    .carousel-controls {
+        justify-content: space-between;
+        gap: var(--space-xs);
+        margin-block-start: var(--space-content);
+    }
+
+    .carousel-controls[hidden] { display: none; }
+    .carousel-hint, .carousel-count { color: var(--color-text-muted); }
+    .carousel-count { font-variant-numeric: tabular-nums; }
+    .carousel-navigation { --cluster-space: var(--space-xs); }
+
+    .carousel-button {
+        display: grid;
+        place-items: center;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        padding: 0;
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .carousel-button:is(:hover, :focus-visible) {
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    .carousel-button:disabled {
+        opacity: 0.4;
+        cursor: default;
+    }
+
+    .swipe-hint { display: none; }
+
+    [data-enhanced] .location-viewport {
+        overflow: hidden;
+        scroll-snap-type: none;
+        touch-action: pan-y pinch-zoom;
+        cursor: grab;
+    }
+
+    [data-enhanced] .location-track { user-select: none; }
+    [data-dragging] .location-viewport { cursor: grabbing; }
+
+    @media (pointer: coarse) {
+        .drag-hint { display: none; }
+        .swipe-hint { display: inline; }
+    }
+
+    @media (width >= 40rem) {
+        location-carousel { --location-slide-size: 65%; }
+    }
+
+    @media (width >= 60rem) {
+        location-carousel { --location-slide-size: 56%; }
+    }
 
     .location-types {
         padding: var(--space-caption) 0 0;
@@ -75,7 +209,7 @@ const { content } = Astro.props;
 
     .location-types li { --flow-space: var(--space-2xs); }
 
-    h3 {
+    .location-types h3 {
         font-size: var(--text-stat);
         line-height: 1.125;
     }
@@ -88,7 +222,6 @@ const { content } = Astro.props;
         }
 
         .location-description { padding-block-start: var(--space-caption); }
-        .location-images { grid-template-columns: minmax(0, 792fr) minmax(0, 496fr); }
 
         .location-types {
             grid-template-columns: repeat(3, minmax(0, 1fr));

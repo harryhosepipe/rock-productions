@@ -11,8 +11,12 @@ import ProductionServices from "../components/ProductionServices.astro";
 import Contact from "../components/Contact.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { getHomepageData } from "../lib/homepage";
+import { getLocationHighlights } from "../lib/locations";
 
-const { home, settings, contact } = await getHomepageData();
+const [{ home, settings, contact }, locationHighlights] = await Promise.all([
+    getHomepageData(),
+    getLocationHighlights(),
+]);
 ---
 
 <BaseLayout
@@ -30,7 +34,7 @@ const { home, settings, contact } = await getHomepageData();
         <SelectedWork content={home.work} />
         <WhyMalta content={home.whyMalta} />
         <MaltaMap content={home.map} />
-        <Locations content={home.locations} />
+        <Locations content={home.locations} highlights={locationHighlights} />
         <ProductionServices content={home.services} />
         <Contact content={home.contact} enquiryLink={home.enquiryLink} />
     </main>

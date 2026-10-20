@@ -122,6 +122,15 @@ const socialLinks = [
 
     .mobile-menu-fallback summary::-webkit-details-marker { display: none; }
 
+    .menu-toggle:focus-visible,
+    .menu-close:focus-visible,
+    .mobile-menu-fallback summary:focus-visible {
+        outline: none;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.25em;
+    }
+
     .fallback-navigation {
         position: absolute;
         inset-block-start: 100%;
@@ -228,7 +237,7 @@ const socialLinks = [
     }
 
     .menu-topline a:hover,
-    .menu-close:hover { text-decoration: underline; }
+    .menu-close:hover { text-decoration-line: underline; }
 
     .menu-links a:hover,
     .menu-links a:focus-visible,

@@ -127,6 +127,10 @@
 }
 
 /* Global styles */
+html {
+  overscroll-behavior: none;
+}
+
 body {
   color: var(--color-text);
   background: var(--color-background);

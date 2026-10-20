@@ -86,8 +86,8 @@ export const homePage: StudioSection = {
       icon: MarkerIcon,
       includes: [
         "Heading and introduction",
-        "Featured location images and captions",
-        "Location categories",
+        "One chosen photograph for each location category",
+        "Text highlights below the carousel",
       ],
     },
     {

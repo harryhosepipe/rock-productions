@@ -105,6 +105,8 @@ Ordering ranks were initialized from the existing portfolio sequence. For anothe
 
 `/locations/` renders all published location photographs from Sanity. The main menu and the homepage's Find your location link open this library. Page layout and introduction copy live in `src/pages/locations/index.astro`; photographs and searchable metadata are edited in **Studio → Locations**.
 
+The homepage displays one photograph per category in a looping swipe/drag carousel. Choose these photographs in **Studio → Home page → Featured locations → Photograph for each category**. Empty or unusable selections fall back to published photographs in the category, preferring distinct images. Publish the homepage changes and rebuild the website to update the live carousel.
+
 - Use the eight location type filters individually or together. Selected types are alternatives (Coast **or** Towns); the search narrows that selection. Every search word must match a photograph's name, description, image description/caption, type label, or optional scouting keywords. Search ignores case, punctuation, accents, and the stroke in Maltese Ħ.
 - Search and type selection are stored in `q` and repeated `type` URL parameters, so a filtered view can be bookmarked or shared. Counts on the type filters reflect the current text search; photographs can belong to multiple types.
 - Open a photograph for a larger view, caption/description, credit, previous/next matching image, a copyable location link, and an enquiry email prefilled with that reference. Shared photograph links use the Sanity document ID in `location`, so renaming or reordering a record does not break its reference. Images are visual references; access, permits, and production arrangements are confirmed with the location team.
