@@ -43,7 +43,7 @@ class WorkBrowser extends HTMLElement {
       let visible = 0;
       for (const { item, text } of searchableItems) {
         item.hidden = !words.every((word) => text.includes(word));
-        if (!item.hidden) item.dataset.position = String(visible++ % 8);
+        if (!item.hidden) visible++;
       }
       count.textContent = `${visible} ${visible === 1 ? "PRODUCTION" : "PRODUCTIONS"}`;
       empty.hidden = visible > 0 || items.length === 0;
@@ -82,10 +82,10 @@ class WorkBrowser extends HTMLElement {
     };
 
     restore();
-    syncVideos = setupWorkCoverVideos(this, signal);
     this.querySelectorAll<HTMLElement>("[data-enhanced]").forEach((control) => {
       control.hidden = false;
     });
+    syncVideos = setupWorkCoverVideos(this, signal);
     search.addEventListener(
       "input",
       () => {

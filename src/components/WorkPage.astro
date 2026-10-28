@@ -26,35 +26,42 @@ const title = category === "all"
     <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
         <section class="work-opening page-opening" aria-labelledby="work-page-title">
-            <div class="wrapper">
-                <h1 id="work-page-title" class="page-heading"><TextLines text={content.heading} /></h1>
+            <div class="work-intro wrapper">
+                <div class="work-heading flow">
+                    <p class="label">{content.eyebrow}</p>
+                    <h1 id="work-page-title" class="page-heading"><TextLines text={content.heading} /></h1>
+                </div>
+                <p class="work-introduction section-copy">{content.introduction}</p>
             </div>
         </section>
         <section id="projects" class="portfolio" aria-labelledby="portfolio-title">
             <work-browser class="wrapper" data-view="gallery">
                 <h2 id="portfolio-title" class="visually-hidden">The portfolio</h2>
-                <div class="portfolio-tools" data-enhanced hidden>
-                    <button class="view-toggle" type="button" aria-pressed="false" aria-controls="portfolio-projects">
-                        <span class="view-icon" aria-hidden="true">☷</span>
-                        <span data-view-label>View list</span>
-                    </button>
-                    <label class="portfolio-search">
-                        <span aria-hidden="true">⌕</span>
-                        <span class="visually-hidden">Search projects</span>
-                        <input type="search" placeholder="Search projects" autocomplete="off" aria-controls="portfolio-projects" />
-                    </label>
-                    {visibleProjects.some(project => project.coverVideo?.url) && <button class="view-toggle" type="button" data-video-toggle aria-controls="portfolio-projects">Pause previews</button>}
+                <div class="portfolio-toolbar">
+                    <nav class="portfolio-filters cluster" aria-label="Filter projects by category">
+                        {categories.map(({ value, label, href }) => (
+                            <a href={href} aria-current={category === value ? "page" : undefined}>{label}</a>
+                        ))}
+                    </nav>
+                    <div class="portfolio-tools" data-enhanced hidden>
+                        <label class="portfolio-search">
+                            <span class="visually-hidden">Search projects</span>
+                            <input type="search" placeholder="Search projects…" autocomplete="off" aria-controls="portfolio-projects" />
+                        </label>
+                        <button class="view-toggle" type="button" aria-pressed="false" aria-controls="portfolio-projects">
+                            <span class="view-icon" aria-hidden="true">☷</span>
+                            <span data-view-label>View list</span>
+                        </button>
+                    </div>
                 </div>
-                <nav class="portfolio-filters cluster" aria-label="Filter projects by category">
-                    {categories.map(({ value, label, href }) => (
-                        <a href={href} aria-current={category === value ? "page" : undefined}>{label}</a>
-                    ))}
-                </nav>
-                <p class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-count>{visibleProjects.length} {visibleProjects.length === 1 ? "PRODUCTION" : "PRODUCTIONS"}</p>
+                <div class="portfolio-summary cluster">
+                    <p class="label" role="status" aria-live="polite" aria-atomic="true" data-count>{visibleProjects.length} {visibleProjects.length === 1 ? "PRODUCTION" : "PRODUCTIONS"}</p>
+                    {visibleProjects.some(project => project.coverVideo?.url) && <button class="preview-toggle" type="button" data-enhanced hidden data-video-toggle aria-controls="portfolio-projects">Pause previews</button>}
+                </div>
                 {visibleProjects.length > 0 ? (
                     <ul id="portfolio-projects" class="portfolio-grid" role="list">
                         {visibleProjects.map((project, index) => (
-                            <li data-project data-position={index % 8} data-search={`${project.title} ${project.format || ""} ${project.categories?.join(" ") || ""}`}>
+                            <li data-project data-search={`${project.title} ${project.format || ""} ${project.categories?.join(" ") || ""}`}>
                                 <WorkProjectCard project={project} index={index} />
                             </li>
                         ))}
@@ -88,16 +95,35 @@ const title = category === "all"
     }
 
     .portfolio {
-        padding-block: var(--space-s) var(--space-section);
+        padding-block: 0 var(--space-section);
     }
+
+    .work-intro {
+        display: grid;
+        align-items: end;
+        gap: var(--space-content) var(--space-page);
+    }
+
+    .work-heading { --flow-space: var(--space-heading); }
+
+    .work-heading .label { color: var(--color-text-muted); }
+
+    .work-introduction { max-inline-size: 42ch; }
 
     work-browser { display: block; }
 
+    .portfolio-toolbar,
     .portfolio-tools {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--space-s);
-        margin-block-end: var(--space-s);
+        align-items: center;
+        gap: var(--space-xs) var(--space-content);
+    }
+
+    .portfolio-toolbar {
+        justify-content: space-between;
+        padding-block: var(--space-s);
+        border-block: 1px solid var(--color-border);
     }
 
     .view-toggle,
@@ -105,10 +131,9 @@ const title = category === "all"
         display: inline-flex;
         align-items: center;
         gap: var(--space-xs);
-        min-block-size: 3rem;
+        min-block-size: 2.75rem;
         padding: var(--space-2xs) var(--space-s);
         border: 1px solid var(--color-border);
-        border-radius: var(--space-2xs);
         font-size: var(--text-navigation);
     }
 
@@ -123,7 +148,7 @@ const title = category === "all"
     .view-icon { color: var(--color-accent); }
 
     .portfolio-search {
-        flex: 0 1 22rem;
+        flex: 1 1 12rem;
         min-inline-size: 0;
         color: var(--color-text-muted);
     }
@@ -142,9 +167,7 @@ const title = category === "all"
     .portfolio-search input::placeholder { color: var(--color-text-muted); }
 
     .portfolio-filters {
-        --cluster-space: var(--space-content);
-
-        margin-block-end: var(--space-section);
+        --cluster-space: var(--space-s-m);
     }
 
     .portfolio-filters a {
@@ -154,17 +177,40 @@ const title = category === "all"
         font-size: var(--text-navigation);
         font-weight: 500;
         text-decoration: none;
-        text-transform: uppercase;
     }
 
     .portfolio-filters a[aria-current="page"],
     .portfolio-filters a:hover { color: var(--color-accent); }
 
+    .portfolio-filters a[aria-current="page"] {
+        text-decoration: underline;
+        text-underline-offset: var(--space-2xs);
+    }
+
+    .portfolio-summary {
+        justify-content: space-between;
+        min-block-size: var(--space-2xl);
+        padding-block: var(--space-xs);
+        color: var(--color-text-muted);
+    }
+
+    .preview-toggle {
+        min-block-size: 2.75rem;
+        padding: 0;
+        border: 0;
+        color: inherit;
+        background: transparent;
+        font-size: var(--text-label);
+        cursor: pointer;
+    }
+
+    .preview-toggle:hover { text-decoration: underline; }
+
     .portfolio-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         align-items: start;
-        gap: var(--space-section) var(--space-content);
+        gap: var(--space-l-xl) var(--space-content);
         padding: 0;
         list-style: none;
     }
@@ -186,7 +232,6 @@ const title = category === "all"
     }
 
     [data-view="list"] [data-project] {
-        grid-column: 1 / -1;
         padding-block: var(--space-s);
         border-block-end: 1px solid var(--color-border);
     }
@@ -203,14 +248,11 @@ const title = category === "all"
     [hidden] { display: none; }
 
     @media (width >= 48rem) {
-        .portfolio-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-        [data-position="0"] { grid-column: 1 / -1; }
-        [data-position="1"] { grid-column: 4 / -1; }
-        [data-position="2"] { grid-column: 1 / span 7; }
-        [data-position="3"] { grid-column: 8 / -1; }
-        [data-position="4"] { grid-column: 1 / span 9; }
-        [data-position="5"] { grid-column: 3 / span 5; }
-        [data-position="6"] { grid-column: 8 / -1; }
-        [data-position="7"] { grid-column: 6 / -1; }
+        .work-intro { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+        .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (width < 48rem) {
+        .portfolio-tools { flex: 1 1 100%; }
     }
 </style>

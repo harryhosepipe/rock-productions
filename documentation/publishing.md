@@ -31,6 +31,20 @@ A build lock can be retried after 30 minutes if its callbacks never arrive. A re
 
 The service is deployed separately so rebuilding `main` cannot replace its endpoints with an older website release. Git pushes can still trigger ordinary Vercel code deployments; manual control applies to content-driven rebuilds. A separate code deployment may include pending published content, so the panel can conservatively list it until the next successful manual rebuild.
 
+### Skip Studio-only website builds
+
+The website project's **Ignored Build Step** is configured through Vercel CLI to compare the current checkout with `VERCEL_GIT_PREVIOUS_SHA`, excluding `studio/`. Studio-only changes skip the website build; website files and shared root configuration or dependency changes still build. Missing Git history or a missing previous deployment allows the build to continue.
+
+The command first checks the public Sanity publishing state. An active manual rebuild always proceeds, even when only Studio files changed or the Git commit is unchanged. If that state cannot be read, the build also proceeds. This preserves **Website updates → Rebuild website** without exposing any deployment credentials.
+
+Current project setting:
+
+```sh
+curl -fsS --max-time 10 https://youin7wv.api.sanity.io/v1/data/doc/production/websiteDeploymentState | grep -Eq '"active":[[:space:]]*null' && git diff --quiet "$VERCEL_GIT_PREVIOUS_SHA" HEAD -- . ":!studio"
+```
+
+Vercel skips a build only when this command exits with `0`; any nonzero exit continues the build. To disable the rule, reset the website project's Ignored Build Step to Automatic. For a dashboard redeploy without an active Studio rebuild request, uncheck **Use project's Ignore Build Step** when a forced rebuild is intended.
+
 ## Credentials and operational records
 
 The publishing service’s production environment contains `SANITY_WRITE_TOKEN`, `SANITY_WEBHOOK_SECRET`, `VERCEL_DEPLOY_HOOK`, `VERCEL_DEPLOY_HOOK_ID`, and `VERCEL_WEBHOOK_SECRET`. Store these only in Vercel’s sensitive environment variables and the corresponding webhook settings. No personal Vercel API token is needed at runtime. The dedicated Sanity token is project-scoped with the Editor role and is labelled **Rock Productions website publishing service**. Revoke it when retiring the service.
