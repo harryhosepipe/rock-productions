@@ -1,6 +1,12 @@
 import { evaluate, parse } from "groq-js";
 import { expect, test } from "vite-plus/test";
-import { HOMEPAGE_QUERY, navigationHref, siteHref, type HomePage } from "./homepage";
+import {
+  HOMEPAGE_QUERY,
+  navigationHref,
+  siteHref,
+  type HomePage,
+  type WebsiteSettings,
+} from "./homepage";
 
 const image = { alt: "A campaign photograph", asset: { _type: "reference", _ref: "photo" } };
 const dataset = [
@@ -81,6 +87,35 @@ test("keeps location captions attached to their photographs and omits unresolved
     },
   ]);
   expect(home.locations.featuredLocations).toHaveLength(1);
+});
+
+test("resolves the shared published website logo and its intrinsic dimensions", async () => {
+  const result = await evaluate(parse(HOMEPAGE_QUERY), {
+    dataset: [
+      ...dataset,
+      { _id: "websiteSettings", _type: "websiteSettings", logo: image },
+      {
+        _id: "drafts.websiteSettings",
+        _type: "websiteSettings",
+        logo: { asset: { _ref: "unpublished-logo" } },
+      },
+    ],
+  });
+  const { settings } = (await result.get()) as { settings: WebsiteSettings };
+  expect(settings.logo?.asset).toEqual({
+    _id: "photo",
+    url: "https://cdn.sanity.io/images/youin7wv/production/photo.jpg",
+    width: 1200,
+    height: 800,
+  });
+});
+
+test("allows existing website settings without a logo to use the original artwork", async () => {
+  const result = await evaluate(parse(HOMEPAGE_QUERY), {
+    dataset: [...dataset, { _id: "websiteSettings", _type: "websiteSettings" }],
+  });
+  const { settings } = (await result.get()) as { settings: WebsiteSettings };
+  expect(settings.logo).toBeNull();
 });
 
 test("keeps existing About menu and service links on the new site", () => {

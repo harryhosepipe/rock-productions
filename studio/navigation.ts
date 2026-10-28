@@ -210,10 +210,10 @@ export const settings: StudioSection[] = [
   {
     id: "website-settings",
     title: "Website settings",
-    description: "The shared details that help visitors find their way around.",
+    description: "Your website logo, identity, menus, and sharing information.",
     icon: CogIcon,
     includes: [
-      "Website name",
+      "Website name and logo",
       "Navigation and footer links",
       "Default search and sharing information",
     ],

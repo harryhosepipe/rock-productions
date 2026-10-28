@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import SiteLogo from "./SiteLogo.astro";
 import MobileMenu from "./MobileMenu.astro";
 import { navigationHref, type ContactDetails, type WebsiteSettings } from "../lib/homepage";
 
@@ -13,7 +13,7 @@ const isCurrentPage = (href: string) => ["/work/", "/locations/", "/services/", 
     <div class="masthead wrapper cluster">
         <a class="brand cluster" href="/" aria-label={`${settings.siteName} home`}>
             <span class="brand-logo">
-                <Image src="/images/rock-productions-logo.svg" width={776.248} height={310.7} alt={settings.siteName} loading="eager" />
+                <SiteLogo logo={settings.logo} siteName={settings.siteName} loading="eager" />
             </span>
             <span class="brand-description">
                 {settings.tagline}<br />{settings.locationLabel}

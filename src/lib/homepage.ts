@@ -56,6 +56,7 @@ export interface NavigationLink {
 
 export interface WebsiteSettings {
   siteName: string;
+  logo: SanityImage | null;
   tagline: string | null;
   locationLabel: string | null;
   copyrightHolder: string;
@@ -100,6 +101,7 @@ export const HOMEPAGE_QUERY = defineQuery(`{
   },
   "settings": *[_id == "websiteSettings" && _type == "websiteSettings"][0] {
     siteName, tagline, locationLabel, copyrightHolder, defaultTitle, defaultDescription,
+    logo{${imageFields}},
     mainNavigation[]{label, destinationType, page, section, externalUrl},
     footerNavigation[]{label, destinationType, page, section, externalUrl},
     sharingImage{${imageFields}}

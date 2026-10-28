@@ -16,8 +16,11 @@ const { content } = Astro.props;
         <ol class="service-list">
             {content.items.map(({ title, detail }, index) => (
                 <li>
-                    <div class="service-heading"><span class="label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3></div>
-                    <p class="section-copy">{detail}</p>
+                    <span class="service-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    <div class="service-copy flow">
+                        <h3>{title}</h3>
+                        <p class="section-copy">{detail}</p>
+                    </div>
                 </li>
             ))}
         </ol>
@@ -41,7 +44,7 @@ const { content } = Astro.props;
     }
 
     .services-intro { --flow-space: var(--space-m); }
-    .eyebrow, .service-heading .label { color: var(--color-surface-accent); }
+    .eyebrow, .service-number { color: var(--color-surface-accent); }
     .text-link:focus-visible { outline-color: currentcolor; }
 
     .service-list {
@@ -52,17 +55,25 @@ const { content } = Astro.props;
     }
 
     .service-list li {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-s);
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: baseline;
+        gap: var(--space-m);
         padding-block-end: var(--space-s);
         border-block-end: 1px solid var(--color-surface-border);
     }
 
-    .service-heading {
-        display: grid;
-        grid-template-columns: 2rem minmax(0, 1fr);
-        gap: var(--space-content);
+    .service-number {
+        font-size: var(--step-3);
+        font-weight: 700;
+        font-variant-numeric: lining-nums tabular-nums;
+        line-height: 1;
+    }
+
+    .service-copy {
+        --flow-space: var(--space-2xs);
+
+        min-inline-size: 0;
     }
 
     h3 {
