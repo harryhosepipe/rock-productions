@@ -214,7 +214,12 @@ export class LocationBrowser extends HTMLElement {
         tile,
         height: Math.ceil(tile.firstElementChild!.getBoundingClientRect().height + gap),
       }));
-    for (const { tile, height } of sizes) tile.style.gridRowEnd = `span ${Math.max(1, height)}`;
+    // Keep long galleries below Firefox's 10,000-track limit, even in one column.
+    const totalHeight = sizes.reduce((sum, { height }) => sum + height, 0);
+    const rowSize = Math.max(1, Math.ceil(totalHeight / 5000));
+    this.grid.style.setProperty("--location-row-size", `${rowSize}px`);
+    for (const { tile, height } of sizes)
+      tile.style.gridRowEnd = `span ${Math.max(1, Math.ceil(height / rowSize))}`;
   }
 
   private async applyFilters(animated: boolean, updateUrl = true) {

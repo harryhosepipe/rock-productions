@@ -234,7 +234,7 @@ const searchData = locations.map(({ image, ...location }) => ({
     }
 
     [data-enhanced] .locations-grid {
-        grid-auto-rows: 1px;
+        grid-auto-rows: var(--location-row-size, 1px);
         row-gap: 0;
     }
     .location-tile { min-inline-size: 0; }
