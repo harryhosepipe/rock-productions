@@ -8,6 +8,7 @@ const { content, enquiryLink } = Astro.props;
 
 <section id="contact" class="contact" aria-labelledby="contact-title">
     <div class="wrapper flow">
+        {content.eyebrow?.trim() && <p class="label"><TextLines text={content.eyebrow} /></p>}
         <h2 id="contact-title"><TextLines text={content.heading} /></h2>
         <div class="contact-actions cluster">
             <p><TextLines text={content.introduction} /></p>
