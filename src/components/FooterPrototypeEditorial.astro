@@ -1,0 +1,103 @@
+---
+// THROWAWAY / A: quiet editorial colophon.
+import { Image } from "astro:assets";
+import { navigationHref, type ContactDetails, type WebsiteSettings } from "../lib/homepage";
+import TextLines from "./TextLines.astro";
+interface Props {
+    settings: WebsiteSettings; contact: ContactDetails; phones: string[];
+    socials: { label: string; url: string }[]; address: string;
+}
+const { settings, contact, phones, socials, address } = Astro.props;
+---
+
+<footer class="editorial-footer">
+    <div class="wrapper flow">
+        <div class="editorial-opening">
+            <div class="flow">
+                <p class="label">FILM & STILL PRODUCTION · MALTA</p>
+                <h2>Your crew.<br />Our island.</h2>
+            </div>
+            <div class="editorial-contact flow">
+                <p class="label">LET’S MAKE SOMETHING GOOD.</p>
+                <a class="editorial-email" href={`mailto:${contact.email}`}>{contact.email.split("@")[0]}@<wbr />{contact.email.split("@").slice(1).join("@")} <span aria-hidden="true">↗</span></a>
+                <div class="cluster editorial-phones">{phones.map(phone => <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>)}</div>
+            </div>
+        </div>
+        <div class="editorial-directory">
+            <a class="editorial-brand" href="/" aria-label={`${settings.siteName} home`}><Image src="/images/rock-productions-logo.svg" width={776.248} height={310.7} alt={settings.siteName} /></a>
+            {address && <address><TextLines text={address} /></address>}
+            {socials.length > 0 && <nav class="cluster editorial-socials" aria-label="Social media">{socials.map(link => <a href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>)}</nav>}
+        </div>
+        <div class="editorial-colophon cluster label">
+            <p>© {settings.copyrightHolder}</p>
+            {!!settings.footerNavigation?.length && <nav class="cluster" aria-label="Footer navigation">{settings.footerNavigation.map(link => <a href={navigationHref(link)}>{link.label}</a>)}</nav>}
+            <a class="text-link" href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .editorial-footer {
+        --flow-space: var(--space-xl-2xl);
+
+        padding-block: var(--space-2xl-3xl) var(--space-m);
+    }
+
+    .editorial-opening {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+        align-items: end;
+        gap: var(--space-xl);
+    }
+
+    .editorial-opening .flow { --flow-space: var(--space-m); }
+    .label { color: var(--color-text-muted); }
+    h2 { font-size: var(--text-section); }
+    a { text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .editorial-email {
+        display: block;
+        font-size: var(--step-1);
+        letter-spacing: -0.035em;
+        overflow-wrap: anywhere;
+    }
+
+    .editorial-email span { color: var(--color-accent); }
+    .editorial-phones { --cluster-space: var(--space-s-m); }
+
+    .editorial-directory {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-l);
+        padding-block: var(--space-xl);
+        border-block: 1px solid var(--color-border);
+        font-size: var(--step--1);
+    }
+
+    .editorial-brand { inline-size: 9rem; }
+
+    address {
+        color: var(--color-text-muted);
+        font-style: normal;
+    }
+    .editorial-socials { --cluster-space: var(--space-s); }
+
+    .editorial-colophon {
+        justify-content: space-between;
+        text-transform: uppercase;
+    }
+
+    .editorial-phones a, .editorial-directory a:not(.editorial-brand) {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+        gap: var(--space-3xs);
+    }
+
+    @media (width >= 48rem) {
+        .editorial-email { font-size: var(--step-2); }
+    }
+</style>

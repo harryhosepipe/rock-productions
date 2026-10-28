@@ -1,0 +1,109 @@
+---
+// THROWAWAY / B: studio stationery and a useful directory.
+import { Image } from "astro:assets";
+import { navigationHref, type ContactDetails, type WebsiteSettings } from "../lib/homepage";
+import TextLines from "./TextLines.astro";
+interface Props {
+    settings: WebsiteSettings; contact: ContactDetails; phones: string[];
+    socials: { label: string; url: string }[]; address: string;
+}
+const { settings, contact, phones, socials, address } = Astro.props;
+---
+
+<footer class="stationery-footer">
+    <div class="wrapper flow">
+        <div class="stationery-layout">
+            <div class="stationery-identity flow">
+                <a class="stationery-stamp" href="/" aria-label={`${settings.siteName} home`}><Image src="/images/rock-productions-logo.svg" width={776.248} height={310.7} alt={settings.siteName} /></a>
+                <h2>A small island.<br />A world of possibility.</h2>
+                <p class="label">YOUR PRODUCTION PARTNER IN MALTA.</p>
+            </div>
+            <div class="stationery-directory">
+                <div class="stationery-contact flow">
+                    <p class="label">01 / GET IN TOUCH</p>
+                    <a class="stationery-email" href={`mailto:${contact.email}`}>{contact.email.split("@")[0]}@<wbr />{contact.email.split("@").slice(1).join("@")} <span aria-hidden="true">↗</span></a>
+                    <div class="flow stationery-phones">{phones.map(phone => <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>)}</div>
+                </div>
+                {address && <div class="flow"><p class="label">02 / FIND US</p><address><TextLines text={address} /></address></div>}
+                {socials.length > 0 && <div class="flow"><p class="label">03 / FOLLOW ALONG</p><nav class="flow stationery-socials" aria-label="Social media">{socials.map(link => <a href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>)}</nav></div>}
+            </div>
+        </div>
+        <div class="stationery-colophon cluster label">
+            <p>© {settings.copyrightHolder}</p>
+            {!!settings.footerNavigation?.length && <nav class="cluster" aria-label="Footer navigation">{settings.footerNavigation.map(link => <a href={navigationHref(link)}>{link.label}</a>)}</nav>}
+            <a class="text-link" href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .stationery-footer {
+        --flow-space: var(--space-2xl-3xl);
+
+        padding-block: var(--space-2xl-3xl) var(--space-m);
+        color: var(--color-on-surface);
+        background: var(--color-surface);
+    }
+
+    .stationery-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-2xl);
+    }
+
+    .stationery-identity { --flow-space: var(--space-l); }
+
+    .stationery-stamp {
+        display: block;
+        inline-size: 11rem;
+        max-inline-size: 100%;
+        padding: var(--space-m);
+        background: var(--color-background);
+    }
+
+    h2 {
+        font-size: var(--step-5);
+        line-height: 1;
+    }
+    a { text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    address { font-style: normal; }
+
+    .stationery-directory {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+        align-content: start;
+        gap: var(--space-xl) var(--space-l);
+    }
+
+    .stationery-directory .flow { --flow-space: var(--space-m); }
+    .stationery-contact { grid-column: 1 / -1; }
+
+    .stationery-email {
+        font-size: var(--step-1);
+        overflow-wrap: anywhere;
+    }
+    .stationery-directory .stationery-phones, .stationery-directory .stationery-socials { --flow-space: 0; }
+
+    .stationery-socials a, .stationery-phones a {
+        display: block;
+        min-block-size: 2.75rem;
+    }
+
+    .stationery-colophon {
+        justify-content: space-between;
+        padding-block-start: var(--space-m);
+        border-block-start: 1px solid var(--color-surface-border);
+        text-transform: uppercase;
+    }
+
+    .stationery-footer :focus-visible { outline-color: var(--color-on-surface); }
+
+    @media (width >= 48rem) {
+        .stationery-email { font-size: var(--step-2); }
+    }
+
+    @media (width >= 60rem) {
+        .stationery-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+</style>

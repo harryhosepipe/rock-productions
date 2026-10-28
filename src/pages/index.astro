@@ -10,6 +10,7 @@ import Locations from "../components/Locations.astro";
 import ProductionServices from "../components/ProductionServices.astro";
 import Contact from "../components/Contact.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import FooterPrototype from "../components/FooterPrototype.astro";
 import { getHomepageData } from "../lib/homepage";
 import { getLocationHighlights } from "../lib/locations";
 
@@ -38,5 +39,5 @@ const [{ home, settings, contact }, locationHighlights] = await Promise.all([
         <ProductionServices content={home.services} />
         <Contact content={home.contact} enquiryLink={home.enquiryLink} />
     </main>
-    <SiteFooter settings={settings} contact={contact} />
+    {import.meta.env.DEV ? <FooterPrototype settings={settings} contact={contact} /> : <SiteFooter settings={settings} contact={contact} />}
 </BaseLayout>

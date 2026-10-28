@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "prototype:footer": "astro dev --background --open /?variant=A#footer-prototype",
     "build": "astro build",
     "preview": "astro preview",
     "studio:dev": "vp run @rock-productions/studio#dev",

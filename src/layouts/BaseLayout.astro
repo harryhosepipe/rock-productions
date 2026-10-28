@@ -53,3 +53,18 @@ const socialImage = sharingImage?.asset ? imageProps(sharingImage, 1200, 1200 / 
         <slot />
     </body>
 </html>
+
+<script>
+    document.addEventListener("astro:before-swap", (event) => {
+        const toolbar = document.querySelector("vercel-live-feedback");
+        if (!toolbar) return;
+
+        // Vercel injects the toolbar at runtime, so incoming pages have no persist target.
+        const persistAttribute = "data-astro-transition-persist";
+        toolbar.setAttribute(persistAttribute, "vercel-toolbar");
+
+        const target = event.newDocument.createElement("div");
+        target.setAttribute(persistAttribute, "vercel-toolbar");
+        event.newDocument.body.append(target);
+    });
+</script>

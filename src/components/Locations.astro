@@ -107,7 +107,6 @@ const { content, highlights } = Astro.props;
 
     .location-track {
         display: flex;
-        gap: var(--space-content);
         padding: 0;
         list-style: none;
     }
@@ -115,6 +114,7 @@ const { content, highlights } = Astro.props;
     .location-slide {
         flex: 0 0 var(--location-slide-size);
         min-inline-size: 0;
+        margin-inline-end: var(--space-content);
         scroll-snap-align: start;
     }
 
