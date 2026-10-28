@@ -106,6 +106,44 @@ test("collapses multiple revisions and includes additions and removals", () => {
   ]);
 });
 
+test("lists the newest publications first, with alphabetical ties", () => {
+  const older = { ...document("client"), title: "A client" };
+  const newest = {
+    ...document("home", "new"),
+    updatedAt: "2026-10-28T09:36:35Z",
+  };
+  const added = { ...document("added"), title: "Z project" };
+  const unchanged = document("unchanged");
+
+  const changes = pendingChanges(
+    [document("home"), { ...older, revision: "old" }, unchanged],
+    [older, added, newest, unchanged],
+  );
+
+  expect(changes.map(({ id, kind }) => ({ id, kind }))).toEqual([
+    { id: "home", kind: "updated" },
+    { id: "client", kind: "updated" },
+    { id: "added", kind: "added" },
+  ]);
+});
+
+test("keeps removals alphabetical after publications because removal times are unknown", () => {
+  const removedA = {
+    ...document("removed-a"),
+    title: "A removed item",
+    updatedAt: "2026-10-28T09:36:35Z",
+  };
+  const removedZ = {
+    ...document("removed-z"),
+    title: "Z removed item",
+    updatedAt: "2026-10-29T09:36:35Z",
+  };
+
+  const changes = pendingChanges([removedZ, removedA], [document("added")]);
+
+  expect(changes.map(({ id }) => id)).toEqual(["added", "removed-a", "removed-z"]);
+});
+
 test("duplicate delivery and concurrent requests only trigger one deployment", async () => {
   const m = memory();
   m.request("one");

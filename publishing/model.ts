@@ -74,7 +74,16 @@ export function pendingChanges(previous: PublishedDocument[], current: Published
   for (const doc of previous) {
     if (!after.has(doc.id)) changes.push({ ...doc, kind: "removed" });
   }
-  return changes.sort((a, b) => documentTitle(a).localeCompare(documentTitle(b)));
+  return changes.sort((a, b) => {
+    // Removals only retain the previous publication time, not the time of removal.
+    if (a.kind === "removed" || b.kind === "removed") {
+      if (a.kind !== b.kind) return a.kind === "removed" ? 1 : -1;
+    } else {
+      const newestFirst = Date.parse(b.updatedAt) - Date.parse(a.updatedAt);
+      if (newestFirst) return newestFirst;
+    }
+    return documentTitle(a).localeCompare(documentTitle(b));
+  });
 }
 
 const labels: Record<string, string> = {

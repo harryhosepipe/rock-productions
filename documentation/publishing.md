@@ -2,7 +2,7 @@
 
 Clients publish documents normally, then open **Website updates** in the Studio’s left navigation and choose **Rebuild website**. Publishing, unpublishing, deleting published documents, and changing published portfolio ordering do not automatically rebuild the website. Drafts and release versions never appear in the updates list.
 
-The panel shows one row per changed document, including its name, content type, and latest publication time. Repeated publications of the same item become one row. Unpublished/deleted items retain their previous name. The button is disabled when there are no pending changes or a rebuild is already running. It shows progress, the last successful update time, a live website link, and retry guidance after failures.
+The panel shows one row per changed document, including its name, content type, and latest publication time, with the newest publications first and alphabetical ordering for matching times. Repeated publications of the same item become one row. Unpublished/deleted items retain their previous name and appear alphabetically after publications because their removal time is not recorded. The button is disabled when there are no pending changes or a rebuild is already running. It shows progress, the last successful website rebuild time, a live website link, and retry guidance after failures.
 
 ## How tracking works
 

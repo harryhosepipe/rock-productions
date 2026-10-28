@@ -224,7 +224,9 @@ export function WebsiteUpdates() {
                   <Text weight="semibold">Your website is up to date.</Text>
                 )}
                 {state?.lastSuccessfulAt && (
-                  <Text size={1}>Last updated: {dateLabel(state.lastSuccessfulAt)}</Text>
+                  <Text size={1}>
+                    Last successful website rebuild: {dateLabel(state.lastSuccessfulAt)}
+                  </Text>
                 )}
                 {error && (
                   <Text role="alert" size={1}>
