@@ -46,6 +46,15 @@ export const websiteSettings = defineType({
       validation: (rule) => rule.required().error("Add the name of your website."),
     }),
     defineField({
+      name: "logo",
+      title: "Website logo",
+      type: "image",
+      group: "identity",
+      description:
+        "Used in the navigation bar and footer on every page. Upload the complete logo as an SVG or transparent PNG, with artwork that is visible on a dark background. JPEG and WebP are also supported. Leave empty to keep the original Rock Productions logo. Publish, then choose Rebuild website in Website updates to put it live.",
+      options: { hotspot: false, accept: "image/svg+xml,image/png,image/jpeg,image/webp" },
+    }),
+    defineField({
       name: "tagline",
       title: "Short business description",
       type: "string",

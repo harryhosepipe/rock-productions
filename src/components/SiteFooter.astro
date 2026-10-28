@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import SiteLogo from "./SiteLogo.astro";
 import { navigationHref, type ContactDetails, type WebsiteSettings } from "../lib/homepage";
 import TextLines from "./TextLines.astro";
 
@@ -23,7 +23,7 @@ const addressLines = contact.address ? [
     <div class="wrapper flow">
         <div class="footer-details">
             <a class="footer-brand" href="/" aria-label={`${settings.siteName} home`}>
-                <Image src="/images/rock-productions-logo.svg" width={776.248} height={310.7} alt={settings.siteName} />
+                <SiteLogo logo={settings.logo} siteName={settings.siteName} />
             </a>
             <div class="footer-contact flow">
                 <p class="label">SAY HELLO</p>

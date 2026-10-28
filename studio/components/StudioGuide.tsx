@@ -114,7 +114,8 @@ function EditingGuide() {
       </Text>
       <Text as="p" size={2}>
         <strong>Contact details and Website settings</strong> hold information shared across the
-        website.
+        website. Change the logo used in the navigation bar and footer in Website settings → Website
+        identity → Website logo.
       </Text>
       <Card padding={4} radius={2} tone="primary" border>
         <Stack gap={3}>
