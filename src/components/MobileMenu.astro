@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import type { ContactDetails } from "../lib/homepage";
+import { safeHref, type ContactDetails } from "../lib/homepage";
 import instagramIcon from "../assets/images/social/instagram.svg";
 import facebookIcon from "../assets/images/social/facebook.svg";
 import xIcon from "../assets/images/social/x.svg";
@@ -16,7 +16,7 @@ const socialLinks = [
     { label: "Instagram", href: contact.instagramUrl, icon: instagramIcon },
     { label: "Facebook", href: contact.facebookUrl, icon: facebookIcon },
     { label: "X", href: contact.xUrl, icon: xIcon },
-].filter(link => Boolean(link.href));
+].filter(link => safeHref(link.href) !== "#");
 ---
 
 <div class="mobile-menu">

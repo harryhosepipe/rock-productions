@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { getHomepageData } from "../lib/homepage";
+import { pageSeo } from "../lib/seo";
+
+const { settings, contact } = await getHomepageData();
+const seo = {
+    ...pageSeo(settings, null, { name: "Page not found" }),
+    description: "This page could not be found.",
+    noindex: true,
+};
+---
+
+<BaseLayout seo={seo} siteName={settings.siteName}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader settings={settings} contact={contact} />
+    <main id="main" tabindex="-1">
+        <section class="not-found page-opening wrapper flow" aria-labelledby="not-found-title">
+            <p class="label">ERROR 404</p>
+            <h1 id="not-found-title" class="page-heading">PAGE NOT FOUND</h1>
+            <p class="section-copy">This page may have moved, or the address may be mistyped. Our work, locations, and contact details are a click away.</p>
+            <nav class="cluster" aria-label="Suggested pages">
+                <a class="text-link label" href="/">HOME <span aria-hidden="true">↗</span></a>
+                <a class="text-link label" href="/work/">OUR WORK <span aria-hidden="true">↗</span></a>
+                <a class="text-link label" href="/locations/">LOCATIONS <span aria-hidden="true">↗</span></a>
+                <a class="text-link label" href="/#contact">CONTACT US <span aria-hidden="true">↗</span></a>
+            </nav>
+        </section>
+    </main>
+    <SiteFooter settings={settings} contact={contact} />
+</BaseLayout>
+
+<style>
+    .not-found .section-copy { max-inline-size: 45ch; }
+</style>

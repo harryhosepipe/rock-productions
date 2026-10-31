@@ -1,4 +1,5 @@
 import type { Build, DeploymentState, PublishedDocument } from "./model.js";
+import { logError } from "./log.js";
 import { buildExpired, pendingChanges } from "./model.js";
 
 export interface BuildRequest {
@@ -27,10 +28,13 @@ export interface DeploymentEvent {
 
 export class RetryEvent extends Error {}
 
+/** Thrown by a deploy trigger only when Vercel definitely did not queue a deployment. */
+export class HookRejected extends Error {}
+
 export async function requestBuild(
   store: PublishingStore,
   id: string,
-  trigger: () => Promise<string>,
+  trigger: () => Promise<string | undefined>,
   now = new Date(),
 ) {
   const request = await store.request(id);
@@ -60,14 +64,22 @@ export async function requestBuild(
     if (rejection) await store.requestStatus(id, "skipped", rejection);
     return;
   }
-  // Persist the lock before calling Vercel. A retried webhook cannot start a second build.
-  await store.requestStatus(id, "accepted");
+  // The lock is already persisted, so a retried webhook cannot start a second build. The
+  // request status is informational; failing to record it must not strand the lock.
+  await store
+    .requestStatus(id, "accepted")
+    .catch((error) => logError("Could not mark the rebuild request accepted", error));
+  let jobId: string | undefined;
   try {
-    const jobId = await trigger();
-    await store.update((state) =>
-      state.active?.requestId === id ? { ...state, active: { ...state.active, jobId } } : state,
-    );
-  } catch {
+    jobId = await trigger();
+  } catch (error) {
+    if (!(error instanceof HookRejected)) {
+      // Vercel may still have queued the deployment. Keep the lock so its callbacks settle
+      // the build; an unconfirmed lock expires after BUILD_TIMEOUT_MS and can be retried.
+      logError("The deploy hook response could not be confirmed", error);
+      return;
+    }
+    logError("Vercel did not accept the rebuild", error);
     await store.update((state) => {
       if (state.active?.requestId !== id) return state;
       const failed: Build = {
@@ -80,7 +92,15 @@ export async function requestBuild(
       return { ...state, active: null, lastBuild: failed };
     });
     await store.requestStatus(id, "failed");
+    return;
   }
+  if (!jobId) return;
+  // Callbacks match the deploy hook rather than the job ID, so this record is informational.
+  await store
+    .update((state) =>
+      state.active?.requestId === id ? { ...state, active: { ...state.active, jobId } } : state,
+    )
+    .catch((error) => logError("Could not record the deployment job", error));
 }
 
 export async function deploymentEvent(

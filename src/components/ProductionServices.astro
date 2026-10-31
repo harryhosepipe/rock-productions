@@ -1,6 +1,6 @@
 ---
 import TextLines from "./TextLines.astro";
-import type { HomePage } from "../lib/homepage";
+import { safeHref, type HomePage } from "../lib/homepage";
 interface Props { content: HomePage["services"] }
 const { content } = Astro.props;
 ---
@@ -11,7 +11,7 @@ const { content } = Astro.props;
             <p class="eyebrow label">{content.eyebrow}</p>
             <h2 id="services-title" class="section-title"><TextLines text={content.heading} /></h2>
             <p class="section-copy"><TextLines text={content.introduction} /></p>
-            <a class="text-link label" href={content.link.url}>{content.link.label} <span aria-hidden="true">↗</span></a>
+            <a class="text-link label" href={safeHref(content.link.url)}>{content.link.label} <span aria-hidden="true">↗</span></a>
         </div>
         <ol class="service-list">
             {content.items.map(({ title, detail }, index) => (

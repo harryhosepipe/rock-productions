@@ -24,13 +24,25 @@ The default **Start here** tool introduces the Studio and links to common tasks.
 
 Navigation labels and stable URL IDs live in `navigation.ts`; `components/WebsiteTool.tsx` resolves the guide routes registered in `sanity.config.ts`. Guide destinations use `/website/<section>`, with home page sections at `/website/home-page/<section>`. Unknown destinations show a recovery link. Native editors are registered in `documentEditors.ts`; `editorStructure.ts` supplies the same sidebar destinations through Sanity's standard list and document panes, which support nested field editing. The bare `/contact-details` and `/website-settings` routes select their document automatically; `/clients` opens the client library. The former `/website/<editor>` guide URLs redirect to the editor. The native tool tabs are hidden to avoid duplicate navigation entries. Custom components use Sanity UI's existing theme and responsive primitives, without importing the Astro website styles or adding another token system.
 
+## Search & sharing
+
+Every page editor, project, and director has a **Search & sharing** tab built by `schemaTypes/seo.ts`. The **Locations page** and **Directors page** editors (`locationsPage` and `directorsPage` singletons) hold only these fields, because their content comes from the libraries. Field names are read by the website, so keep them stable:
+
+- `searchTitle` and `searchDescription`: optional. A live preview above the title shows the search result the website will produce, including automatic suggestions when a field is blank. Lengths over 60 and 160 characters are warnings, not publishing blocks.
+- `sharingImage`: optional, with a required description when an image is present and a 1200:630 crop preview.
+- `hideFromSearch`: adds `noindex` to the page and leaves it out of `/sitemap.xml`.
+
+Blank fields fall back in this order: the page's own name and copy (for example a project's description), then **Website settings → Search & sharing** defaults. Sharing images fall back to the project cover or director portrait, then the default sharing image, then the Home page's opening photograph. The rules live in `src/lib/searchText.ts`, which both the website and the Studio preview import. **Website settings → Hide the whole website from search engines** marks every page `noindex` and empties the sitemap, for example before launch.
+
+Canonical links, `og:url`, and the sitemap use Vercel's production domain (`VERCEL_PROJECT_PRODUCTION_URL`), which switches to a custom domain once one is attached; local builds use `rock-productions.vercel.app`.
+
 ## About
 
 Open **About** below Home page in the sidebar, from the Start here shortcut, or at `/about-page`. `/website/about-page` redirects to the same editor. The `aboutPage` singleton uses the fixed document ID `aboutPage` and the first-class singleton registry. The shared editor configuration prevents duplicate and delete actions. Native drafts, validation, and publishing work as for Services.
 
 - **About Rock**: page title and ordered embedded `aboutSection` objects. Each has a heading and plain-text body, with an optional image and section link. Separate paragraphs with a blank line. Images require descriptions when an asset is present, support crop/hotspot editing, and can link to an external website. Preserve complete logos and charts when cropping. The Malta section includes the contact invitation; Sustainability's logo links to Green the Bid.
 - **Behind the scenes**: gallery heading, introduction, and an ordered array of `behindScenesImage` images. Photographs require assets and image descriptions; captions are optional. Native controls support adding, removing, reordering, cropping, and hotspots. These images belong to this page and are not separate project documents.
-- **Search & sharing**: optional title, description, and sharing image overrides. Blank overrides should fall back to Website settings when frontend integration is added. Length guidance is a warning; uploaded images require descriptions.
+- **Search & sharing**: the shared search fields described in [Search & sharing](#search--sharing).
 
 `imports/about.json` captures the seven sections from <https://rockproductionsmalta.com/aboutus.html>, the IQ logo, full-size weather chart, Green the Bid logo and link, contact invitation, gallery heading/introduction, and all 30 original gallery photos in source order. It retains the original copy, including historical claims, and adds image descriptions after visual inspection. Original full-size gallery links are used instead of the cropped 600×400 thumbnails. The old site's shared header, footer, and social feeds remain outside the page model.
 
@@ -56,7 +68,7 @@ This is one `servicesPage` singleton, with fixed document ID `servicesPage`, reg
 
 - **Our approach**: page title, approach heading, and plain-text introduction. Separate paragraphs with a blank line.
 - **Our services**: heading, introduction, and an ordered array of embedded `serviceItem` objects, each with a required nonblank name. Open an item to rename it; use native drag, add, and remove controls to maintain the list. At least one service is required. These are not independent service documents.
-- **Search & sharing**: optional `searchTitle`, `searchDescription`, and `sharingImage`. Title/description lengths are warnings, not publishing blocks. An uploaded sharing image requires a description and supports crop/hotspot editing with a 1200:630 preview. The Astro frontend resolves blank overrides to `websiteSettings.defaultTitle`, `defaultDescription`, and `sharingImage`; use trim-aware fallback for text and check image assets. The `/services/` route renders these fields through the shared layout, and `/services.html` redirects to it.
+- **Search & sharing**: the shared search fields described in [Search & sharing](#search--sharing). The `/services/` route renders them through the shared layout, and `/services.html` redirects to it.
 
 The four home page service summaries remain separate editorial content under **Home page → Production services**, which is still a navigation preview. The header, footer, and contact information belong to their existing shared settings and are not duplicated in this page.
 
@@ -81,7 +93,7 @@ The importer validates the source and target project/dataset, rejects unexpected
 Open **Incentives** below Services in the sidebar, from Start here, or at `/incentives-page`. `/website/incentives-page` redirects to the same editor. The `incentivesPage` singleton has fixed document ID `incentivesPage`, uses the first-class singleton registry, and shares the existing protections against duplication and deletion.
 
 - **Incentives**: page title, heading, and a `body` Portable Text field with paragraphs, bold/italic emphasis, and HTTP/HTTPS link annotations. The body must contain nonblank text. Link destinations are required. The rebate, eligible expenditure, caps, unscripted TV information, and contact invitation remain editorial copy, so they can be updated together as schemes change.
-- **Search & sharing**: optional title, description, and sharing image overrides, with the same Website settings fallback conventions as About and Services. Length guidance is a warning; an uploaded image requires a description and supports crop/hotspot editing.
+- **Search & sharing**: the shared search fields described in [Search & sharing](#search--sharing).
 
 `imports/incentives.json` captures the heading, five paragraphs, six bold spans, and search title from <https://rockproductionsmalta.com/incentives.html>. The source page has no content images. Copy and paragraph order are retained, including the original nonbreaking spaces and typographic ligatures. Its contact link incorrectly targets Rock Productions Sicily; the imported annotation targets `https://rockproductionsmalta.com/contactrock.html`, and `originalContactUrl` in the fixture records the source destination. This imports the supplied copy without independently updating or verifying incentive scheme terms.
 

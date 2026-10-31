@@ -55,6 +55,18 @@ export const documentEditors: DocumentEditor[] = [
     icon: CreditCardIcon,
   },
   {
+    name: "locations-page",
+    title: "Locations page",
+    singletonId: "locationsPage",
+    icon: MarkerIcon,
+  },
+  {
+    name: "directors-page",
+    title: "Directors page",
+    singletonId: "directorsPage",
+    icon: UserIcon,
+  },
+  {
     name: "locations",
     title: "Locations",
     schemaType: "location",

@@ -10,6 +10,7 @@ import { HelpCircleIcon } from "@sanity/icons/HelpCircle";
 import { HomeIcon } from "@sanity/icons/Home";
 import { MarkerIcon } from "@sanity/icons/Marker";
 import { PlayIcon } from "@sanity/icons/Play";
+import { SearchIcon } from "@sanity/icons/Search";
 import { StarIcon } from "@sanity/icons/Star";
 import { UsersIcon } from "@sanity/icons/Users";
 import { UserIcon } from "@sanity/icons/User";
@@ -104,6 +105,13 @@ export const homePage: StudioSection = {
       icon: EnvelopeIcon,
       includes: ["Contact heading", "Invitation text and enquiry button"],
     },
+    {
+      id: "search-sharing",
+      title: "Search & sharing",
+      description: "How the home page appears in Google and when it is shared.",
+      icon: SearchIcon,
+      includes: ["Search title and description", "Sharing image", "Search engine visibility"],
+    },
   ],
 };
 
@@ -117,7 +125,7 @@ export const pages: StudioSection[] = [
     icon: CaseIcon,
     includes: [
       "Opening heading and introduction",
-      "Page search information",
+      "Page search and sharing information",
       "All published projects in listing order",
     ],
   },
@@ -156,6 +164,22 @@ export const pages: StudioSection[] = [
       "Incentives copy with bold emphasis and links",
       "Page search and sharing information",
     ],
+  },
+  {
+    id: "locations-page",
+    title: "Locations page",
+    description:
+      "How the Locations page appears in search results and shared links. Locations themselves are managed in the Locations library.",
+    icon: MarkerIcon,
+    includes: ["Page search and sharing information"],
+  },
+  {
+    id: "directors-page",
+    title: "Directors page",
+    description:
+      "How the Directors page appears in search results and shared links. Director profiles are managed in the Directors library.",
+    icon: UserIcon,
+    includes: ["Page search and sharing information"],
   },
 ];
 

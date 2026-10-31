@@ -2,6 +2,7 @@ import { defineQuery } from "groq";
 import { imageFields, type SanityImage } from "./images";
 import { projectHref } from "./projectPaths";
 import { sanityClient } from "./sanity";
+import { seoFields, type SeoContent } from "./seo";
 
 export interface ProjectSummary {
   _id: string;
@@ -20,7 +21,7 @@ export interface ProjectImage extends SanityImage {
   credit: string | null;
 }
 
-export interface Project extends ProjectSummary {
+export interface Project extends ProjectSummary, SeoContent {
   description: string | null;
   client: { name: string } | null;
   coverImage: ProjectImage;
@@ -43,7 +44,7 @@ export const projectOrder = /* groq */ `coalesce(orderRank, "zzzzzz") asc,
   coalesce(sortOrder, 2147483647) asc, title asc, _id asc`;
 
 export const PROJECTS_QUERY = defineQuery(`* [${projectFilter}] | order(${projectOrder}) {
-  ${projectSummaryFields}, description, client->{name}, sourceUrl,
+  ${projectSummaryFields}, description, client->{name}, sourceUrl, ${seoFields},
   coverImage{${imageFields}, caption, credit},
   "gallery": coalesce(gallery[defined(asset->url)]{_key, ${imageFields}, caption, credit}, []),
   "videos": coalesce(videos[defined(url)]{_key, title, url}, [])

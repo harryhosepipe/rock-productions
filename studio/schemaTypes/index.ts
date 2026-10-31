@@ -3,8 +3,10 @@ import { aboutPage } from "./aboutPage";
 import { client } from "./client";
 import { contactDetails } from "./contactDetails";
 import { director } from "./director";
+import { directorsPage } from "./directorsPage";
 import { incentivesPage } from "./incentivesPage";
 import { location } from "./location";
+import { locationsPage } from "./locationsPage";
 import { homePage } from "./homePage";
 import { navigationLink } from "./navigationLink";
 import { project } from "./project";
@@ -17,8 +19,10 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   client,
   contactDetails,
   director,
+  directorsPage,
   incentivesPage,
   location,
+  locationsPage,
   homePage,
   navigationLink,
   project,

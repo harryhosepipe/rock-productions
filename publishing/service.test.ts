@@ -12,6 +12,7 @@ import {
 } from "./model.js";
 import {
   deploymentEvent,
+  HookRejected,
   requestBuild,
   RetryEvent,
   type BuildRequest,
@@ -205,7 +206,7 @@ test("a rejected deploy hook preserves the completed snapshot and allows retry",
     m.store,
     "one",
     async () => {
-      throw new Error("Network error with private URL");
+      throw new HookRejected("Network error with private URL");
     },
     start,
   );
@@ -216,6 +217,53 @@ test("a rejected deploy hook preserves the completed snapshot and allows retry",
   m.request("two");
   await requestBuild(m.store, "two", async () => "job", start);
   expect(m.state.active?.requestId).toBe("two");
+});
+
+test("an unconfirmed deploy hook keeps the lock for its callbacks to settle", async () => {
+  const m = memory();
+  m.request("one");
+  await requestBuild(
+    m.store,
+    "one",
+    async () => {
+      throw new Error("The operation was aborted due to timeout");
+    },
+    start,
+  );
+  expect(m.state.active?.requestId).toBe("one");
+  expect(m.state.lastBuild).toBeNull();
+  await deploymentEvent(m.store, event("deployment.created"), expected);
+  await deploymentEvent(m.store, event("deployment.promoted"), expected);
+  expect(m.state.lastBuild?.status).toBe("succeeded");
+});
+
+test("bookkeeping failures after Vercel accepts the hook do not fail the build", async () => {
+  const m = memory();
+  m.request("one");
+  const update = m.store.update.bind(m.store);
+  let updates = 0;
+  m.store.update = async (change) => {
+    // The first update takes the lock; the second records the job ID.
+    if (++updates === 2) throw new Error("Sanity unavailable");
+    return update(change);
+  };
+  m.store.requestStatus = async () => {
+    throw new Error("Sanity unavailable");
+  };
+  let calls = 0;
+  await requestBuild(
+    m.store,
+    "one",
+    async () => {
+      calls++;
+      return "job";
+    },
+    start,
+  );
+  expect(calls).toBe(1);
+  expect(m.state.active?.requestId).toBe("one");
+  expect(m.state.active?.status).toBe("starting");
+  expect(m.state.lastBuild).toBeNull();
 });
 
 test("only promotion clears the snapshot, and later publications remain pending", async () => {

@@ -1,5 +1,6 @@
 import { HomeIcon } from "@sanity/icons/Home";
 import { ALL_FIELDS_GROUP, defineArrayMember, defineField, defineType } from "sanity";
+import { seoFields, seoGroup } from "./seo";
 import { locationCategoryImages } from "./locationCategoryImages";
 
 const textField = (name: string, title: string) =>
@@ -88,6 +89,7 @@ export const homePage = defineType({
     { name: "featured-locations", title: "Featured locations" },
     { name: "services", title: "Production services" },
     { name: "contact-invitation", title: "Contact invitation" },
+    seoGroup,
   ],
   fields: [
     defineField({
@@ -216,6 +218,8 @@ export const homePage = defineType({
       validation: (rule) => rule.required(),
       fields: [...sectionFields()],
     }),
+    // With no custom text, the home page uses the defaults in Website settings.
+    ...seoFields({ path: () => "/" }),
   ],
   preview: {
     prepare: () => ({

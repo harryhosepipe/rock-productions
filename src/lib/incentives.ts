@@ -2,9 +2,9 @@ import { defineQuery } from "groq";
 import { escapeHTML, toHTML, type PortableTextComponents } from "@portabletext/to-html";
 import { sanityClient } from "./sanity";
 import { getHomepageData, siteHref } from "./homepage";
-import { imageFields, type SanityImage } from "./images";
+import { seoFields, type SeoContent } from "./seo";
 
-export interface IncentivesPageContent {
+export interface IncentivesPageContent extends SeoContent {
   title: string;
   heading: string;
   body: {
@@ -14,9 +14,6 @@ export interface IncentivesPageContent {
     children: { _type: "span"; _key: string; text: string; marks: string[] }[];
     markDefs: { _type: "link"; _key: string; href: string }[];
   }[];
-  searchTitle: string | null;
-  searchDescription: string | null;
-  sharingImage: SanityImage | null;
 }
 
 const components: Partial<PortableTextComponents> = {
@@ -41,7 +38,7 @@ export function renderIncentivesBody(body: IncentivesPageContent["body"]) {
 export const INCENTIVES_QUERY =
   defineQuery(`*[_id == "incentivesPage" && _type == "incentivesPage"][0]{
   title, heading, body[]{_type, _key, style, children[]{_type, _key, text, marks}, markDefs[]{_type, _key, href}},
-  searchTitle, searchDescription, sharingImage{${imageFields}}
+  ${seoFields}
 }`);
 
 export async function getIncentivesPageData() {

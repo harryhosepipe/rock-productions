@@ -1,28 +1,37 @@
 import { CaseIcon } from "@sanity/icons/Case";
-import { defineField, defineType } from "sanity";
+import { ALL_FIELDS_GROUP, defineField, defineType } from "sanity";
+import { seoFields, seoGroup, text } from "./seo";
 
 export const workPage = defineType({
   name: "workPage",
   title: "Work page",
   type: "document",
   icon: CaseIcon,
+  groups: [
+    { ...ALL_FIELDS_GROUP, hidden: true },
+    { name: "content", title: "Page introduction", default: true },
+    seoGroup,
+  ],
   fields: [
     defineField({
       name: "title",
       title: "Page name",
       type: "string",
+      group: "content",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "eyebrow",
       title: "Opening label",
       type: "string",
+      group: "content",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "heading",
       title: "Main heading",
       type: "text",
+      group: "content",
       rows: 2,
       description: "Use a new line where you want a deliberate line break.",
       validation: (rule) => rule.required(),
@@ -31,23 +40,14 @@ export const workPage = defineType({
       name: "introduction",
       title: "Introduction",
       type: "text",
+      group: "content",
       rows: 3,
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: "searchTitle",
-      title: "Search title",
-      type: "string",
-      description: "Leave blank to use the page name and website name.",
-      validation: (rule) => rule.max(60).warning("Aim for around 60 characters or fewer."),
-    }),
-    defineField({
-      name: "searchDescription",
-      title: "Search description",
-      type: "text",
-      rows: 3,
-      description: "Leave blank to use the introduction.",
-      validation: (rule) => rule.max(160).warning("Aim for around 160 characters or fewer."),
+    ...seoFields({
+      path: () => "/work/",
+      name: (document) => text(document.title),
+      description: (document) => document.introduction,
     }),
   ],
   preview: {

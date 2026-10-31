@@ -8,6 +8,9 @@ test.each([
   "https://www.youtube.com/watch?v=oyKwBs7qki0",
   "https://youtube.com/watch?v=oyKwBs7qki0&feature=shared",
   "https://youtu.be/oyKwBs7qki0?si=example",
+  "https://www.youtube.com/shorts/oyKwBs7qki0",
+  "https://m.youtube.com/watch?v=oyKwBs7qki0",
+  "https://player.vimeo.com/video/385647696",
   undefined,
 ])("accepts a streaming video link or an unset optional value: %s", (value) => {
   expect(validateVideoUrl(value)).toBe(true);
@@ -21,6 +24,9 @@ test.each([
   "https://youtube.com/watch?v=",
   "https://youtu.be/",
   "https://youtube.com.evil.example/watch?v=123",
+  "https://youtube.com/watch?v=abc",
+  "https://youtu.be/abc",
+  "https://vimeo.com/385647696/not-a-hash!",
   "https://example.com/video.mp4",
   "javascript:alert(1)",
   "not a URL",

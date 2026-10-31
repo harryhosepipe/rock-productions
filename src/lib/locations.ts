@@ -2,6 +2,7 @@ import { defineQuery } from "groq";
 import { imageFields, type SanityImage } from "./images";
 import { getHomepageData } from "./homepage";
 import { sanityClient } from "./sanity";
+import { getPageSeo } from "./seo";
 import type { SearchableLocation } from "./locationSearch";
 import { locationCategories } from "./locationCategories";
 import { selectLocationHighlights, type LocationHighlightData } from "./locationHighlights";
@@ -48,9 +49,10 @@ export const LOCATIONS_QUERY = defineQuery(`(*[_type == "location"
   })[defined(image.asset.url) && image.asset.width > 0 && image.asset.height > 0]`);
 
 export async function getLocationsPageData() {
-  const [site, locations] = await Promise.all([
+  const [site, locations, pageSearch] = await Promise.all([
     getHomepageData(),
     sanityClient.fetch<ScoutLocation[]>(LOCATIONS_QUERY),
+    getPageSeo("locationsPage"),
   ]);
-  return { ...site, locations };
+  return { ...site, locations, pageSearch };
 }

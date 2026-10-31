@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/montserrat-regular.ttf') format('truetype');
+  src: url('/fonts/montserrat-regular.woff2') format('woff2');
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/montserrat-medium.ttf') format('truetype');
+  src: url('/fonts/montserrat-medium.woff2') format('woff2');
 }
 
 @font-face {
@@ -19,7 +19,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/montserrat-semibold.ttf') format('truetype');
+  src: url('/fonts/montserrat-semibold.woff2') format('woff2');
 }
 
 @font-face {
@@ -27,7 +27,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/barlow-condensed-bold.ttf') format('truetype');
+  src: url('/fonts/barlow-condensed-bold.woff2') format('woff2');
 }
 
 /* Tokens */
@@ -36,7 +36,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/montserrat-bold.ttf') format('truetype');
+  src: url('/fonts/montserrat-bold.woff2') format('woff2');
 }
 
 :root {

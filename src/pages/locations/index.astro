@@ -5,11 +5,14 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import Contact from "../../components/Contact.astro";
 import LocationGallery from "../../components/LocationGallery.astro";
 import { getLocationsPageData } from "../../lib/locations";
+import { pageSeo } from "../../lib/seo";
+import { pageSearchFallbacks } from "../../lib/searchText";
 
-const { locations, home, settings, contact } = await getLocationsPageData();
+const { locations, home, settings, contact, pageSearch } = await getLocationsPageData();
+const seo = pageSeo(settings, pageSearch, pageSearchFallbacks.locations);
 ---
 
-<BaseLayout title={`Filming locations in Malta — ${settings.siteName}`} tabTitle="Locations" description="Find your next filming location in Malta. Explore coastlines, streets, historic architecture, interiors, and more. Search and filter our photographic location library." sharingImage={settings.sharingImage} siteName={settings.siteName}>
+<BaseLayout seo={seo} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">

@@ -1,6 +1,6 @@
 ---
 import SiteLogo from "./SiteLogo.astro";
-import { navigationHref, type ContactDetails, type WebsiteSettings } from "../lib/homepage";
+import { navigationHref, safeHref, type ContactDetails, type WebsiteSettings } from "../lib/homepage";
 import TextLines from "./TextLines.astro";
 
 interface Props { settings: WebsiteSettings; contact: ContactDetails }
@@ -12,7 +12,7 @@ const socialLinks = [
     { label: "X", url: contact.xUrl },
     { label: "PINTEREST", url: contact.pinterestUrl },
     { label: "TIKTOK", url: contact.tiktokUrl },
-].filter((link): link is { label: string; url: string } => Boolean(link.url));
+].filter((link): link is { label: string; url: string } => safeHref(link.url) !== "#");
 const addressLines = contact.address ? [
     [contact.address.streetAddress, contact.address.locality].filter(Boolean).join(", "),
     [contact.address.postalCode, contact.address.country].filter(Boolean).join(", "),

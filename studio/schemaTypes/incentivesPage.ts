@@ -1,6 +1,7 @@
 import { CreditCardIcon } from "@sanity/icons/CreditCard";
 import { LinkIcon } from "@sanity/icons/Link";
 import { ALL_FIELDS_GROUP, defineArrayMember, defineField, defineType } from "sanity";
+import { seoFields, seoGroup, text } from "./seo";
 
 export const incentivesPageInitialValue = {
   title: "Incentives",
@@ -15,7 +16,7 @@ export const incentivesPage = defineType({
   groups: [
     { ...ALL_FIELDS_GROUP, hidden: true },
     { name: "content", title: "Incentives", default: true },
-    { name: "sharing", title: "Search & sharing" },
+    seoGroup,
   ],
   fields: [
     defineField({
@@ -84,50 +85,10 @@ export const incentivesPage = defineType({
               ) || "Add the incentives information.",
           ),
     }),
-    defineField({
-      name: "searchTitle",
-      title: "Search title",
-      type: "string",
-      group: "sharing",
-      description: "Optional. Leave blank to use the default search title in Website settings.",
-      validation: (rule) => rule.max(60).warning("Aim for around 60 characters or fewer."),
-    }),
-    defineField({
-      name: "searchDescription",
-      title: "Search description",
-      type: "text",
-      rows: 3,
-      group: "sharing",
-      description:
-        "Optional. Leave blank to use the default search description in Website settings.",
-      validation: (rule) => rule.max(160).warning("Aim for around 160 characters or fewer."),
-    }),
-    defineField({
-      name: "sharingImage",
-      title: "Sharing image",
-      type: "image",
-      group: "sharing",
-      description:
-        "Optional. Leave empty to use the default sharing image in Website settings. A landscape image around 1200 × 630 pixels works well.",
-      options: {
-        accept: "image/jpeg,image/png,image/webp",
-        hotspot: { previews: [{ title: "Sharing image (1200:630)", aspectRatio: 1200 / 630 }] },
-      },
-      validation: (rule) => rule.assetRequired(),
-      fields: [
-        defineField({
-          name: "alt",
-          title: "Image description",
-          type: "string",
-          description: "Describe the image for people who cannot see it.",
-          validation: (rule) =>
-            rule.custom((value, context) =>
-              (context.parent as { asset?: unknown } | undefined)?.asset && !value?.trim()
-                ? "Describe the sharing image."
-                : true,
-            ),
-        }),
-      ],
+    ...seoFields({
+      path: () => "/incentives/",
+      name: (document) => text(document.title),
+      description: (document) => document.body,
     }),
     defineField({
       name: "sourceUrl",

@@ -1,5 +1,6 @@
 import { CogIcon } from "@sanity/icons/Cog";
 import { ALL_FIELDS_GROUP, defineArrayMember, defineField, defineType } from "sanity";
+import { seoGroup } from "./seo";
 
 export const websiteSettingsInitialValue = {
   siteName: "Rock Productions",
@@ -34,7 +35,7 @@ export const websiteSettings = defineType({
     { ...ALL_FIELDS_GROUP, hidden: true },
     { name: "identity", title: "Website identity", default: true },
     { name: "navigation", title: "Menus & footer" },
-    { name: "sharing", title: "Search & sharing" },
+    seoGroup,
   ],
   fields: [
     defineField({
@@ -108,7 +109,7 @@ export const websiteSettings = defineType({
       type: "string",
       group: "sharing",
       description:
-        "The fallback title for browser tabs, search results, and shared links. Individual pages can have their own title later.",
+        "The home page title in Google, browser tabs, and shared links. Other pages use their own name followed by the website name unless you change it in their Search & sharing tab.",
       validation: (rule) => [
         rule.required().error("Add a default search title."),
         rule
@@ -125,7 +126,7 @@ export const websiteSettings = defineType({
       rows: 3,
       group: "sharing",
       description:
-        "A short summary of the business, used when a page does not have its own description. Search engines may choose different text.",
+        "A short summary of the business, used on the home page and when a page has no text of its own to summarize. Search engines may choose different text.",
       validation: (rule) => [
         rule.required().error("Add a short description of your business."),
         rule
@@ -141,7 +142,7 @@ export const websiteSettings = defineType({
       type: "image",
       group: "sharing",
       description:
-        "Optional. The fallback image shown when someone shares a page. A landscape image around 1200 × 630 pixels works well.",
+        "Optional. Shown when someone shares a page without its own sharing image. Leave empty to use the opening photograph from the Home page. A landscape image around 1200 × 630 pixels works well.",
       options: { hotspot: true, accept: "image/jpeg,image/png,image/webp" },
       fields: [
         defineField({
@@ -157,6 +158,15 @@ export const websiteSettings = defineType({
             ),
         }),
       ],
+    }),
+    defineField({
+      name: "hideWebsiteFromSearch",
+      title: "Hide the whole website from search engines",
+      type: "boolean",
+      group: "sharing",
+      initialValue: false,
+      description:
+        "Turn on only while the website should stay out of Google, for example before launch. Visitors can still open it. Turn off again, publish, and rebuild the website when it is ready to be found.",
     }),
   ],
   preview: {
