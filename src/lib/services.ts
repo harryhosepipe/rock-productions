@@ -1,23 +1,20 @@
 import { defineQuery } from "groq";
 import { sanityClient } from "./sanity";
 import { getHomepageData } from "./homepage";
-import { imageFields, type SanityImage } from "./images";
+import { seoFields, type SeoContent } from "./seo";
 
-export interface ServicesPageContent {
+export interface ServicesPageContent extends SeoContent {
   title: string;
   approachHeading: string;
   approachText: string;
   servicesHeading: string;
   servicesIntroduction: string;
   services: { _key: string; title: string }[];
-  searchTitle: string | null;
-  searchDescription: string | null;
-  sharingImage: SanityImage | null;
 }
 
 export const SERVICES_QUERY = defineQuery(`*[_id == "servicesPage" && _type == "servicesPage"][0]{
   title, approachHeading, approachText, servicesHeading, servicesIntroduction,
-  services[]{_key, title}, searchTitle, searchDescription, sharingImage{${imageFields}}
+  services[]{_key, title}, ${seoFields}
 }`);
 
 export async function getServicesPageData() {

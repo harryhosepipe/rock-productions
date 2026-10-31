@@ -3,6 +3,8 @@ import { PlayIcon } from "@sanity/icons/Play";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { orderRankField } from "@sanity/orderable-document-list";
 import { isProjectSlug } from "../../src/lib/projectPaths";
+import { projectSearchText } from "../../src/lib/searchText";
+import { seoFields, seoGroup, slugPath, text } from "./seo";
 import { validateVideoUrl } from "./director";
 import { validateCoverVideoAsset, type CoverVideoAsset } from "../coverVideo";
 import { projectImageSource } from "../components/ProjectImageSource";
@@ -28,6 +30,7 @@ export const project = defineType({
   groups: [
     { name: "details", title: "Project details", default: true },
     { name: "media", title: "Images & films" },
+    seoGroup,
   ],
   fields: [
     orderRankField({ type: "project" }),
@@ -197,6 +200,20 @@ export const project = defineType({
       hidden: true,
       readOnly: true,
       description: "Identifies the original campaign during imports.",
+    }),
+    ...seoFields({
+      path: slugPath("/work/"),
+      name: (document) => text(document.title),
+      description: (document, { siteName }) =>
+        projectSearchText(
+          {
+            title: text(document.title),
+            format: text(document.format),
+            description: text(document.description),
+          },
+          siteName,
+        ),
+      imageFallback: "the project cover image",
     }),
   ],
   orderings: [

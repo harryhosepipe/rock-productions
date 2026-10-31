@@ -2,6 +2,7 @@ import { defineQuery } from "groq";
 import { sanityClient } from "./sanity";
 import { imageFields, type SanityImage } from "./images";
 import { projectFilter, projectSummaryFields, type ProjectSummary } from "./projects";
+import { seoFields, type SeoContent } from "./seo";
 export { imageFields, type SanityImage } from "./images";
 export type FeaturedProject = ProjectSummary;
 
@@ -22,7 +23,7 @@ interface Summary {
   detail: string;
 }
 
-export interface HomePage {
+export interface HomePage extends SeoContent {
   enquiryLink: ContentLink;
   hero: SectionCopy & {
     image: SanityImage;
@@ -65,6 +66,7 @@ export interface WebsiteSettings {
   defaultTitle: string;
   defaultDescription: string;
   sharingImage: SanityImage | null;
+  hideWebsiteFromSearch: boolean | null;
 }
 
 export interface ContactDetails {
@@ -97,10 +99,12 @@ export const HOMEPAGE_QUERY = defineQuery(`{
       "featuredLocations": (featuredLocations[]{_key, caption, location->{name, image{${imageFields}}}})[defined(location.image.asset.url)]
     },
     services{eyebrow, heading, introduction, link{label, url}, items[]{_key, title, detail}},
-    contact{eyebrow, heading, introduction}
+    contact{eyebrow, heading, introduction},
+    ${seoFields}
   },
   "settings": *[_id == "websiteSettings" && _type == "websiteSettings"][0] {
     siteName, tagline, locationLabel, copyrightHolder, defaultTitle, defaultDescription,
+    hideWebsiteFromSearch,
     logo{${imageFields}},
     mainNavigation[]{label, destinationType, page, section, externalUrl},
     footerNavigation[]{label, destinationType, page, section, externalUrl},
@@ -124,7 +128,9 @@ export async function getHomepageData() {
       "Publish Home page, Website settings, and Contact details in Sanity before building the homepage.",
     );
   }
-  return { home, settings, contact };
+  // Without a default sharing image, shared links use the home page's opening photograph.
+  const sharingImage = settings.sharingImage?.asset ? settings.sharingImage : home.hero.image;
+  return { home, settings: { ...settings, sharingImage }, contact };
 }
 
 export function navigationHref(link: NavigationLink) {
@@ -135,7 +141,16 @@ export function navigationHref(link: NavigationLink) {
   return link.destinationType === "section" ? `/#${link.section}` : siteHref(link.externalUrl!);
 }
 
+// Studio validates links, but API writes and imports skip that, so render only safe schemes.
+export function safeHref(url: string | null | undefined) {
+  const value = url?.trim();
+  if (!value) return "#";
+  if (/^(?:\/(?!\/)|#|\?)/.test(value)) return value;
+  return /^(?:https?|mailto|tel):/i.test(value) && URL.canParse(value) ? value : "#";
+}
+
 export function siteHref(url: string) {
+  if (safeHref(url) === "#") return "#";
   const parsed = new URL(url, "https://rockproductionsmalta.com");
   if (["rockproductionsmalta.com", "www.rockproductionsmalta.com"].includes(parsed.hostname)) {
     if (["/aboutus.html", "/about", "/about/"].includes(parsed.pathname))

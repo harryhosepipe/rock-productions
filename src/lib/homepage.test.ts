@@ -3,6 +3,7 @@ import { expect, test } from "vite-plus/test";
 import {
   HOMEPAGE_QUERY,
   navigationHref,
+  safeHref,
   siteHref,
   type HomePage,
   type WebsiteSettings,
@@ -168,4 +169,23 @@ test("keeps Services page and legacy links on the new site", () => {
     siteHref("https://www.rockproductionsmalta.com/services.html?from=home#service-list-title"),
   ).toBe("/services/?from=home#service-list-title");
   expect(siteHref("https://example.com/services.html")).toBe("https://example.com/services.html");
+});
+
+test("CMS links render only web, email, phone, and on-site addresses", () => {
+  expect(safeHref("https://www.instagram.com/rock/")).toBe("https://www.instagram.com/rock/");
+  expect(safeHref("mailto:info@example.com")).toBe("mailto:info@example.com");
+  expect(safeHref("tel:+35627359999")).toBe("tel:+35627359999");
+  expect(safeHref("/work/")).toBe("/work/");
+  expect(safeHref("#contact")).toBe("#contact");
+  for (const unsafe of [
+    "javascript:alert(1)",
+    " JavaScript:alert(1)",
+    "data:text/html,hi",
+    "//evil.example",
+    "",
+    null,
+  ]) {
+    expect(safeHref(unsafe)).toBe("#");
+  }
+  expect(siteHref("javascript:alert(1)")).toBe("#");
 });

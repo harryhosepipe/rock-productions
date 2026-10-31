@@ -8,15 +8,16 @@ import TextLines from "../../components/TextLines.astro";
 import ImageLightbox from "../../components/ImageLightbox.astro";
 import LightboxSource from "../../components/LightboxSource.astro";
 import { getAboutPageData } from "../../lib/about";
-import { siteHref } from "../../lib/homepage";
+import { safeHref, siteHref } from "../../lib/homepage";
 import { imageProps } from "../../lib/images";
+import { pageSeo } from "../../lib/seo";
 
 const { content, home, settings, contact } = await getAboutPageData();
 const openingImage = content.gallery[0];
-const description = content.searchDescription || content.sections[0]?.text || settings.defaultDescription;
+const seo = pageSeo(settings, content, { name: content.title, description: content.sections[0]?.text });
 ---
 
-<BaseLayout title={content.searchTitle || `${content.title} — ${settings.siteName}`} tabTitle={content.title} description={description} sharingImage={content.sharingImage?.asset ? content.sharingImage : settings.sharingImage} siteName={settings.siteName}>
+<BaseLayout seo={seo} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
@@ -41,7 +42,7 @@ const description = content.searchDescription || content.sections[0]?.text || se
                     <h2 id={`about-section-${index}`}>{section.heading}</h2>
                     <div class="about-copy flow">
                         {section.text.split(/\r?\n\s*\r?\n/).filter(text => text.trim()).map(text => <p><TextLines text={text} /></p>)}
-                        {section.image?.asset && (section.image.linkUrl ? <a class="about-artwork" href={section.image.linkUrl}>
+                        {section.image?.asset && (section.image.linkUrl ? <a class="about-artwork" href={safeHref(section.image.linkUrl)}>
                             <Image {...imageProps(section.image, 1000)} alt={section.image.alt || section.heading} loading="lazy" />
                         </a> : <Image class="about-artwork" {...imageProps(section.image, 1000)} alt={section.image.alt || section.heading} loading="lazy" />)}
                         {section.link && <a class="text-link label" href={siteHref(section.link.url)}>{section.link.label} <span aria-hidden="true">↗</span></a>}
@@ -92,8 +93,10 @@ const description = content.searchDescription || content.sections[0]?.text || se
 
         event.preventDefault();
         cancelScroll();
+        // Replace rather than push: ClientRouter tracks its own history index, so a
+        // hand-made entry would make Back/Forward reload the page instead of scrolling.
         if (location.hash !== "#behind-the-scenes") {
-            history.pushState({ ...history.state }, "", "#behind-the-scenes");
+            history.replaceState(history.state, "", "#behind-the-scenes");
         }
 
         const start = scrollY;

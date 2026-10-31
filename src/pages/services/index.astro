@@ -5,15 +5,13 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import Contact from "../../components/Contact.astro";
 import TextLines from "../../components/TextLines.astro";
 import { getServicesPageData } from "../../lib/services";
+import { pageSeo } from "../../lib/seo";
 
 const { content, home, settings, contact } = await getServicesPageData();
 ---
 
 <BaseLayout
-    title={content.searchTitle?.trim() || settings.defaultTitle}
-    tabTitle={content.title}
-    description={content.searchDescription?.trim() || settings.defaultDescription}
-    sharingImage={content.sharingImage?.asset ? content.sharingImage : settings.sharingImage}
+    seo={pageSeo(settings, content, { name: content.title, description: content.approachText })}
     siteName={settings.siteName}
 >
     <a class="skip-link" href="#main">Skip to content</a>

@@ -4,15 +4,13 @@ import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import Contact from "../../components/Contact.astro";
 import { getIncentivesPageData, renderIncentivesBody } from "../../lib/incentives";
+import { pageSeo } from "../../lib/seo";
 
 const { content, home, settings, contact } = await getIncentivesPageData();
 ---
 
 <BaseLayout
-    title={content.searchTitle?.trim() || settings.defaultTitle}
-    tabTitle={content.title}
-    description={content.searchDescription?.trim() || settings.defaultDescription}
-    sharingImage={content.sharingImage?.asset ? content.sharingImage : settings.sharingImage}
+    seo={pageSeo(settings, content, { name: content.title, description: content.body })}
     siteName={settings.siteName}
 >
     <a class="skip-link" href="#main">Skip to content</a>

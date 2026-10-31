@@ -6,6 +6,7 @@ import Contact from "./Contact.astro";
 import WorkProjectCard from "./WorkProjectCard.astro";
 import TextLines from "./TextLines.astro";
 import { filterProjects, type WorkCategory, type getWorkPageData } from "../lib/work";
+import { pageSeo } from "../lib/seo";
 
 type Props = Awaited<ReturnType<typeof getWorkPageData>> & { category: WorkCategory };
 const { content, home, settings, contact, projects, category } = Astro.props;
@@ -16,12 +17,19 @@ const categories = [
     { value: "photo", label: "Photo", href: "/work/photo/" },
 ] as const;
 const categoryLabel = categories.find(item => item.value === category)!.label;
-const title = category === "all"
-    ? content.searchTitle || `${content.title} — ${settings.siteName}`
-    : `${categoryLabel} — ${content.title} — ${settings.siteName}`;
+// The custom search text describes the full portfolio, so the filtered views describe their own projects.
+const featuredTitles = [...new Set(visibleProjects.map(project => project.title))].slice(0, 3);
+const seo = category === "all"
+    ? pageSeo(settings, content, { name: content.title, description: content.introduction })
+    : pageSeo(settings, { ...content, searchTitle: null, searchDescription: null }, {
+        name: `${categoryLabel} — ${content.title}`,
+        description: featuredTitles.length
+            ? `${categoryLabel} projects from the ${settings.siteName} portfolio, including ${new Intl.ListFormat("en").format(featuredTitles)}. ${content.introduction}`
+            : content.introduction,
+    });
 ---
 
-<BaseLayout title={title} tabTitle={category === "all" ? "Work" : categoryLabel} description={content.searchDescription || content.introduction} sharingImage={settings.sharingImage} siteName={settings.siteName}>
+<BaseLayout seo={seo} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">

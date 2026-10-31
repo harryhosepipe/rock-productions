@@ -1,15 +1,15 @@
 ---
-import { videoEmbedUrl } from "../lib/video";
+import { parseVideoUrl } from "../lib/video";
 
 interface Props { title: string; url: string }
 const { title, url } = Astro.props;
-const embedUrl = videoEmbedUrl(url);
+const video = parseVideoUrl(url);
 const watchUrl = URL.canParse(url) && new URL(url).protocol === "https:" ? url : null;
 ---
 
 <figure class="project-film flow">
-    {embedUrl && <iframe
-        src={embedUrl}
+    {video && <iframe
+        src={video.embedUrl}
         title={title}
         width="1600"
         height="900"
@@ -20,7 +20,7 @@ const watchUrl = URL.canParse(url) && new URL(url).protocol === "https:" ? url :
     />}
     <figcaption class="cluster">
         <span>{title}</span>
-        {watchUrl && <a href={watchUrl} class="text-link label">WATCH ON {new URL(watchUrl).hostname.includes("vimeo") ? "VIMEO" : "YOUTUBE"} <span aria-hidden="true">↗</span></a>}
+        {watchUrl && <a href={watchUrl} class="text-link label">{video ? `WATCH ON ${video.provider.toUpperCase()}` : "WATCH THE FILM"} <span aria-hidden="true">↗</span></a>}
     </figcaption>
 </figure>
 

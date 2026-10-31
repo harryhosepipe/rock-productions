@@ -2,24 +2,17 @@ import { PlayIcon } from "@sanity/icons/Play";
 import { UserIcon } from "@sanity/icons/User";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { isDirectorSlug } from "../../src/lib/directorPaths";
+import { parseVideoUrl } from "../../src/lib/video";
+import { directorSearchText } from "../../src/lib/searchText";
+import { seoFields, seoGroup, slugPath, text } from "./seo";
 
 export function validateVideoUrl(value: string | undefined) {
   if (!value) return true;
-  try {
-    const url = new URL(value);
-    const host = url.hostname.replace(/^www\./, "");
-    return (
-      (url.protocol === "https:" &&
-        ((host === "vimeo.com" && /^\/\d+(?:\/[^/]+)?\/?$/.test(url.pathname)) ||
-          (host === "youtube.com" &&
-            url.pathname === "/watch" &&
-            Boolean(url.searchParams.get("v"))) ||
-          (host === "youtu.be" && /^\/[^/]+\/?$/.test(url.pathname)))) ||
-      "Add a full HTTPS Vimeo or YouTube video link."
-    );
-  } catch {
-    return "Add a full HTTPS Vimeo or YouTube video link.";
-  }
+  // The website uses the same parser, so a link that passes here always plays there.
+  return (
+    Boolean(parseVideoUrl(value)) ||
+    "Add a full HTTPS Vimeo or YouTube video link, for example https://vimeo.com/123456789 or https://www.youtube.com/watch?v=…"
+  );
 }
 
 export const director = defineType({
@@ -30,6 +23,7 @@ export const director = defineType({
   groups: [
     { name: "profile", title: "Profile", default: true },
     { name: "work", title: "Biography & work" },
+    seoGroup,
   ],
   initialValue: { role: "Director" },
   fields: [
@@ -186,6 +180,17 @@ export const director = defineType({
       hidden: true,
       readOnly: true,
       description: "Identifies the original profile during imports.",
+    }),
+    ...seoFields({
+      path: slugPath("/directors/"),
+      name: (document) => text(document.name),
+      description: (document) =>
+        directorSearchText({
+          name: text(document.name),
+          nationality: text(document.nationality),
+          role: text(document.role),
+        }),
+      imageFallback: "the director's portrait",
     }),
   ],
   orderings: [

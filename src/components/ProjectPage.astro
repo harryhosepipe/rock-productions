@@ -10,6 +10,8 @@ import ImageLightbox from "./ImageLightbox.astro";
 import { imageProps } from "../lib/images";
 import type { getHomepageData } from "../lib/homepage";
 import type { Project, ProjectSummary } from "../lib/projects";
+import { pageSeo } from "../lib/seo";
+import { projectSearchText } from "../lib/searchText";
 
 type Props = Awaited<ReturnType<typeof getHomepageData>> & {
     project: Project;
@@ -18,12 +20,15 @@ type Props = Awaited<ReturnType<typeof getHomepageData>> & {
 };
 const { project, previous, next, home, settings, contact } = Astro.props;
 const paragraphs = project.description?.split(/\r?\n\s*\r?\n/).filter(text => text.trim()) ?? [];
-const description = project.description?.trim().replace(/\s+/g, " ").slice(0, 160)
-    || `${project.title}${project.format ? ` — ${project.format}` : ""}. A production by ${settings.siteName}.`;
+const seo = pageSeo(settings, project, {
+    name: project.title,
+    description: projectSearchText(project, settings.siteName),
+    image: project.coverImage,
+});
 const categories = (project.categories ?? []).filter(category => ["motion", "photo"].includes(category));
 ---
 
-<BaseLayout title={`${project.title} — ${settings.siteName}`} tabTitle={project.title} description={description} sharingImage={project.coverImage} siteName={settings.siteName}>
+<BaseLayout seo={seo} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">

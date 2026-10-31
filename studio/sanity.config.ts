@@ -70,6 +70,16 @@ export default defineConfig({
         initialValue: incentivesPageInitialValue,
       }),
       defineSingleton({
+        documentId: "locationsPage",
+        schemaType: "locationsPage",
+        title: "Locations page",
+      }),
+      defineSingleton({
+        documentId: "directorsPage",
+        schemaType: "directorsPage",
+        title: "Directors page",
+      }),
+      defineSingleton({
         documentId: "contactDetails",
         schemaType: "contactDetails",
         title: "Contact details",
@@ -86,7 +96,10 @@ export default defineConfig({
       documentEditors.some(
         (editor) => editor.singletonId && editor.singletonId === context.singleton,
       )
-        ? actions.filter(({ action }) => action !== "delete")
+        ? // Every website build reads these pages, so they must stay published and unique.
+          actions.filter(
+            ({ action }) => !["delete", "unpublish", "duplicate"].includes(action ?? ""),
+          )
         : actions,
   },
 

@@ -6,7 +6,7 @@ The panel shows one row per changed document, including its name, content type, 
 
 ## How tracking works
 
-`publishing/model.ts` compares current published document revisions with the snapshot from the last successful manual rebuild. Its allowlist covers Home, Work, About, Services, Incentives, Projects, Clients, Directors, Locations, Contact details, and Website settings. Add new frontend document types there when introducing them.
+`publishing/model.ts` compares current published document revisions with the snapshot from the last successful manual rebuild. Its allowlist covers Home, Work, About, Services, Incentives, the Locations and Directors page search settings, Projects, Clients, Directors, Locations, Contact details, and Website settings. Add new frontend document types there when introducing them.
 
 Clicking Rebuild creates a `websiteBuildRequest` document through the signed-in Studio client. Sanity therefore enforces dataset write permissions; no deployment credential is sent to the browser. The service only accepts a signed Sanity webhook for these request documents. It reads the request back from Sanity, acquires a shared revision-guarded lock, captures the published metadata snapshot, and requests a deployment of `main` through a dedicated Vercel Deploy Hook.
 

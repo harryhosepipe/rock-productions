@@ -2,6 +2,7 @@ import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { ImageIcon } from "@sanity/icons/Image";
 import { LinkIcon } from "@sanity/icons/Link";
 import { ALL_FIELDS_GROUP, defineArrayMember, defineField, defineType } from "sanity";
+import { seoFields, seoGroup, text } from "./seo";
 
 export const aboutPageInitialValue = {
   title: "About",
@@ -32,7 +33,7 @@ export const aboutPage = defineType({
     { ...ALL_FIELDS_GROUP, hidden: true },
     { name: "story", title: "About Rock", default: true },
     { name: "gallery", title: "Behind the scenes" },
-    { name: "sharing", title: "Search & sharing" },
+    seoGroup,
   ],
   fields: [
     defineField({
@@ -161,36 +162,10 @@ export const aboutPage = defineType({
       ],
       validation: (rule) => rule.required().min(1).error("Add at least one production photograph."),
     }),
-    defineField({
-      name: "searchTitle",
-      title: "Search title",
-      type: "string",
-      group: "sharing",
-      description: "Optional. Leave blank to use the default search title in Website settings.",
-      validation: (rule) => rule.max(60).warning("Aim for around 60 characters or fewer."),
-    }),
-    defineField({
-      name: "searchDescription",
-      title: "Search description",
-      type: "text",
-      rows: 3,
-      group: "sharing",
-      description: "Optional. Leave blank to use the default description in Website settings.",
-      validation: (rule) => rule.max(160).warning("Aim for around 160 characters or fewer."),
-    }),
-    defineField({
-      name: "sharingImage",
-      title: "Sharing image",
-      type: "image",
-      group: "sharing",
-      description:
-        "Optional. Leave empty to use the default sharing image in Website settings. A landscape image around 1200 × 630 pixels works well.",
-      options: {
-        accept: "image/jpeg,image/png,image/webp",
-        hotspot: { previews: [{ title: "Sharing image (1200:630)", aspectRatio: 1200 / 630 }] },
-      },
-      validation: (rule) => rule.assetRequired(),
-      fields: [imageDescription()],
+    ...seoFields({
+      path: () => "/about/",
+      name: (document) => text(document.title),
+      description: (document) => (document.sections as { text?: unknown }[] | undefined)?.[0]?.text,
     }),
     defineField({
       name: "sourceUrl",

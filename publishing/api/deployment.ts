@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { rawBody, respond, validVercelSignature } from "../http.js";
-import { deploymentEvent, type DeploymentEvent } from "../service.js";
+import { logError } from "../log.js";
+import { deploymentEvent, RetryEvent, type DeploymentEvent } from "../service.js";
 import { publishingStore } from "../store.js";
 
 export const config = { api: { bodyParser: false } };
@@ -21,7 +22,9 @@ export default async function deployment(request: IncomingMessage, response: Ser
       hookId,
     });
     return respond(response, 200, "Event handled");
-  } catch {
+  } catch (error) {
+    // Out-of-order callbacks are expected and retried by Vercel, so they are not failures.
+    if (!(error instanceof RetryEvent)) logError("Deployment event failed", error);
     return respond(response, 503, "Unable to handle this event yet");
   }
 }

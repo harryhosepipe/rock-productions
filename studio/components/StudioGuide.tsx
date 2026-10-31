@@ -35,7 +35,8 @@ function StudioProgressNotice() {
       <Stack gap={3}>
         <Text weight="semibold">
           Home page, Work, Projects, About, Services, Incentives, Locations, Clients, Directors,
-          Contact details, and Website settings are ready to edit
+          Contact details, Website settings, and the search settings for every page are ready to
+          edit
         </Text>
         <Text size={1}>
           Publish your edits, then open Website updates to review them. Choose Rebuild website when
@@ -111,6 +112,12 @@ function EditingGuide() {
         Each item is maintained in one place and reused where needed. Clients is ready for names and
         logos; Directors is ready for profiles and showreels; Locations is ready for photographs,
         descriptions, and categories. Projects holds campaign details, photographs, and film links.
+      </Text>
+      <Text as="p" size={2}>
+        <strong>Search & sharing</strong> is a tab on every page, project, and director. It shows a
+        preview of how the page appears in Google and lets you change its search title, description,
+        and sharing image. Empty fields use the suggestion shown in the preview. The Locations page
+        and Directors page editors hold the search settings for those two pages.
       </Text>
       <Text as="p" size={2}>
         <strong>Contact details and Website settings</strong> hold information shared across the

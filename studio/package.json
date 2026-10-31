@@ -18,11 +18,11 @@
     "@sanity/icons": "^5.2.3",
     "@sanity/orderable-document-list": "^2.0.28",
     "@sanity/ui": "^4.4.5",
-    "@sanity/vision": "^6.19.0",
+    "@sanity/vision": "^6.21.0",
     "lexorank": "^1.0.5",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "sanity": "^6.19.0",
+    "sanity": "^6.21.0",
     "styled-components": "^6.1.18"
   },
   "devDependencies": {

@@ -9,13 +9,14 @@ import DirectorFilm from "./DirectorFilm.astro";
 import type { Director } from "../lib/directors";
 import type { getHomepageData } from "../lib/homepage";
 import { imageProps } from "../lib/images";
+import { pageSeo } from "../lib/seo";
+import { directorSearchText } from "../lib/searchText";
 
 interface Props extends Awaited<ReturnType<typeof getHomepageData>> { director: Director }
 const { director, settings, home, contact } = Astro.props;
-const description = `Meet ${director.name}, ${director.nationality} ${director.role.toLowerCase()}, with Rock Productions Malta. Explore their biography, films, and showreels.`;
 ---
 
-<BaseLayout title={`${director.name} — ${settings.siteName}`} tabTitle={director.name} description={description} sharingImage={director.portrait} siteName={settings.siteName}>
+<BaseLayout seo={pageSeo(settings, director, { name: director.name, description: directorSearchText(director), image: director.portrait })} siteName={settings.siteName}>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
