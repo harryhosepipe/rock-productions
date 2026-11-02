@@ -213,7 +213,10 @@ export const project = defineType({
           },
           siteName,
         ),
-      imageFallback: "the project cover image",
+      fallbackImage: {
+        label: "the project cover image",
+        image: (document) => document.coverImage,
+      },
     }),
   ],
   orderings: [
