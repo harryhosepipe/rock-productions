@@ -190,7 +190,7 @@ export const director = defineType({
           nationality: text(document.nationality),
           role: text(document.role),
         }),
-      imageFallback: "the director's portrait",
+      fallbackImage: { label: "the director's portrait", image: (document) => document.portrait },
     }),
   ],
   orderings: [

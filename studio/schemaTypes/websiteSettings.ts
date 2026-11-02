@@ -142,8 +142,11 @@ export const websiteSettings = defineType({
       type: "image",
       group: "sharing",
       description:
-        "Optional. Shown when someone shares a page without its own sharing image. Leave empty to use the opening photograph from the Home page. A landscape image around 1200 × 630 pixels works well.",
-      options: { hotspot: true, accept: "image/jpeg,image/png,image/webp" },
+        "Optional. Shown when someone shares a page without its own sharing image. Leave empty to use the opening photograph from the Home page. A landscape image around 1200 × 630 pixels works well. Publish, then choose Rebuild website in Website updates to put it live.",
+      options: {
+        accept: "image/jpeg,image/png,image/webp",
+        hotspot: { previews: [{ title: "Sharing image (1200:630)", aspectRatio: 1200 / 630 }] },
+      },
       fields: [
         defineField({
           name: "alt",

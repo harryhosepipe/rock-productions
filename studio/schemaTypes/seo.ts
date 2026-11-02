@@ -5,16 +5,10 @@ import { SEARCH_DESCRIPTION_LIMIT, SEARCH_TITLE_LIMIT } from "../../src/lib/sear
 
 export const seoGroup = { name: "sharing", title: "Search & sharing" };
 
-interface SeoOptions extends SearchPreviewOptions {
-  /** What a shared link shows when Sharing image is empty. */
-  imageFallback?: string;
-}
-
 /** The same "Search & sharing" tab on every page editor. Field names are read by the website. */
-export function seoFields({
-  imageFallback = "the default sharing image in Website settings",
-  ...preview
-}: SeoOptions) {
+export function seoFields(preview: SearchPreviewOptions) {
+  const imageFallback =
+    preview.fallbackImage?.label ?? "the default sharing image in Website settings";
   return [
     defineField({
       name: "searchTitle",

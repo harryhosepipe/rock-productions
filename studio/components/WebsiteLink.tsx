@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { createElement, type ReactNode } from "react";
 import { useWorkspace } from "sanity";
 import { useLink } from "sanity/router";
 import { isDocumentEditor } from "../documentEditors";
@@ -17,5 +17,6 @@ export function useWebsiteLink(path: string) {
 }
 
 export function WebsiteLink({ path, children }: { path: string; children: ReactNode }) {
-  return <a {...useWebsiteLink(path)}>{children}</a>;
+  // createElement keeps this importable from schema files, which tests load without JSX support.
+  return createElement("a", useWebsiteLink(path), children);
 }
