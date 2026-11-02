@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { imageProps } from "./images";
+import { imageProps, logoProps } from "./images";
 import type { SanityImage } from "./homepage";
 
 const image: SanityImage = {
@@ -43,4 +43,10 @@ test("reports a missing image instead of generating a broken source URL", () => 
   expect(() => imageProps({ ...image, asset: { ...image.asset, width: 0 } }, 800)).toThrow(
     "missing its published Sanity image asset",
   );
+});
+
+test("logos keep their whole artwork and proportions at up to 400 pixels wide", () => {
+  expect(logoProps(image)).toEqual({ src: image.asset.url, width: 400, height: 200 });
+  expect(logoProps({ ...image, asset: { ...image.asset, width: 0 } })).toBeNull();
+  expect(logoProps(null)).toBeNull();
 });

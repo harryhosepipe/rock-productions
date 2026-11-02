@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import type { SanityImage } from "../lib/images";
+import { logoProps, type SanityImage } from "../lib/images";
 
 interface Props {
     logo: SanityImage | null;
@@ -9,12 +9,7 @@ interface Props {
 }
 
 const { logo, siteName, loading = "lazy" } = Astro.props;
-const asset = logo?.asset;
-// Keep the complete artwork and its proportions; logos do not use photographic crops.
-const width = asset ? Math.min(asset.width, 400) : 0;
-const image = asset?.url && asset.width > 0 && asset.height > 0
-    ? { src: asset.url, width, height: Math.max(1, Math.round(width * asset.height / asset.width)) }
-    : { src: "/images/rock-productions-logo.svg", width: 776.248, height: 310.7 };
+const image = logoProps(logo) ?? { src: "/images/rock-productions-logo.svg", width: 776.248, height: 310.7 };
 ---
 
 <Image {...image} alt={siteName} loading={loading} fetchpriority={loading === "eager" ? "high" : undefined} />

@@ -73,6 +73,16 @@ test("organization data lists only HTTPS profiles and cannot close its script el
   expect(data.name).toBe("</script><b>");
   expect(data.sameAs).toEqual(["https://www.instagram.com/rock/"]);
   expect(data.url).toBe("https://rock.example/");
+  expect(json).not.toContain('"logo"');
+  const withLogo = JSON.parse(
+    organizationData(
+      settings,
+      contact,
+      new URL("https://rock.example"),
+      "https://rock.example/_astro/logo.svg",
+    ),
+  ) as { logo: string };
+  expect(withLogo.logo).toBe("https://rock.example/_astro/logo.svg");
 });
 
 test("the sitemap lists public pages, projects and directors, and omits hidden ones", async () => {

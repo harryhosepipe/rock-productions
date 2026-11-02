@@ -12,16 +12,20 @@ import Contact from "../components/Contact.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { getHomepageData } from "../lib/homepage";
 import { getLocationHighlights } from "../lib/locations";
+import { logoProps } from "../lib/images";
+import { absoluteImageUrl } from "../lib/optimizedImages";
 import { organizationData, pageSeo } from "../lib/seo";
 
 const [{ home, settings, contact }, locationHighlights] = await Promise.all([
     getHomepageData(),
     getLocationHighlights(),
 ]);
+const logo = logoProps(settings.logo);
+const logoUrl = logo && Astro.site ? await absoluteImageUrl(logo, Astro.site) : undefined;
 ---
 
 <BaseLayout seo={pageSeo(settings, home)} siteName={settings.siteName}>
-    {Astro.site && <script slot="head" type="application/ld+json" is:inline set:html={organizationData(settings, contact, Astro.site)} />}
+    {Astro.site && <script slot="head" type="application/ld+json" is:inline set:html={organizationData(settings, contact, Astro.site, logoUrl)} />}
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader settings={settings} contact={contact} />
     <main id="main" tabindex="-1">
