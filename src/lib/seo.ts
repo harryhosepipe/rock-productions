@@ -53,7 +53,12 @@ export function getPageSeo(id: "locationsPage" | "directorsPage") {
 }
 
 /** Structured data that lets search engines show the business name, contact details, and profiles. */
-export function organizationData(settings: WebsiteSettings, contact: ContactDetails, site: URL) {
+export function organizationData(
+  settings: WebsiteSettings,
+  contact: ContactDetails,
+  site: URL,
+  logoUrl?: string,
+) {
   const { address } = contact;
   const profiles = [
     contact.instagramUrl,
@@ -70,7 +75,7 @@ export function organizationData(settings: WebsiteSettings, contact: ContactDeta
     description: settings.defaultDescription,
     email: contact.email,
     telephone: contact.primaryPhone,
-    ...(settings.logo?.asset?.url ? { logo: settings.logo.asset.url } : {}),
+    ...(logoUrl ? { logo: logoUrl } : {}),
     ...(address && Object.values(address).some(Boolean)
       ? {
           address: {

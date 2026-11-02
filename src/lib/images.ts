@@ -14,6 +14,18 @@ export const imageFields = /* groq */ `alt, crop, hotspot, asset->{
 
 const builder = createImageUrlBuilder(sanityClient);
 
+/** Logos keep their complete artwork and proportions, without photographic crops. */
+export function logoProps(logo: SanityImage | null | undefined, maxWidth = 400) {
+  const asset = logo?.asset;
+  if (!asset?.url || !(asset.width > 0) || !(asset.height > 0)) return null;
+  const width = Math.min(asset.width, maxWidth);
+  return {
+    src: asset.url,
+    width,
+    height: Math.max(1, Math.round((width * asset.height) / asset.width)),
+  };
+}
+
 export function imageProps(image: SanityImage, maxWidth: number, aspectRatio?: number) {
   if (!image?.asset?.url || !image.asset.width || !image.asset.height) {
     throw new Error("A photograph is missing its published Sanity image asset or dimensions.");

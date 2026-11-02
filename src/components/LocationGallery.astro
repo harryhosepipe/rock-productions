@@ -2,11 +2,13 @@
 import { Image } from "astro:assets";
 import ImageLightbox from "./ImageLightbox.astro";
 import { imageProps } from "../lib/images";
+import { fullSizeHref } from "../lib/optimizedImages";
 import { locationCategories, locationTypeLabels } from "../lib/locationCategories";
 import type { ScoutLocation } from "../lib/locations";
 
 interface Props { locations: ScoutLocation[]; email: string }
 const { locations, email } = Astro.props;
+const fullSizeLinks = await Promise.all(locations.map(location => fullSizeHref(location.image, 1600)));
 const searchData = locations.map(({ image, ...location }) => ({
     ...location, image: { alt: image.alt, caption: image.caption, credit: image.credit },
 }));
@@ -45,7 +47,7 @@ const searchData = locations.map(({ image, ...location }) => ({
     <ImageLightbox label="Filming locations in Malta">
         <ul id="location-results" class="locations-grid" role="list" data-visible-count={locations.length}>
             {locations.map((location, index) => <li class="location-tile" data-location-id={location._id}>
-                <a class="location-card" href={location.image.asset.url} data-location-open data-lightbox-open data-lightbox-caption={location.image.caption || undefined} aria-label={`View ${location.name}`}>
+                <a class="location-card" href={fullSizeLinks[index]} data-location-open data-lightbox-open data-lightbox-caption={location.image.caption || undefined} aria-label={`View ${location.name}`}>
                     <figure class="flow">
                         <div class="location-photo">
                             <Image

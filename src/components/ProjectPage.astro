@@ -8,6 +8,7 @@ import ProjectFilm from "./ProjectFilm.astro";
 import TextLines from "./TextLines.astro";
 import ImageLightbox from "./ImageLightbox.astro";
 import { imageProps } from "../lib/images";
+import { fullSizeHref } from "../lib/optimizedImages";
 import type { getHomepageData } from "../lib/homepage";
 import type { Project, ProjectSummary } from "../lib/projects";
 import { pageSeo } from "../lib/seo";
@@ -25,6 +26,7 @@ const seo = pageSeo(settings, project, {
     description: projectSearchText(project, settings.siteName),
     image: project.coverImage,
 });
+const galleryLinks = await Promise.all(project.gallery.map(image => fullSizeHref(image, 1600)));
 const categories = (project.categories ?? []).filter(category => ["motion", "photo"].includes(category));
 ---
 
@@ -72,8 +74,8 @@ const categories = (project.categories ?? []).filter(category => ["motion", "pho
                         <h2 id="project-photos" class="section-title">THE PHOTOGRAPHY</h2>
                         <ImageLightbox label={`${project.title} — photography`}>
                             <div class="project-gallery">
-                                {project.gallery.map(image => <figure class="flow">
-                                    <a href={image.asset.url} data-lightbox-open data-lightbox-caption={[image.caption, image.credit && `Photography: ${image.credit}`].filter(Boolean).join(" — ")} aria-label={`View full-size photograph: ${image.alt || project.title}`}>
+                                {project.gallery.map((image, index) => <figure class="flow">
+                                    <a href={galleryLinks[index]} data-lightbox-open data-lightbox-caption={[image.caption, image.credit && `Photography: ${image.credit}`].filter(Boolean).join(" — ")} aria-label={`View full-size photograph: ${image.alt || project.title}`}>
                                         <Image
                                             {...imageProps(image, 1600)}
                                             widths={[400, 800, 1200, 1600]}
