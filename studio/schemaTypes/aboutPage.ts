@@ -45,6 +45,20 @@ export const aboutPage = defineType({
         rule.required().custom((value) => Boolean(value?.trim()) || "Add the page title."),
     }),
     defineField({
+      name: "openingImage",
+      title: "Opening photograph",
+      type: "image",
+      group: "story",
+      description:
+        "The large photograph below the page title. Leave empty to use the first behind-the-scenes photograph.",
+      options: { accept: "image/jpeg,image/png,image/webp", hotspot: true },
+      validation: (rule) => rule.assetRequired(),
+      fields: [
+        imageDescription(),
+        defineField({ name: "caption", title: "Caption", type: "string" }),
+      ],
+    }),
+    defineField({
       name: "sections",
       title: "About sections",
       type: "array",
