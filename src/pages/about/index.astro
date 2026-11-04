@@ -14,7 +14,7 @@ import { fullSizeHref } from "../../lib/optimizedImages";
 import { pageSeo } from "../../lib/seo";
 
 const { content, home, settings, contact } = await getAboutPageData();
-const openingImage = content.gallery[0];
+const openingImage = content.openingImage ?? content.gallery[0];
 const galleryLinks = await Promise.all(content.gallery.map(image => fullSizeHref(image, 2400)));
 const seo = pageSeo(settings, content, { name: content.title, description: content.sections[0]?.text });
 ---

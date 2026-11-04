@@ -6,6 +6,7 @@ import { seoFields, type SeoContent } from "./seo";
 
 export interface AboutPageContent extends SeoContent {
   title: string;
+  openingImage: (SanityImage & { caption: string | null }) | null;
   sections: {
     _key: string;
     heading: string;
@@ -19,7 +20,9 @@ export interface AboutPageContent extends SeoContent {
 }
 
 export const ABOUT_QUERY = defineQuery(`*[_id == "aboutPage" && _type == "aboutPage"][0]{
-  title, sections[]{_key, heading, text, image{${imageFields}, linkUrl}, link{label, url}},
+  title,
+  "openingImage": select(defined(openingImage.asset->url) => openingImage{${imageFields}, caption}),
+  sections[]{_key, heading, text, image{${imageFields}, linkUrl}, link{label, url}},
   galleryHeading, galleryIntroduction,
   "gallery": gallery[defined(asset->url)]{${imageFields}, _key, caption},
   ${seoFields}

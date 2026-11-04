@@ -41,3 +41,38 @@ test("returns no About sharing override when it is unconfigured", async () => {
   const content = (await result.get()) as AboutPageContent;
   expect(content.sharingImage).toBeNull();
 });
+
+test("fetches the About opening photograph independently of the gallery", async () => {
+  const result = await evaluate(parse(ABOUT_QUERY), {
+    dataset: [
+      sharingAsset,
+      { ...sharingAsset, _id: "gallery-photo", url: "https://example.com/gallery.jpg" },
+      {
+        _id: "aboutPage",
+        _type: "aboutPage",
+        openingImage: {
+          asset: { _ref: sharingAsset._id },
+          alt: "Crew on the beach",
+          caption: "Għajn Tuffieħa",
+        },
+        gallery: [{ _key: "opening", asset: { _ref: "gallery-photo" }, alt: "Gallery opening" }],
+      },
+    ],
+  });
+  const content = (await result.get()) as AboutPageContent;
+  expect(content.openingImage).toMatchObject({
+    alt: "Crew on the beach",
+    caption: "Għajn Tuffieħa",
+    asset: { _id: sharingAsset._id, url: sharingAsset.url, width: 2400, height: 1600 },
+  });
+});
+
+test("returns no About opening photograph when it is unset or has no asset", async () => {
+  for (const openingImage of [undefined, { alt: "Missing upload" }]) {
+    const result = await evaluate(parse(ABOUT_QUERY), {
+      dataset: [{ _id: "aboutPage", _type: "aboutPage", openingImage, gallery: [] }],
+    });
+    const content = (await result.get()) as AboutPageContent;
+    expect(content.openingImage).toBeNull();
+  }
+});
