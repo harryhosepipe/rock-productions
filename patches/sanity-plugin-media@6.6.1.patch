@@ -1,0 +1,22 @@
+diff --git a/dist/index.js b/dist/index.js
+index fe33460bdf1baf99c1a650b8a87f041f56953f51..5c3947e211ced49e115a3b210736ed34f6649b0e 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -1373,7 +1373,7 @@ const initialState = {
+ 	unfiledCount: 0,
+ 	currentFolderId: null,
+ 	currentFolderUnfiled: !1,
+-	panelVisible: !1,
++	panelVisible: !0, // Rock Productions: show folders by default
+ 	fetching: !1,
+ 	fetchCount: -1,
+ 	fetchingError: void 0,
+@@ -6500,7 +6500,7 @@ function createReduxStore(props) {
+ 				unfiledCount: 0,
+ 				currentFolderId: null,
+ 				currentFolderUnfiled: !1,
+-				panelVisible: !1,
++				panelVisible: !0, // Rock Productions: show folders by default
+ 				fetching: !1,
+ 				fetchCount: -1,
+ 				creating: !1,

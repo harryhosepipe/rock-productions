@@ -2,6 +2,7 @@ import { HelpCircleIcon } from "@sanity/icons/HelpCircle";
 import { defineConfig, defineSingleton } from "sanity";
 import { route } from "sanity/router";
 import { structureTool } from "sanity/structure";
+import { media } from "sanity-plugin-media";
 import { DocumentEditorLayout, StudioToolMenu } from "./components/DocumentEditorLayout";
 import { documentEditors } from "./documentEditors";
 import { editorStructure } from "./editorStructure";
@@ -24,14 +25,18 @@ export default defineConfig({
   projectId: "youin7wv",
   dataset: "production",
 
-  plugins: documentEditors.map((editor) =>
-    structureTool({
-      name: editor.name,
-      title: editor.title,
-      icon: editor.icon,
-      structure: editorStructure,
-    }),
-  ),
+  plugins: [
+    ...documentEditors.map((editor) =>
+      structureTool({
+        name: editor.name,
+        title: editor.title,
+        icon: editor.icon,
+        structure: editorStructure,
+      }),
+    ),
+    // Image library with tags, folders, and search. Also adds a "Media" option to image pickers.
+    media(),
+  ],
 
   studio: {
     components: { activeToolLayout: DocumentEditorLayout, toolMenu: StudioToolMenu },
