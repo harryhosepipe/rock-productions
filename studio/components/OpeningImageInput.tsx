@@ -1,11 +1,20 @@
 import { Box, Button, Card, Dialog, Flex, Grid, Stack, Text } from "@sanity/ui";
 import { useId, useState } from "react";
-import { SanityDefaultPreview, set, useFormValue, type ObjectInputProps } from "sanity";
+import {
+  SanityDefaultPreview,
+  getPublishedId,
+  set,
+  useEditState,
+  useFormValue,
+  type ObjectInputProps,
+} from "sanity";
 import {
   fallbackOpeningImage,
   galleryPhotoChoices,
   openingImageFrom,
+  shownOpeningImage,
   type AboutImage,
+  type OpeningImageDocument,
 } from "../aboutOpeningImage";
 
 function Photo({ image, title }: { image: AboutImage; title: string }) {
@@ -23,14 +32,24 @@ function Photo({ image, title }: { image: AboutImage; title: string }) {
 }
 
 /**
- * About page opening photograph. While the field is empty, shows the behind-the-scenes photograph
- * the website uses instead, so editors can see what is live and keep or change it. Keeps the
- * native image input for uploading, replacing, cropping, and removing.
+ * About page opening photograph. While the field is empty, shows the photograph the published page
+ * uses instead, so editors can see what is live and keep or change it. The form holds the draft,
+ * so the published document comes from the edit state; a draft that reorders the gallery is
+ * called out. Keeps the native image input for uploading, replacing, cropping, and removing.
  */
 export function OpeningImageInput(props: ObjectInputProps<AboutImage>) {
+  const documentId = useFormValue(["_id"]) as string | undefined;
+  const documentType = useFormValue(["_type"]) as string | undefined;
+  const editState = useEditState(getPublishedId(documentId ?? ""), documentType ?? "");
   const gallery = useFormValue(["gallery"]) as AboutImage[] | undefined;
   const choices = galleryPhotoChoices(gallery);
-  const fallback = props.value?.asset?._ref ? undefined : fallbackOpeningImage(gallery);
+  const empty = !props.value?.asset?._ref;
+  const live = editState.ready
+    ? shownOpeningImage(editState.published as OpeningImageDocument | null)
+    : undefined;
+  const next = empty ? fallbackOpeningImage(gallery) : undefined;
+  const shown = live ?? next;
+  const changesOnPublish = Boolean(live && next && next.assetId !== live.assetId);
   const [open, setOpen] = useState(false);
   const dialogId = useId();
   const readOnly = Boolean(props.readOnly);
@@ -43,26 +62,33 @@ export function OpeningImageInput(props: ObjectInputProps<AboutImage>) {
 
   return (
     <Stack gap={3}>
-      {fallback && (
+      {empty && editState.ready && shown && (
         <Card padding={3} radius={2} border tone="primary">
           <Flex gap={3} align="center" wrap="wrap">
             <Box style={{ width: 180, flexShrink: 0 }}>
-              <Photo image={fallback.image} title={fallback.label} />
+              <Photo image={shown.image} title={shown.label} />
             </Box>
             <Stack gap={3} flex={1} style={{ minWidth: 220 }}>
               <Text size={1} weight="semibold">
-                Showing on the website now
+                {live ? "On the published page now" : "Will show on the page"}
               </Text>
               <Text size={1} muted>
-                No opening photograph is set, so the page uses the first behind-the-scenes
-                photograph: “{fallback.label}”. It will change if that gallery is reordered.
+                {live && !live.isFallback
+                  ? `The published page uses this opening photograph: “${live.label}”. It has been removed in your unpublished changes.`
+                  : `No opening photograph is set, so the page uses the first behind-the-scenes photograph: “${shown.label}”. It changes whenever that gallery is reordered.`}
               </Text>
+              {changesOnPublish && next && (
+                <Text size={1}>
+                  Your unpublished changes reorder the gallery, so after publishing the page will
+                  use “{next.label}” instead.
+                </Text>
+              )}
               <Flex gap={2} wrap="wrap">
                 <Button
                   mode="ghost"
                   text="Keep this photograph"
                   disabled={readOnly}
-                  onClick={() => choose(fallback.image)}
+                  onClick={() => choose(shown.image)}
                 />
                 <Button
                   mode="ghost"
@@ -76,7 +102,7 @@ export function OpeningImageInput(props: ObjectInputProps<AboutImage>) {
         </Card>
       )}
       {props.renderDefault(props)}
-      {!fallback && choices.length > 0 && (
+      {!empty && choices.length > 0 && (
         <Box>
           <Button
             mode="ghost"

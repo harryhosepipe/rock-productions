@@ -1,5 +1,10 @@
 import { expect, test } from "vite-plus/test";
-import { fallbackOpeningImage, galleryPhotoChoices, openingImageFrom } from "./aboutOpeningImage";
+import {
+  fallbackOpeningImage,
+  galleryPhotoChoices,
+  openingImageFrom,
+  shownOpeningImage,
+} from "./aboutOpeningImage";
 
 const photo = (id: string, extra = {}) => ({
   _key: `key-${id}`,
@@ -45,4 +50,16 @@ test("copies the description, caption, and framing but not the gallery key or ty
     _type: "image",
     asset: { _type: "reference", _ref: "b" },
   });
+});
+
+test("what the page shows: the opening photograph when set, otherwise the gallery fallback", () => {
+  expect(
+    shownOpeningImage({ openingImage: photo("chosen"), gallery: [photo("first")] }),
+  ).toMatchObject({ assetId: "chosen", isFallback: false });
+  expect(shownOpeningImage({ openingImage: null, gallery: [photo("first")] })).toMatchObject({
+    assetId: "first",
+    isFallback: true,
+  });
+  expect(shownOpeningImage({ openingImage: { _type: "image" }, gallery: [] })).toBeUndefined();
+  expect(shownOpeningImage(null)).toBeUndefined();
 });

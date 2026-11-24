@@ -44,6 +44,32 @@ export function fallbackOpeningImage(gallery: (AboutImage | null)[] | null | und
   return galleryPhotoChoices(gallery)[0];
 }
 
+export interface OpeningImageDocument {
+  openingImage?: AboutImage | null;
+  gallery?: (AboutImage | null)[] | null;
+}
+
+/**
+ * The opening photograph of a document version as the website would render it: the opening
+ * photograph when set, otherwise the gallery fallback. Pass the published document for what is
+ * live; the Studio form holds the draft, which may differ.
+ */
+export function shownOpeningImage(document: OpeningImageDocument | null | undefined) {
+  const opening = document?.openingImage;
+  const assetId = opening?.asset?._ref;
+  if (opening && assetId) {
+    return {
+      key: "opening",
+      assetId,
+      image: opening,
+      label: opening.alt?.trim() || opening.caption?.trim() || "Opening photograph",
+      isFallback: false,
+    };
+  }
+  const fallback = fallbackOpeningImage(document?.gallery);
+  return fallback && { ...fallback, isFallback: true };
+}
+
 /** Copies a gallery photograph, with its description, caption, and framing, as the opening image. */
 export function openingImageFrom(image: AboutImage) {
   const { alt, caption, hotspot, crop } = image;
