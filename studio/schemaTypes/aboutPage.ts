@@ -2,6 +2,7 @@ import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { ImageIcon } from "@sanity/icons/Image";
 import { LinkIcon } from "@sanity/icons/Link";
 import { ALL_FIELDS_GROUP, defineArrayMember, defineField, defineType } from "sanity";
+import { OpeningImageInput } from "../components/OpeningImageInput";
 import { seoFields, seoGroup, text } from "./seo";
 
 export const aboutPageInitialValue = {
@@ -50,8 +51,9 @@ export const aboutPage = defineType({
       type: "image",
       group: "story",
       description:
-        "The large photograph below the page title. Leave empty to use the first behind-the-scenes photograph.",
+        "The large photograph below the page title. Upload one, or choose from the behind-the-scenes photographs. When empty, the page uses the first behind-the-scenes photograph, shown here.",
       options: { accept: "image/jpeg,image/png,image/webp", hotspot: true },
+      components: { input: OpeningImageInput },
       validation: (rule) => rule.assetRequired(),
       fields: [
         imageDescription(),

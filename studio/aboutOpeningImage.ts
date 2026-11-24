@@ -1,0 +1,58 @@
+/**
+ * The About page's opening photograph falls back to the first behind-the-scenes photograph
+ * (see `src/pages/about/index.astro`). These helpers let the Studio show that fallback and copy
+ * a gallery photograph into the opening photograph field.
+ */
+export interface AboutImage {
+  _key?: string;
+  _type?: string;
+  asset?: { _ref?: string; _type?: string };
+  alt?: string;
+  caption?: string;
+  hotspot?: object;
+  crop?: object;
+}
+
+export interface GalleryChoice {
+  key: string;
+  assetId: string;
+  image: AboutImage;
+  label: string;
+}
+
+/** Gallery photographs with an uploaded asset, in gallery order. */
+export function galleryPhotoChoices(gallery: (AboutImage | null)[] | null | undefined) {
+  return (gallery ?? []).flatMap((image, index): GalleryChoice[] => {
+    const assetId = image?.asset?._ref;
+    if (!image || !assetId) return [];
+    return [
+      {
+        key: image._key || assetId,
+        assetId,
+        image,
+        label: image.alt?.trim() || image.caption?.trim() || `Photograph ${index + 1}`,
+      },
+    ];
+  });
+}
+
+/**
+ * The photograph the website shows when no opening photograph is set: the first gallery
+ * photograph with an uploaded file, matching the gallery filter in `src/lib/about.ts`.
+ */
+export function fallbackOpeningImage(gallery: (AboutImage | null)[] | null | undefined) {
+  return galleryPhotoChoices(gallery)[0];
+}
+
+/** Copies a gallery photograph, with its description, caption, and framing, as the opening image. */
+export function openingImageFrom(image: AboutImage) {
+  const { alt, caption, hotspot, crop } = image;
+  return {
+    _type: "image",
+    asset: { _type: "reference", _ref: image.asset?._ref },
+    ...(alt ? { alt } : {}),
+    ...(caption ? { caption } : {}),
+    ...(hotspot ? { hotspot } : {}),
+    ...(crop ? { crop } : {}),
+  };
+}
