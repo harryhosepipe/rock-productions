@@ -72,7 +72,7 @@ The homepage, Work listing, individual project pages, Locations library, client 
 
 See [the Studio README](studio/README.md) for editing and deployment details and [Sanity's deployment documentation](https://www.sanity.io/docs/studio/deployment) for hosted Studio behavior.
 
-Publishing now queues changes in Studio’s **Website updates** panel. Clients choose **Rebuild website** when ready; publishing, unpublishing, deletion, and ordering do not automatically rebuild. See [website updates](documentation/publishing.md) for the service, snapshots, credentials, and recovery.
+Publishing now queues changes in Studio’s **Website updates** panel. Clients choose **Rebuild website** when ready; publishing, unpublishing, deletion, and ordering do not automatically rebuild. The button triggers a Vercel Deploy Hook through a Sanity webhook. See [website updates](documentation/publishing.md) for the setup and recovery.
 
 ## Managing projects
 
