@@ -1,6 +1,11 @@
+/**
+ * Website updates: the Studio panel records a snapshot of published content in the fixed
+ * `websiteDeploymentState` document. A Sanity webhook on that document calls the website's
+ * Vercel Deploy Hook, and `scripts/ignore-build.sh` reads `requestedAt` from it.
+ */
 export const STATE_ID = "websiteDeploymentState";
-export const REQUEST_TYPE = "websiteBuildRequest";
-export const BUILD_TIMEOUT_MS = 30 * 60 * 1000;
+/** How long after a request the panel treats a rebuild as in progress. */
+export const REBUILD_WINDOW_MS = 10 * 60 * 1000;
 export const WEBSITE_TYPES = [
   "homePage",
   "workPage",
@@ -33,35 +38,28 @@ export interface PublishedDocument {
   updatedAt: string;
 }
 
-export interface Build {
-  requestId: string;
-  status: "starting" | "building" | "finishing" | "succeeded" | "failed";
-  startedAt: string;
-  finishedAt?: string;
+export interface RebuildState {
   snapshot: PublishedDocument[];
-  deploymentId?: string;
-  jobId?: string;
-  message?: string;
+  requestedAt?: string;
 }
 
-export interface DeploymentState {
-  _id: string;
-  _rev?: string;
-  _type: "websiteDeploymentState";
-  completedSnapshot: PublishedDocument[];
-  lastSuccessfulAt?: string;
-  active: Build | null;
-  lastBuild: Build | null;
-}
+/** Reads the state, including the snapshot left by the retired publishing service. */
+export const STATE_QUERY = `*[_id == $stateId][0]{
+  "snapshot": coalesce(snapshot, completedSnapshot, []),
+  "requestedAt": coalesce(requestedAt, lastSuccessfulAt)
+}`;
 
-export function initialState(): DeploymentState {
+export function rebuildRequest(snapshot: PublishedDocument[], now = new Date()) {
   return {
     _id: STATE_ID,
     _type: "websiteDeploymentState",
-    completedSnapshot: [],
-    active: null,
-    lastBuild: null,
+    snapshot,
+    requestedAt: now.toISOString(),
   };
+}
+
+export function rebuildInProgress(requestedAt: string | undefined, now = Date.now()) {
+  return Boolean(requestedAt && now - Date.parse(requestedAt) < REBUILD_WINDOW_MS);
 }
 
 export function pendingChanges(previous: PublishedDocument[], current: PublishedDocument[]) {
@@ -110,8 +108,4 @@ export function documentTitle(doc: PublishedDocument) {
 
 export function documentType(doc: PublishedDocument) {
   return labels[doc.type] || "Website content";
-}
-
-export function buildExpired(build: Build, now = Date.now()) {
-  return now - Date.parse(build.startedAt) > BUILD_TIMEOUT_MS;
 }

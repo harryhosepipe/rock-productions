@@ -10,9 +10,8 @@
     "studio:check": "vp run @rock-productions/studio#check",
     "studio:build": "vp run @rock-productions/studio#build",
     "studio:deploy": "vp run @rock-productions/studio#deploy",
-    "publishing:check": "vp run @rock-productions/publishing#check",
     "lint:styles": "stylelint \"src/**/*.{css,astro}\"",
-    "validate": "vp check && astro check && vp run studio:check && vp run publishing:check && vp run lint:styles && vp test --passWithNoTests && vp run build && vp run studio:build",
+    "validate": "vp check && astro check && vp run studio:check && vp run lint:styles && vp test --passWithNoTests && vp run build && vp run studio:build",
     "astro": "astro",
     "prepare": "vp config"
   },

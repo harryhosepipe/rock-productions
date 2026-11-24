@@ -2,28 +2,27 @@ import { Box, Button, Card, Container, Flex, Heading, Spinner, Stack, Text } fro
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useClient, useCurrentUser } from "sanity";
 import {
-  buildExpired,
   DOCUMENTS_QUERY,
   documentTitle,
   documentType,
   pendingChanges,
-  REQUEST_TYPE,
+  rebuildInProgress,
+  rebuildRequest,
   STATE_ID,
+  STATE_QUERY,
   WEBSITE_TYPES,
-  type DeploymentState,
   type PublishedDocument,
-} from "../../publishing/model";
+  type RebuildState,
+} from "../websiteUpdates";
 
 interface UpdatesData {
   documents: PublishedDocument[];
-  state: DeploymentState | null;
-  request: { status: string; message?: string; _createdAt: string } | null;
+  state: RebuildState | null;
 }
 
 const QUERY = `{
   "documents": ${DOCUMENTS_QUERY},
-  "state": *[_id == $stateId][0],
-  "request": *[_id == $requestId][0]{status, message, _createdAt}
+  "state": ${STATE_QUERY}
 }`;
 
 function dateLabel(value: string) {
@@ -76,7 +75,6 @@ export function WebsiteUpdates() {
   const currentUser = useCurrentUser();
   const [data, setData] = useState<UpdatesData | null>(null);
   const [error, setError] = useState("");
-  const [requestId, setRequestId] = useState("");
   const [sending, setSending] = useState(false);
   const [refresh, setRefresh] = useState(0);
 
@@ -90,13 +88,9 @@ export function WebsiteUpdates() {
         const next = await client.fetch<UpdatesData>(QUERY, {
           types: WEBSITE_TYPES,
           stateId: STATE_ID,
-          requestId,
         });
         if (!disposed) {
-          setData((previous) => ({
-            ...next,
-            request: next.request ?? (requestId ? (previous?.request ?? null) : null),
-          }));
+          setData(next);
           setError("");
         }
       } catch {
@@ -112,22 +106,18 @@ export function WebsiteUpdates() {
       disposed = true;
       clearInterval(interval);
     };
-  }, [client, requestId, refresh]);
+  }, [client, refresh]);
 
   const rebuild = useCallback(async () => {
     setSending(true);
     setError("");
     try {
-      const request = await client.create({ _type: REQUEST_TYPE, status: "queued" });
-      setData((previous) =>
-        previous
-          ? {
-              ...previous,
-              request: { status: "queued", _createdAt: request._createdAt },
-            }
-          : previous,
-      );
-      setRequestId(request._id);
+      // Writing this document fires the Sanity webhook that calls the Vercel Deploy Hook.
+      const documents = await client.fetch<PublishedDocument[]>(DOCUMENTS_QUERY, {
+        types: WEBSITE_TYPES,
+      });
+      await client.createOrReplace(rebuildRequest(documents));
+      setRefresh((value) => value + 1);
     } catch {
       setError(
         "We couldn’t request a rebuild. You need permission to publish content. Please try again.",
@@ -137,20 +127,9 @@ export function WebsiteUpdates() {
     }
   }, [client]);
 
-  const state = data?.state;
-  const active = state?.active;
-  const expired = active ? buildExpired(active) : false;
-  const delayed =
-    data?.request?.status === "queued" &&
-    Date.now() - Date.parse(data.request._createdAt) > 120_000;
-  const waiting = data?.request?.status === "queued" && !delayed;
-  const stalled = Boolean(waiting && requestId && data && !active);
-  const busy = Boolean(active && !expired) || waiting || sending;
-  const baseline = state?.completedSnapshot ?? [];
-  const current = data?.documents ?? [];
-  const pending = pendingChanges(baseline, current);
-  const inBuild = active && !expired ? pendingChanges(baseline, active.snapshot) : [];
-  const nextBuild = active && !expired ? pendingChanges(active.snapshot, current) : [];
+  const requestedAt = data?.state?.requestedAt;
+  const inProgress = rebuildInProgress(requestedAt);
+  const pending = pendingChanges(data?.state?.snapshot ?? [], data?.documents ?? []);
   const canPublish = Boolean(
     currentUser?.roles.some((role) => ["administrator", "editor", "developer"].includes(role.name)),
   );
@@ -177,13 +156,7 @@ export function WebsiteUpdates() {
               padding={4}
               border
               radius={2}
-              tone={
-                error || expired || (state?.lastBuild?.status === "failed" && !active)
-                  ? "caution"
-                  : busy
-                    ? "primary"
-                    : "positive"
-              }
+              tone={error ? "caution" : sending || inProgress ? "primary" : "positive"}
             >
               <Stack gap={4}>
                 {!data ? (
@@ -191,30 +164,20 @@ export function WebsiteUpdates() {
                     <Spinner />
                     <Text>Checking for published changes…</Text>
                   </Flex>
-                ) : active && !expired ? (
+                ) : sending ? (
+                  <Text weight="semibold">Requesting your website rebuild…</Text>
+                ) : inProgress ? (
                   <Stack gap={3}>
                     <Flex gap={3} align="center">
                       <Spinner />
-                      <Text weight="semibold">
-                        {active.status === "finishing"
-                          ? "Putting your updated website live…"
-                          : "Rebuilding your website…"}
-                      </Text>
+                      <Text weight="semibold">Rebuilding your website…</Text>
                     </Flex>
                     <Text size={1}>
-                      Your current website remains available. Anything published after this rebuild
-                      started stays on the list for your next rebuild.
+                      Your changes usually appear on the live website within a few minutes. Your
+                      current website remains available until then. Anything you publish from now on
+                      stays on the list for your next rebuild.
                     </Text>
                   </Stack>
-                ) : waiting || sending ? (
-                  <Text weight="semibold">Requesting your website rebuild…</Text>
-                ) : expired ? (
-                  <Text>
-                    This rebuild is taking longer than expected. Your published changes are still
-                    waiting. You can try rebuilding again.
-                  </Text>
-                ) : state?.lastBuild?.status === "failed" ? (
-                  <Text>{state.lastBuild.message}</Text>
                 ) : pending.length ? (
                   <Text weight="semibold">
                     {pending.length} published {pending.length === 1 ? "item is" : "items are"}{" "}
@@ -223,9 +186,13 @@ export function WebsiteUpdates() {
                 ) : (
                   <Text weight="semibold">Your website is up to date.</Text>
                 )}
-                {state?.lastSuccessfulAt && (
+                {requestedAt && (
+                  <Text size={1}>Last website rebuild requested: {dateLabel(requestedAt)}</Text>
+                )}
+                {data && !inProgress && !pending.length && requestedAt && (
                   <Text size={1}>
-                    Last successful website rebuild: {dateLabel(state.lastSuccessfulAt)}
+                    If the live website still doesn’t show your changes, rebuild again or contact
+                    your website administrator.
                   </Text>
                 )}
                 {error && (
@@ -233,39 +200,22 @@ export function WebsiteUpdates() {
                     {error}
                   </Text>
                 )}
-                {data?.request?.status === "skipped" && (
-                  <Text size={1}>{data.request.message}</Text>
-                )}
-                {delayed && (
-                  <Text size={1}>
-                    The request hasn’t reached the publishing service yet. Please try again or
-                    contact your website administrator.
-                  </Text>
-                )}
-                {stalled && (
-                  <Text size={1}>
-                    Waiting for the publishing service. This can take a moment. You can leave this
-                    panel open or return later.
-                  </Text>
-                )}
                 <Flex gap={3} wrap="wrap">
                   <Button
                     text={
-                      sending || waiting
+                      sending
                         ? "Requesting rebuild…"
-                        : busy
+                        : inProgress && !pending.length
                           ? "Rebuilding…"
-                          : state?.lastBuild?.status === "failed" || expired
-                            ? "Try rebuilding again"
-                            : "Rebuild website"
+                          : "Rebuild website"
                     }
                     tone="primary"
                     disabled={
                       !data ||
                       Boolean(error) ||
-                      busy ||
+                      sending ||
                       !canPublish ||
-                      (!pending.length && Boolean(state?.lastSuccessfulAt))
+                      (inProgress && !pending.length)
                     }
                     onClick={() => void rebuild()}
                   />
@@ -291,11 +241,10 @@ export function WebsiteUpdates() {
           </Box>
 
           <ChangeList
-            title={active && !expired ? "Included in this rebuild" : "Published changes waiting"}
-            changes={active && !expired ? inBuild : pending}
+            title={inProgress ? "Waiting for the next rebuild" : "Published changes waiting"}
+            changes={pending}
           />
-          <ChangeList title="Waiting for the next rebuild" changes={nextBuild} />
-          {data && !pending.length && !active && (
+          {data && !pending.length && (
             <Text as="p" muted>
               No published changes are waiting. Publish an edit and it will appear here.
             </Text>
