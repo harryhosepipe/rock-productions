@@ -10,7 +10,9 @@ set -u
 
 state=$(curl -fsS --max-time 10 \
   https://youin7wv.api.sanity.io/v1/data/doc/production/websiteDeploymentState) || exit 1
-requested=$(printf '%s' "$state" | grep -o '"requestedAt": *"[^"]*"' | head -n 1 | cut -d'"' -f4)
+# Studio only writes this document to request a rebuild, so Sanity's server-set _updatedAt is the
+# request time. The panel's requestedAt comes from the editor's clock, which may be wrong.
+requested=$(printf '%s' "$state" | grep -o '"_updatedAt": *"[^"]*"' | head -n 1 | cut -d'"' -f4)
 [ -n "$requested" ] || exit 1
 requested_seconds=$(date -d "$requested" +%s) || exit 1
 [ $(($(date +%s) - requested_seconds)) -gt 900 ] || exit 1

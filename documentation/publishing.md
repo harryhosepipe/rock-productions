@@ -28,7 +28,7 @@ Never put the Deploy Hook URL in Studio code, public environment variables, logs
 
 ### Skip Studio-only website builds
 
-The website project's **Ignored Build Step** is `bash scripts/ignore-build.sh`. It skips a Git push that only changes `studio/`, unless a rebuild was requested in the last 15 minutes. Deploy Hook builds use the same commit as the previous deployment, so the request time is what lets them through. If the state cannot be read, or the script is missing, the build continues.
+The website project's **Ignored Build Step** is `bash scripts/ignore-build.sh`. It skips a Git push that only changes `studio/`, unless a rebuild was requested in the last 15 minutes. The request time is the state document's server-set `_updatedAt`, so an editor's wrong computer clock cannot cause a skip. Deploy Hook builds use the same commit as the previous deployment, so the request time is what lets them through. If the state cannot be read, or the script is missing, the build continues.
 
 To force a build from the Vercel dashboard, uncheck **Use project's Ignore Build Step** when redeploying. To disable the rule, reset the Ignored Build Step to Automatic.
 
